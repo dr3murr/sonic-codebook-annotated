@@ -1,0 +1,1069 @@
+{
+  "source_dir": "C:\\Users\\r3muxd\\s1src\\refs\\codebook",
+  "real_source_dir": "C:\\Users\\r3muxd\\tmp\\sonic_real_source\\extracted\\SONIC1\\JPN",
+  "output_dir": "C:\\Users\\r3muxd\\tmp\\sonic_real_source\\codebook_annotated",
+  "total_files": 38,
+  "tainted_files_count": 17,
+  "tainted_files": [
+    "Boss_Comments__Translated.txt",
+    "Cut_Engine_Features.txt",
+    "EQU_LIB_and_MACRO_LIB.txt",
+    "Mysteries_Solved.txt",
+    "Object_IDs.txt",
+    "Object_Placement.txt",
+    "Questions.txt",
+    "Source_Comments__Translated.txt",
+    "The_Demo_Recorder.txt",
+    "The_ICE_Age.txt",
+    "The_Prototype.txt",
+    "The_Table_Image.txt",
+    "Unused_Code__Engine_Files.txt",
+    "Unused_Code__Objects__HASHI_to_MIZU.txt",
+    "Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt",
+    "Unused_Code__Player__Rings_and_Monitors.txt",
+    "Unused_Code__The_Unlinked_Files.txt"
+  ],
+  "tainted_pages": [
+    "The Sonic Code Book/Boss Comments, Translated",
+    "The Sonic Code Book/Cut Engine Features",
+    "The Sonic Code Book/EQU.LIB and MACRO.LIB",
+    "The Sonic Code Book/Mysteries Solved",
+    "The Sonic Code Book/Object IDs",
+    "The Sonic Code Book/Object Placement",
+    "The Sonic Code Book/Questions",
+    "The Sonic Code Book/Source Comments, Translated",
+    "The Sonic Code Book/The Demo Recorder",
+    "The Sonic Code Book/The ICE Age",
+    "The Sonic Code Book/The Prototype",
+    "The Sonic Code Book/The Table Image",
+    "The Sonic Code Book/Unused Code: Engine Files",
+    "The Sonic Code Book/Unused Code: Objects, HASHI to MIZU",
+    "The Sonic Code Book/Unused Code: Objects, MAWARU to MASIN, and the Bosses",
+    "The Sonic Code Book/Unused Code: Player, Rings and Monitors",
+    "The Sonic Code Book/Unused Code: The Unlinked Files"
+  ],
+  "clean_files": [
+    "Before_You_Press_Start.txt",
+    "Byte_for_Byte.txt",
+    "Cut_Gameplay.txt",
+    "Five_Images__One_Cartridge.txt",
+    "Foot_Collision.txt",
+    "Fossils.txt",
+    "Module_Map.txt",
+    "Never_Linked.txt",
+    "Press_Start.txt",
+    "Reading_the_Symbol_Files.txt",
+    "Signed__Dated__and_Slightly_Sleep-Deprived.txt",
+    "Sources.txt",
+    "Symbol_Cross-Reference.txt",
+    "The_Calendar.txt",
+    "The_Dictionary.txt",
+    "The_Paper_Trail.txt",
+    "The_RAM_Map.txt",
+    "The_Workbench.txt",
+    "What_s_in_the_Box.txt",
+    "Who_Wrote_What.txt",
+    "_TOC_The_Sonic_Code_Book.txt"
+  ],
+  "total_highlighted_claims": 115,
+  "total_highlighted_headers": 44,
+  "total_red_links": 939,
+  "links_by_file": {
+    "Before_You_Press_Start.txt": 4,
+    "Boss_Comments__Translated.txt": 1,
+    "Byte_for_Byte.txt": 2,
+    "Cut_Engine_Features.txt": 17,
+    "Cut_Gameplay.txt": 18,
+    "EQU_LIB_and_MACRO_LIB.txt": 27,
+    "Five_Images__One_Cartridge.txt": 8,
+    "Foot_Collision.txt": 25,
+    "Fossils.txt": 13,
+    "Module_Map.txt": 82,
+    "Mysteries_Solved.txt": 11,
+    "Never_Linked.txt": 12,
+    "Object_IDs.txt": 19,
+    "Object_Placement.txt": 14,
+    "Press_Start.txt": 7,
+    "Questions.txt": 106,
+    "Reading_the_Symbol_Files.txt": 13,
+    "Signed__Dated__and_Slightly_Sleep-Deprived.txt": 5,
+    "Source_Comments__Translated.txt": 1,
+    "Sources.txt": 9,
+    "Symbol_Cross-Reference.txt": 154,
+    "The_Calendar.txt": 4,
+    "The_Demo_Recorder.txt": 3,
+    "The_Dictionary.txt": 53,
+    "The_ICE_Age.txt": 2,
+    "The_Paper_Trail.txt": 1,
+    "The_Prototype.txt": 14,
+    "The_RAM_Map.txt": 99,
+    "The_Table_Image.txt": 20,
+    "The_Workbench.txt": 4,
+    "Unused_Code__Engine_Files.txt": 100,
+    "Unused_Code__Objects__HASHI_to_MIZU.txt": 11,
+    "Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt": 17,
+    "Unused_Code__Player__Rings_and_Monitors.txt": 22,
+    "Unused_Code__The_Unlinked_Files.txt": 8,
+    "What_s_in_the_Box.txt": 12,
+    "Who_Wrote_What.txt": 4,
+    "_TOC_The_Sonic_Code_Book.txt": 17
+  },
+  "headers": [
+    {
+      "file": "Boss_Comments__Translated.txt",
+      "line": 167,
+      "level": 2,
+      "title": "1. Shared boilerplate (collapsed)"
+    },
+    {
+      "file": "Cut_Engine_Features.txt",
+      "line": 5,
+      "level": 2,
+      "title": "Plane “z”: a third scroll layer"
+    },
+    {
+      "file": "Cut_Engine_Features.txt",
+      "line": 71,
+      "level": 2,
+      "title": "Two players and a window plane"
+    },
+    {
+      "file": "EQU_LIB_and_MACRO_LIB.txt",
+      "line": 232,
+      "level": 2,
+      "title": "VRAM layout"
+    },
+    {
+      "file": "EQU_LIB_and_MACRO_LIB.txt",
+      "line": 794,
+      "level": 2,
+      "title": "Naming conventions in the RAM map"
+    },
+    {
+      "file": "Mysteries_Solved.txt",
+      "line": 104,
+      "level": 2,
+      "title": "Objects"
+    },
+    {
+      "file": "Mysteries_Solved.txt",
+      "line": 168,
+      "level": 3,
+      "title": "Case 13: the “nonsensical” <code>moveq #63-1</code> slot scans"
+    },
+    {
+      "file": "Mysteries_Solved.txt",
+      "line": 187,
+      "level": 3,
+      "title": "Case 15: hidden bonus, “wrong number of points”"
+    },
+    {
+      "file": "Object_IDs.txt",
+      "line": 1155,
+      "level": 2,
+      "title": "Name notes"
+    },
+    {
+      "file": "Object_Placement.txt",
+      "line": 27,
+      "level": 2,
+      "title": "ACTTBL.ASM"
+    },
+    {
+      "file": "Object_Placement.txt",
+      "line": 89,
+      "level": 3,
+      "title": "The index"
+    },
+    {
+      "file": "Questions.txt",
+      "line": 629,
+      "level": 2,
+      "title": "Object slots, IDs and files"
+    },
+    {
+      "file": "Questions.txt",
+      "line": 1254,
+      "level": 3,
+      "title": "Q11 · ID 1B"
+    },
+    {
+      "file": "Questions.txt",
+      "line": 1430,
+      "level": 2,
+      "title": "The engine and the display"
+    },
+    {
+      "file": "Questions.txt",
+      "line": 1658,
+      "level": 3,
+      "title": "Q20 · Plane “z”"
+    },
+    {
+      "file": "Questions.txt",
+      "line": 1690,
+      "level": 3,
+      "title": "Q21 · Unused HBlank routines"
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1872,
+      "level": 2,
+      "title": "4. Japanese vs English commenting: per-file counts and style clusters"
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1876,
+      "level": 3,
+      "title": "4.1 Files with hand-written Japanese"
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2210,
+      "level": 3,
+      "title": "4.2 Files whose only Japanese is converter output (English otherwise)"
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2214,
+      "level": 3,
+      "title": "4.3 No Japanese at all"
+    },
+    {
+      "file": "The_Demo_Recorder.txt",
+      "line": 7,
+      "level": 2,
+      "title": "Where it lives"
+    },
+    {
+      "file": "The_Demo_Recorder.txt",
+      "line": 85,
+      "level": 2,
+      "title": "Two quirks"
+    },
+    {
+      "file": "The_Demo_Recorder.txt",
+      "line": 216,
+      "level": 2,
+      "title": "The inventory"
+    },
+    {
+      "file": "The_ICE_Age.txt",
+      "line": 72,
+      "level": 2,
+      "title": "The scripts, in date order"
+    },
+    {
+      "file": "The_Prototype.txt",
+      "line": 14,
+      "level": 2,
+      "title": "When it was built"
+    },
+    {
+      "file": "The_Table_Image.txt",
+      "line": 644,
+      "level": 2,
+      "title": "MAPTBL.LIB: level layouts"
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 297,
+      "level": 2,
+      "title": "INT.ASM"
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 916,
+      "level": 2,
+      "title": "ADVA.ASM"
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1116,
+      "level": 2,
+      "title": "GAME.ASM"
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1531,
+      "level": 2,
+      "title": "ENDING.ASM"
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1657,
+      "level": 2,
+      "title": "SCROLL.ASM"
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 2224,
+      "level": 2,
+      "title": "ACTSET.ASM"
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 3033,
+      "level": 2,
+      "title": "EFECT.ASM"
+    },
+    {
+      "file": "Unused_Code__Objects__HASHI_to_MIZU.txt",
+      "line": 577,
+      "level": 2,
+      "title": "SHIMA.ASM: platforms"
+    },
+    {
+      "file": "Unused_Code__Objects__HASHI_to_MIZU.txt",
+      "line": 1360,
+      "level": 2,
+      "title": "Other files with notable findings"
+    },
+    {
+      "file": "Unused_Code__Objects__HASHI_to_MIZU.txt",
+      "line": 1430,
+      "level": 3,
+      "title": "Hazards and blocks"
+    },
+    {
+      "file": "Unused_Code__Objects__HASHI_to_MIZU.txt",
+      "line": 1449,
+      "level": 3,
+      "title": "Platforms and LZ gadgets"
+    },
+    {
+      "file": "Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt",
+      "line": 713,
+      "level": 2,
+      "title": "Habits shared by the boss files"
+    },
+    {
+      "file": "Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt",
+      "line": 754,
+      "level": 3,
+      "title": "<code>moveq #63-1</code>: “the number of object slots”"
+    },
+    {
+      "file": "Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt",
+      "line": 1313,
+      "level": 2,
+      "title": "BTEN.ASM"
+    },
+    {
+      "file": "Unused_Code__Player__Rings_and_Monitors.txt",
+      "line": 57,
+      "level": 2,
+      "title": "PLAYER.ASM"
+    },
+    {
+      "file": "Unused_Code__Player__Rings_and_Monitors.txt",
+      "line": 594,
+      "level": 3,
+      "title": "Before <code>end</code>"
+    },
+    {
+      "file": "Unused_Code__The_Unlinked_Files.txt",
+      "line": 716,
+      "level": 2,
+      "title": "ACT.ASM (1991-03-11): test objects, scenery sprites, PHOTO’s objects"
+    },
+    {
+      "file": "Unused_Code__The_Unlinked_Files.txt",
+      "line": 801,
+      "level": 3,
+      "title": "After <code>end</code> (K3, <code>ACT.ASM:291-784</code>)"
+    }
+  ],
+  "claims": [
+    {
+      "file": "Cut_Engine_Features.txt",
+      "line": 77,
+      "claim": "and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code id=\"ref-ENDING.ASM\">ENDING.ASM:43</code>]]",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only '* move.w #$92*256+$02,(a6) ;window set'."
+    },
+    {
+      "file": "EQU_LIB_and_MACRO_LIB.txt",
+      "line": 287,
+      "claim": "and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only '* move.w #$92*256+$02,(a6) ;window set'."
+    },
+    {
+      "file": "Object_IDs.txt",
+      "line": 1206,
+      "claim": "and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only '* move.w #$92*256+$02,(a6) ;window set'."
+    },
+    {
+      "file": "Questions.txt",
+      "line": 1837,
+      "claim": "and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only '* move.w #$92*256+$02,(a6) ;window set'."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 467,
+      "claim": "and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only '* move.w #$92*256+$02,(a6) ;window set'."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1275,
+      "claim": "and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only '* move.w #$92*256+$02,(a6) ;window set'."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1587,
+      "claim": "and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only '* move.w #$92*256+$02,(a6) ;window set'."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1916,
+      "claim": "and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only '* move.w #$92*256+$02,(a6) ;window set'."
+    },
+    {
+      "file": "Cut_Engine_Features.txt",
+      "line": 13,
+      "claim": "[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code id=\"ref-af_scrz\">af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "EQU_LIB_and_MACRO_LIB.txt",
+      "line": 856,
+      "claim": "[[#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "Object_Placement.txt",
+      "line": 109,
+      "claim": "[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "Questions.txt",
+      "line": 1682,
+      "claim": "[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "The_Table_Image.txt",
+      "line": 659,
+      "claim": "[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 450,
+      "claim": "[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1329,
+      "claim": "[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1899,
+      "claim": "[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 2267,
+      "claim": "[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]]",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB:147 is 'af_scrz equ 12 * scroll ride mode   3_scrollz' (* comment, not ';3_scrollz')."
+    },
+    {
+      "file": "Mysteries_Solved.txt",
+      "line": 172,
+      "claim": "The same idiom, commented <code>;ワーク数</code> (“number of work slots”), appears in [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code id=\"ref-BOSS4.ASM\">BOSS4.ASM:135</code>]], <code>:314</code>, <code>:696</code>, [[The Sonic Code Book/Module Map#row-BOSS5.ASM|<code id=\"ref-BOSS5.ASM\">BOSS5.ASM:395</code>]], [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code id=\"ref-BOSS6.ASM\">BOSS6.ASM:169</code>]] and [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code>MASIN.ASM:194</code>]].",
+      "reason": "Audit: in real SONIC1/JPN only MASIN.ASM:194 has ';ワーク数'; BOSS5.ASM:395 has English ';numbers of buffers.' and BOSS4:135/314/696 and BOSS6:169 have no comment."
+    },
+    {
+      "file": "Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt",
+      "line": 761,
+      "claim": "The same idiom, commented <code>;ワーク数</code> (“number of work slots”), appears in [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:135</code>]], <code>:314</code>, <code>:696</code>, [[The Sonic Code Book/Module Map#row-BOSS5.ASM|<code>BOSS5.ASM:395</code>]], [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code>BOSS6.ASM:169</code>]] and [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code>MASIN.ASM:194</code>]].",
+      "reason": "Audit: in real SONIC1/JPN only MASIN.ASM:194 has ';ワーク数'; BOSS5.ASM:395 has English ';numbers of buffers.' and BOSS4:135/314/696 and BOSS6:169 have no comment."
+    },
+    {
+      "file": "Mysteries_Solved.txt",
+      "line": 189,
+      "claim": "[[The Sonic Code Book/Module Map#row-BTEN.ASM|<code id=\"ref-BTEN.ASM\">BTEN.ASM:73</code>]]",
+      "reason": "Audit: real SONIC1/JPN has 'btentbl:' on line 72 and 'dc.w 0,10000/10,1000/10,10/10' on line 73 (two lines, not one line at :73)."
+    },
+    {
+      "file": "Mysteries_Solved.txt",
+      "line": 191,
+      "claim": "<pre>btentbl:\tdc.w\t0,10000/10,1000/10,10/10</pre>",
+      "reason": "Audit: real SONIC1/JPN splits this across BTEN.ASM:72 ('btentbl:') and BTEN.ASM:73 ('dc.w 0,10000/10,1000/10,10/10')."
+    },
+    {
+      "file": "Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt",
+      "line": 1318,
+      "claim": "[[The Sonic Code Book/Module Map#row-BTEN.ASM|<code>BTEN.ASM:73</code>]]",
+      "reason": "Audit: real SONIC1/JPN has 'btentbl:' on line 72 and 'dc.w 0,10000/10,1000/10,10/10' on line 73 (two lines, not one line at :73)."
+    },
+    {
+      "file": "Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt",
+      "line": 1320,
+      "claim": "<pre>btentbl:\tdc.w\t0,10000/10,1000/10,10/10</pre>",
+      "reason": "Audit: real SONIC1/JPN splits this across BTEN.ASM:72 ('btentbl:') and BTEN.ASM:73 ('dc.w 0,10000/10,1000/10,10/10')."
+    },
+    {
+      "file": "The_Demo_Recorder.txt",
+      "line": 97,
+      "claim": "[[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code>SPGAME.ASM:75-78</code>]] carries the same block",
+      "reason": "Audit: real SONIC1/JPN SPGAME.ASM:75-78 uses '* tst.w demoflag / * bne.b ?demo / * move.w #0,(a1)' with no swbuffer or gmmode (and lines 73-74 are live)."
+    },
+    {
+      "file": "The_Demo_Recorder.txt",
+      "line": 264,
+      "claim": "the same init block as [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:206</code>]]",
+      "reason": "Audit: real SONIC1/JPN SPGAME.ASM:68-78 uses demoflag and (a1) rather than gmmode and swbuffer, and lines 73-74 are live."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 1106,
+      "claim": "the same init block as [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:206</code>]]",
+      "reason": "Audit: real SONIC1/JPN SPGAME.ASM:68-78 uses demoflag and (a1) rather than gmmode and swbuffer, and lines 73-74 are live."
+    },
+    {
+      "file": "The_Demo_Recorder.txt",
+      "line": 23,
+      "claim": "[[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:801</code>]] [[The Sonic Code Book/Symbol Cross-Reference#row-replaytbl2|<code id=\"ref-replaytbl2\">replaytbl2</code>]]",
+      "reason": "Audit: real SONIC1/JPN GAME.ASM:801 is '* dc.l swbuffer'; 'replaytbl2:' is at GAME.ASM:802."
+    },
+    {
+      "file": "Unused_Code__Engine_Files.txt",
+      "line": 3043,
+      "claim": "<code>:59</code>",
+      "reason": "Audit: real SONIC1/JPN EFECT.ASM:59 is '* lea himawaricg+$200(pc),a1', not '* lea takicg+$100(pc),a1' (which is only at :43)."
+    },
+    {
+      "file": "Unused_Code__Objects__HASHI_to_MIZU.txt",
+      "line": 617,
+      "claim": "and STEP.ASM:60.",
+      "reason": "Audit: real SONIC1/JPN STEP.ASM:60 is '* move.w #$4480,sproffset(a1)', not sproffset(a0) (ELEV:78 and PEDAL:43 use a0)."
+    },
+    {
+      "file": "Unused_Code__Objects__HASHI_to_MIZU.txt",
+      "line": 1451,
+      "claim": "STEP:60",
+      "reason": "Audit: real SONIC1/JPN STEP.ASM:60 uses sproffset(a1), not sproffset(a0) (ELEV:78 and PEDAL:43 use a0)."
+    },
+    {
+      "file": "Unused_Code__Objects__HASHI_to_MIZU.txt",
+      "line": 1443,
+      "claim": "FBLOCK:36",
+      "reason": "Audit: real SONIC1/JPN has 'move.w #$5c0,yposi_mm(a0)' at FBLOCK.ASM:35; line 36 is '* move.b #2,userflag(a0)'."
+    },
+    {
+      "file": "Questions.txt",
+      "line": 1280,
+      "claim": "<code>bgsprb</code>/<code>bgsprz</code> have theirs commented out (<code>*\tsub.w\tscrb_h_posit,d0</code>, <code>:344-347</code>, <code>:372-375</code>)",
+      "reason": "Audit: real SONIC1/JPN ACT.ASM:373 (bgsprz) uses '* sub.w scrz_h_posit,d0', not scrb_h_posit (only bgsprb at :345 uses scrb_h_posit)."
+    },
+    {
+      "file": "Unused_Code__The_Unlinked_Files.txt",
+      "line": 805,
+      "claim": "<code>bgsprb</code>/<code>bgsprz</code> have theirs commented out (<code>*\tsub.w\tscrb_h_posit,d0</code>, <code>:344-347</code>, <code>:372-375</code>)",
+      "reason": "Audit: real SONIC1/JPN ACT.ASM:373 (bgsprz) uses '* sub.w scrz_h_posit,d0', not scrb_h_posit (only bgsprb at :345 uses scrb_h_posit)."
+    },
+    {
+      "file": "Questions.txt",
+      "line": 1294,
+      "claim": "<code>:462-471</code> sit after <code>de1991die</code>’s <code>rts</code> (a timer <code>4*60</code>, then a jump to <code>$120-$80+scra_h_posit</code>)",
+      "reason": "Audit: real SONIC1/JPN ACT.ASM puts 'move.b #4*60,pattimm(a0)' at :441 (before ?jump); :462-471 only decrements pattimm(a0) and contains no '4*60'."
+    },
+    {
+      "file": "Unused_Code__The_Unlinked_Files.txt",
+      "line": 819,
+      "claim": "<code>:462-471</code> sit after <code>de1991die</code>’s <code>rts</code> (a timer <code>4*60</code>, then a jump to <code>$120-$80+scra_h_posit</code>)",
+      "reason": "Audit: real SONIC1/JPN ACT.ASM puts 'move.b #4*60,pattimm(a0)' at :441 (before ?jump); :462-471 only decrements pattimm(a0) and contains no '4*60'."
+    },
+    {
+      "file": "The_ICE_Age.txt",
+      "line": 191,
+      "claim": "The last line is always a placeholder, <code>b 0XXXXX,mw</code>",
+      "reason": "Audit: in real SONIC1/JPN only 8 of 9 .CMD files end with 'b 0XXXXX,mw'; G.CMD does not contain it."
+    },
+    {
+      "file": "Boss_Comments__Translated.txt",
+      "line": 225,
+      "claim": "BOSS7:542-550",
+      "reason": "Audit: real SONIC1/JPN BOSS7.ASM B10 comments extend to line 552 ('本体のステータスをもらう。' is at BOSS7.ASM:552, 2 lines past 550)."
+    },
+    {
+      "file": "The_Prototype.txt",
+      "line": 36,
+      "claim": "<code>*n1/24</code> on the replaced halving, <code>*4/23</code> on the 3/4 reduction ([[The Sonic Code Book/Module Map#row-HASHI.ASM|<code id=\"ref-HASHI.ASM\">HASHI.ASM:169-171</code>]])",
+      "reason": "Audit: real SONIC1/JPN HASHI.ASM has '*n1/24' at line 168; lines 169-171 contain only the '*4/23' lines."
+    },
+    {
+      "file": "Unused_Code__Player__Rings_and_Monitors.txt",
+      "line": 693,
+      "claim": "<code>:530</code>",
+      "reason": "Audit: real SONIC1/JPN PLAYER.ASM has 'move.w plmaxspdwk,d6' at line 529 and 'asl.w #1,d6' at line 530 (:529-530, not :530 alone)."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1899,
+      "claim": "SISOO.ASM English comment lines = 5",
+      "reason": "Audit: real SONIC1/JPN SISOO.ASM has 6 English comment lines under the stated heuristic, not 5."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1910,
+      "claim": "FRIEND.ASM English comment lines = 42",
+      "reason": "Audit: real SONIC1/JPN FRIEND.ASM has 47 English comment lines under the stated heuristic, not 42."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1921,
+      "claim": "PLAYER.ASM English comment lines = 92",
+      "reason": "Audit: real SONIC1/JPN PLAYER.ASM has 119 English comment lines under the stated heuristic, not 92."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1943,
+      "claim": "IO.ASM English comment lines = 106",
+      "reason": "Audit: real SONIC1/JPN IO.ASM has 212 English comment lines under the stated heuristic, not 106."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1954,
+      "claim": "SCROLL.ASM English comment lines = 90",
+      "reason": "Audit: real SONIC1/JPN SCROLL.ASM has 224 English comment lines under the stated heuristic, not 90."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1965,
+      "claim": "SCRCHK.ASM English comment lines = 19",
+      "reason": "Audit: real SONIC1/JPN SCRCHK.ASM has 35 English comment lines under the stated heuristic, not 19."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1976,
+      "claim": "BREAK.ASM English comment lines = 2",
+      "reason": "Audit: real SONIC1/JPN BREAK.ASM has 1 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1987,
+      "claim": "COLI.ASM English comment lines = 20",
+      "reason": "Audit: real SONIC1/JPN COLI.ASM has 40 English comment lines under the stated heuristic, not 20."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 1998,
+      "claim": "SPACT.ASM English comment lines = 10",
+      "reason": "Audit: real SONIC1/JPN SPACT.ASM has 14 English comment lines under the stated heuristic, not 10."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2009,
+      "claim": "ENDING.ASM English comment lines = 14",
+      "reason": "Audit: real SONIC1/JPN ENDING.ASM has 29 English comment lines under the stated heuristic, not 14."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2020,
+      "claim": "FCOL.ASM English comment lines = 55",
+      "reason": "Audit: real SONIC1/JPN FCOL.ASM has 108 English comment lines under the stated heuristic, not 55."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2053,
+      "claim": "DEVTBL.ASM English comment lines = 67",
+      "reason": "Audit: real SONIC1/JPN DEVTBL.ASM has 135 English comment lines under the stated heuristic, not 67."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2064,
+      "claim": "ENEMY.ASM English comment lines = 8",
+      "reason": "Audit: real SONIC1/JPN ENEMY.ASM has 9 English comment lines under the stated heuristic, not 8."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2108,
+      "claim": "BROBO.ASM English comment lines = 10",
+      "reason": "Audit: real SONIC1/JPN BROBO.ASM has 9 English comment lines under the stated heuristic, not 10."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2119,
+      "claim": "ETC.ASM English comment lines = 6",
+      "reason": "Audit: real SONIC1/JPN ETC.ASM has 24 English comment lines under the stated heuristic, not 6."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2130,
+      "claim": "MDICE.ASM English comment lines = 7",
+      "reason": "Audit: real SONIC1/JPN MDICE.ASM has 26 English comment lines under the stated heuristic, not 7."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2174,
+      "claim": "UNI.ASM English comment lines = 7",
+      "reason": "Audit: real SONIC1/JPN UNI.ASM has 3 English comment lines under the stated heuristic, not 7."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2196,
+      "claim": "ZONESCD.LIB English comment lines = 0",
+      "reason": "Audit: real SONIC1/JPN ZONESCD.LIB has 6 English comment lines under the stated heuristic, not 0."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "ACT (15/2)",
+      "reason": "Audit: real SONIC1/JPN ACT.ASM has 0 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "ARUMA (7/7)",
+      "reason": "Audit: real SONIC1/JPN ARUMA.ASM has 6 English comment lines under the stated heuristic, not 7."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "AWA (22/9)",
+      "reason": "Audit: real SONIC1/JPN AWA.ASM has 10 English comment lines under the stated heuristic, not 9."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "BALL (10/6)",
+      "reason": "Audit: real SONIC1/JPN BALL.ASM has 2 English comment lines under the stated heuristic, not 6."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "BAT (9/6)",
+      "reason": "Audit: real SONIC1/JPN BAT.ASM has 7 English comment lines under the stated heuristic, not 6."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "BELT (1/1)",
+      "reason": "Audit: real SONIC1/JPN BELT.ASM has 3 English comment lines under the stated heuristic, not 1."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "BGSPR (1/0)",
+      "reason": "Audit: real SONIC1/JPN BGSPR.ASM has 4 English comment lines under the stated heuristic, not 0."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "BRKABE (3/2)",
+      "reason": "Audit: real SONIC1/JPN BRKABE.ASM has 1 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "BTEN (3/2)",
+      "reason": "Audit: real SONIC1/JPN BTEN.ASM has 0 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "BUTA (17/8)",
+      "reason": "Audit: real SONIC1/JPN BUTA.ASM has 5 English comment lines under the stated heuristic, not 8."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "CONT (18/4)",
+      "reason": "Audit: real SONIC1/JPN CONT.ASM has 17 English comment lines under the stated heuristic, not 4."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "DAI2 (8/4)",
+      "reason": "Audit: real SONIC1/JPN DAI2.ASM has 3 English comment lines under the stated heuristic, not 4."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "DAI4 (3/5)",
+      "reason": "Audit: real SONIC1/JPN DAI4.ASM has 4 English comment lines under the stated heuristic, not 5."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "DOOR (9/4)",
+      "reason": "Audit: real SONIC1/JPN DOOR.ASM has 2 English comment lines under the stated heuristic, not 4."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "ENDDEMO (27/23)",
+      "reason": "Audit: real SONIC1/JPN ENDDEMO.ASM has 34 English comment lines under the stated heuristic, not 23."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "ETCSPR (12/3)",
+      "reason": "Audit: real SONIC1/JPN ETCSPR.ASM has 5 English comment lines under the stated heuristic, not 3."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "GOLE (10/5)",
+      "reason": "Audit: real SONIC1/JPN GOLE.ASM has 7 English comment lines under the stated heuristic, not 5."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "HAGURUMA (1/1)",
+      "reason": "Audit: real SONIC1/JPN HAGURUMA.ASM has 3 English comment lines under the stated heuristic, not 1."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "HASHI (3/5)",
+      "reason": "Audit: real SONIC1/JPN HASHI.ASM has 6 English comment lines under the stated heuristic, not 5."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "IMO (24/7)",
+      "reason": "Audit: real SONIC1/JPN IMO.ASM has 1 English comment lines under the stated heuristic, not 7."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "ITEM (12/22)",
+      "reason": "Audit: real SONIC1/JPN ITEM.ASM has 23 English comment lines under the stated heuristic, not 22."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "KAMERE (14/11)",
+      "reason": "Audit: real SONIC1/JPN KAMERE.ASM has 10 English comment lines under the stated heuristic, not 11."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "KANI (7/12)",
+      "reason": "Audit: real SONIC1/JPN KANI.ASM has 11 English comment lines under the stated heuristic, not 12."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "LOGO (2/7)",
+      "reason": "Audit: real SONIC1/JPN LOGO.ASM has 19 English comment lines under the stated heuristic, not 7."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "MOGURA (7/10)",
+      "reason": "Audit: real SONIC1/JPN MOGURA.ASM has 8 English comment lines under the stated heuristic, not 10."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "MUSI (6/6)",
+      "reason": "Audit: real SONIC1/JPN MUSI.ASM has 5 English comment lines under the stated heuristic, not 6."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "PATA (8/5)",
+      "reason": "Audit: real SONIC1/JPN PATA.ASM has 4 English comment lines under the stated heuristic, not 5."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "PEDAL (2/1)",
+      "reason": "Audit: real SONIC1/JPN PEDAL.ASM has 0 English comment lines under the stated heuristic, not 1."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "PLAYSUB (21/27)",
+      "reason": "Audit: real SONIC1/JPN PLAYSUB.ASM has 28 English comment lines under the stated heuristic, not 27."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "SAVE (6/2)",
+      "reason": "Audit: real SONIC1/JPN SAVE.ASM has 1 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "SCORE (4/21)",
+      "reason": "Audit: real SONIC1/JPN SCORE.ASM has 28 English comment lines under the stated heuristic, not 21."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "SHIMA (6/1)",
+      "reason": "Audit: real SONIC1/JPN SHIMA.ASM has 0 English comment lines under the stated heuristic, not 1."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "SJUMP (6/2)",
+      "reason": "Audit: real SONIC1/JPN SJUMP.ASM has 3 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "SPRSCR (14/8)",
+      "reason": "Audit: real SONIC1/JPN SPRSCR.ASM has 15 English comment lines under the stated heuristic, not 8."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "STEP (1/2)",
+      "reason": "Audit: real SONIC1/JPN STEP.ASM has 1 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "TEKYU (4/2)",
+      "reason": "Audit: real SONIC1/JPN TEKYU.ASM has 1 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "THASHI (15/4)",
+      "reason": "Audit: real SONIC1/JPN THASHI.ASM has 1 English comment lines under the stated heuristic, not 4."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "USA (2/1)",
+      "reason": "Audit: real SONIC1/JPN USA.ASM has 0 English comment lines under the stated heuristic, not 1."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "YADO (12/4)",
+      "reason": "Audit: real SONIC1/JPN YADO.ASM has 3 English comment lines under the stated heuristic, not 4."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "YOGAN (28/14)",
+      "reason": "Audit: real SONIC1/JPN YOGAN.ASM has 12 English comment lines under the stated heuristic, not 14."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2212,
+      "claim": "ZONE (180/29)",
+      "reason": "Audit: real SONIC1/JPN ZONE.ASM has 47 English comment lines under the stated heuristic, not 29."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "ACTION (34)",
+      "reason": "Audit: real SONIC1/JPN ACTION.ASM has 85 English comment lines under the stated heuristic, not 34."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "ADVA (17)",
+      "reason": "Audit: real SONIC1/JPN ADVA.ASM has 50 English comment lines under the stated heuristic, not 17."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "BELTC (4)",
+      "reason": "Audit: real SONIC1/JPN BELTC.ASM has 3 English comment lines under the stated heuristic, not 4."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "COLOR (40)",
+      "reason": "Audit: real SONIC1/JPN COLOR.ASM has 119 English comment lines under the stated heuristic, not 40."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "DIRCOL (19)",
+      "reason": "Audit: real SONIC1/JPN DIRCOL.ASM has 60 English comment lines under the stated heuristic, not 19."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "EQU.LIB (67)",
+      "reason": "Audit: real SONIC1/JPN EQU.LIB has 233 English comment lines under the stated heuristic, not 67."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "GAME (31)",
+      "reason": "Audit: real SONIC1/JPN GAME.ASM has 53 English comment lines under the stated heuristic, not 31."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "ICD_BLK4.PRG (36)",
+      "reason": "Audit: real SONIC1/JPN ICD_BLK4.PRG has 79 English comment lines under the stated heuristic, not 36."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "INT (39)",
+      "reason": "Audit: real SONIC1/JPN INT.ASM has 69 English comment lines under the stated heuristic, not 39."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "MACRO.LIB (3)",
+      "reason": "Audit: real SONIC1/JPN MACRO.LIB has 51 English comment lines under the stated heuristic, not 3."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "MAIN (8)",
+      "reason": "Audit: real SONIC1/JPN MAIN.ASM has 18 English comment lines under the stated heuristic, not 8."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "MAPTBL.LIB (9)",
+      "reason": "Audit: real SONIC1/JPN MAPTBL.LIB has 1 English comment lines under the stated heuristic, not 9."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "PHOTO (10)",
+      "reason": "Audit: real SONIC1/JPN PHOTO.ASM has 17 English comment lines under the stated heuristic, not 10."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "ROT (1)",
+      "reason": "Audit: real SONIC1/JPN ROT.ASM has 36 English comment lines under the stated heuristic, not 1."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "SHOOTER (2)",
+      "reason": "Audit: real SONIC1/JPN SHOOTER.ASM has 1 English comment lines under the stated heuristic, not 2."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "SPGAME (49)",
+      "reason": "Audit: real SONIC1/JPN SPGAME.ASM has 71 English comment lines under the stated heuristic, not 49."
+    },
+    {
+      "file": "Source_Comments__Translated.txt",
+      "line": 2216,
+      "claim": "SPRSCR.LIB (1)",
+      "reason": "Audit: real SONIC1/JPN SPRSCR.LIB has 0 English comment lines under the stated heuristic, not 1."
+    }
+  ]
+}

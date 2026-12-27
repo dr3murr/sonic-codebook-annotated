@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbol Cross-Reference — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html" class="active">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Symbol_Cross-Reference.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading">Symbol Cross-Reference</h1>
+      <div class="page-meta"><span class="badge-clean">0 verified false claims</span></div>
+    </div>
+    <p><em>Appendix B</em><br><em>Every public name, matched</em></p>
+<p>Every symbol in the original tree’s ICE symbol file <code>AC.EVT</code> and the table exports <code>TBL.EQU</code> / <code>ACTTBL.EQU</code>, matched to the disassembly by REV01 address. The disassembly side comes from a bit-perfect REV01 build of <code>s1disasm-AS_2026-02</code> with an AS symbol map. A label shown as <code>Label+$n</code> means no disassembly label sits exactly at that address. “Module” is the original file whose range contains the address (<a href="Module_Map.html">Appendix A</a>). Data, table and sound symbols have no disassembly <em>file</em> because they are <code>binclude</code>d data. Context and caveats: <a href="Reading_the_Symbol_Files.html">Chapter 19</a>.</p>
+<p>Use the search box (or your browser’s find) to look a name up.</p>
+<h2 id="Public_constants">Public constants</h2>
+<p>Values exported through <code>AC.EVT</code> that are not addresses (object-field offsets, tuning constants). “Defined in” is the first file that defines the name; several files define the same field.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Value</th><th>Original</th><th>Defined in</th></tr>
+<tr><td><code>$0</code></td><td><code>sysdirec</code></td><td>GAME.ASM</td></tr>
+<tr><td><code>$2</code></td><td><code>sysdirspd</code></td><td>GAME.ASM</td></tr>
+<tr><td><code>$C</code></td><td><code>pladdspd</code></td><td>ITEM.ASM</td></tr>
+<tr><td><code>$30</code></td><td><code>nocolitimer</code></td><td>BALL.ASM</td></tr>
+<tr><td><code>$32</code></td><td><code>mutekitimer</code></td><td>COLI.ASM</td></tr>
+<tr><td><code>$32</code></td><td><code>plawacounter</code></td><td>AWA.ASM</td></tr>
+<tr><td><code>$34</code></td><td><code>speeduptimer</code></td><td>COLI.ASM</td></tr>
+<tr><td><code>$36</code></td><td><code>footdir</code></td><td>PLAYER.ASM</td></tr>
+<tr id="row-fcolflag"><td><code>$38</code></td><td><code>fcolflag</code><sup><a href="Foot_Collision.html#ref-fcolflag">17</a></sup></td><td>BELT.ASM</td></tr>
+<tr><td><code>$3A</code></td><td><code>dietimer</code></td><td>PLAYER.ASM</td></tr>
+<tr><td><code>$3C</code></td><td><code>jumpflag</code></td><td>AWA.ASM</td></tr>
+<tr><td><code>$3D</code></td><td><code>rideactwkno</code></td><td>HASHI.ASM</td></tr>
+<tr><td><code>$3E</code></td><td><code>falltimer</code></td><td>AWA.ASM</td></tr>
+<tr><td><code>$80</code></td><td><code>plretspd</code></td><td>ITEM.ASM</td></tr>
+<tr><td><code>$80</code></td><td><code>plstaspd</code></td><td>PLAYER.ASM</td></tr>
+<tr><td><code>$380</code></td><td><code>pljump_w</code></td><td>PLAYER.ASM</td></tr>
+<tr><td><code>$600</code></td><td><code>plmaxspd</code></td><td>ITEM.ASM</td></tr>
+<tr><td><code>$680</code></td><td><code>pljump</code></td><td>PLAYER.ASM</td></tr>
+<tr id="row-swbuffer"><td><code>$80000</code></td><td><code>swbuffer</code><sup><a href="The_ICE_Age.html#ref-swbuffer" class="tainted-link"><span style="color:#c00000;">5</span></a></sup><sup><a href="The_Demo_Recorder.html#ref-swbuffer" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td></tr>
+<tr id="row-jumpdotmax"><td><code>-$8</code></td><td><code>jumpdotmax</code><sup><a href="Foot_Collision.html#ref-jumpdotmax">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-jumpdotmax">19</a></sup></td><td>PLAYER.ASM</td></tr></tbody></table></div>
+<h2 id="Addresses">Addresses</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Address</th><th>Original</th><th>Module</th><th>Disassembly label</th><th>Disassembly file</th></tr>
+<tr id="row-EntryPoint"><td><code>000206</code></td><td><code>start</code><sup><a href="The_ICE_Age.html#ref-EntryPoint" class="tainted-link"><span style="color:#c00000;">5</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-start">19</a></sup></td><td>MAIN.ASM</td><td><code>EntryPoint</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00043A</code></td><td><code>mdice</code></td><td>MAIN.ASM</td><td><code>loc_43A</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>000462</code></td><td><code>mdice2</code></td><td>MAIN.ASM</td><td><code>loc_462</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-mdiceret"><td><code>000478</code></td><td><code>mdiceret</code><sup><a href="What_s_in_the_Box.html#ref-mdiceret">3</a></sup><sup><a href="The_ICE_Age.html#ref-mdiceret" class="tainted-link"><span style="color:#c00000;">5</span></a></sup><sup><a href="The_Demo_Recorder.html#ref-mdiceret" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>MAIN.ASM</td><td><code>loc_478</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0005F0</code></td><td><code>ascii</code></td><td>MAIN.ASM</td><td><code>Art_Text</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-v_int"><td><code>000B10</code></td><td><code>v_int</code><sup><a href="Reading_the_Symbol_Files.html#ref-v_int">19</a></sup></td><td>INT.ASM</td><td><code>VBlank</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>000B64</code></td><td><code>inte</code></td><td>INT.ASM</td><td><code>VBla_Exit</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-h_int"><td><code>001126</code></td><td><code>h_int</code><sup><a href="Reading_the_Symbol_Files.html#ref-h_int">19</a></sup></td><td>INT.ASM</td><td><code>HBlank</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0011B6</code></td><td><code>ioinit</code></td><td>IO.ASM</td><td><code>JoypadInit</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-swread"><td><code>0011E6</code></td><td><code>swread</code><sup><a href="The_Prototype.html#ref-swread" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-swread">19</a></sup></td><td>IO.ASM</td><td><code>ReadJoypads</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001222</code></td><td><code>vdpinit</code></td><td>IO.ASM</td><td><code>VDPSetupGame</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-ClearScreen"><td><code>0012C4</code></td><td><code>scrinit</code><sup><a href="The_Calendar.html#ref-ClearScreen">7</a></sup></td><td>IO.ASM</td><td><code>ClearScreen</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00134A</code></td><td><code>soundinit</code><sup><a href="Mysteries_Solved.html#ref-DACDriverLoad" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>IO.ASM</td><td><code>DACDriverLoad</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00138E</code></td><td><code>bgmset</code></td><td>IO.ASM</td><td><code>QueueSound1</code></td><td><code>_inc/Queue Sound Routines.asm</code></td></tr>
+<tr><td><code>001394</code></td><td><code>soundset</code></td><td>IO.ASM</td><td><code>QueueSound2</code></td><td><code>_inc/Queue Sound Routines.asm</code></td></tr>
+<tr><td><code>00139A</code></td><td><code>soundset2</code></td><td>IO.ASM</td><td><code>QueueSound3</code></td><td><code>_inc/Queue Sound Routines.asm</code></td></tr>
+<tr id="row-pause"><td><code>0013A0</code></td><td><code>pause</code><sup><a href="The_Workbench.html#ref-pause">4</a></sup><sup><a href="Mysteries_Solved.html#ref-PauseGame" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>IO.ASM</td><td><code>PauseGame</code></td><td><code>_inc/PauseGame.asm</code></td></tr>
+<tr><td><code>001418</code></td><td><code>boxwrt</code></td><td>IO.ASM</td><td><code>TilemapToVRAM</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-bitdev"><td><code>001438</code></td><td><code>bitdev</code><sup><a href="Cut_Engine_Features.html#ref-bitdev" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="The_Dictionary.html#ref-bitdev">18</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-bitdev">19</a></sup></td><td>IO.ASM</td><td><code>NemDec</code></td><td><code>_inc/Nemesis Decompression.asm</code></td></tr>
+<tr id="row-bitdevr"><td><code>00144A</code></td><td><code>bitdevr</code><sup><a href="Cut_Engine_Features.html#ref-bitdevr" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td><td>IO.ASM</td><td><code>NemDecToRAM</code></td><td><code>_inc/Nemesis Decompression.asm</code></td></tr>
+<tr id="row-divdevset"><td><code>001578</code></td><td><code>divdevset</code><sup><a href="Reading_the_Symbol_Files.html#ref-divdevset">19</a></sup></td><td>IO.ASM</td><td><code>AddPLC</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0015AA</code></td><td><code>divdevset2</code></td><td>IO.ASM</td><td><code>NewPLC</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0015D6</code></td><td><code>divdevwkclr</code></td><td>IO.ASM</td><td><code>ClearPLC</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-divdevcnt"><td><code>0015E4</code></td><td><code>divdevcnt</code><sup><a href="Reading_the_Symbol_Files.html#ref-divdevcnt">19</a></sup></td><td>IO.ASM</td><td><code>RunPLC</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00163A</code></td><td><code>bitdevi2</code></td><td>IO.ASM</td><td><code>ProcessDPLC_9Tiles</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001656</code></td><td><code>bitdevi</code></td><td>IO.ASM</td><td><code>ProcessDPLC_3Tiles</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0016E4</code></td><td><code>alldevset</code></td><td>IO.ASM</td><td><code>QuickPLC</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-mapdevr"><td><code>001716</code></td><td><code>mapdevr</code><sup><a href="Cut_Engine_Features.html#ref-mapdevr" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-mapdevr">19</a></sup></td><td>IO.ASM</td><td><code>EniDec</code></td><td><code>_inc/Enigma Decompression.asm</code></td></tr>
+<tr id="row-unlze"><td><code>001894</code></td><td><code>unlze</code><sup><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#ref-unlze">9</a></sup><sup><a href="Cut_Engine_Features.html#ref-unlze" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-unlze">19</a></sup></td><td>IO.ASM</td><td><code>KosDec</code></td><td><code>_inc/Kosinski Decompression.asm</code></td></tr>
+<tr id="row-clchgctr"><td><code>001934</code></td><td><code>clchgctr</code><sup><a href="Reading_the_Symbol_Files.html#ref-clchgctr">19</a></sup></td><td>COLOR.ASM</td><td><code>PaletteCycle</code></td><td><code>_inc/PaletteCycle.asm</code></td></tr>
+<tr><td><code>001954</code></td><td><code>clchgadva</code></td><td>COLOR.ASM</td><td><code>PalCycle_Title</code></td><td><code>_inc/PaletteCycle.asm</code></td></tr>
+<tr><td><code>001DA4</code></td><td><code>fadein</code></td><td>COLOR.ASM</td><td><code>PaletteFadeIn</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001DAA</code></td><td><code>fadein0</code></td><td>COLOR.ASM</td><td><code>PalFadeIn_Alt</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001DDC</code></td><td><code>fadein1</code></td><td>COLOR.ASM</td><td><code>FadeIn_FromBlack</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001E4A</code></td><td><code>fadeout</code></td><td>COLOR.ASM</td><td><code>PaletteFadeOut</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001E6A</code></td><td><code>fadeout1</code></td><td>COLOR.ASM</td><td><code>FadeOut_ToBlack</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001EC8</code></td><td><code>flashin</code></td><td>COLOR.ASM</td><td><code>PaletteWhiteIn</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001F74</code></td><td><code>flashout</code></td><td>COLOR.ASM</td><td><code>PaletteWhiteOut</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>001F94</code></td><td><code>flashout1</code></td><td>COLOR.ASM</td><td><code>WhiteOut_ToWhite</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>002002</code></td><td><code>lclchg</code></td><td>COLOR.ASM</td><td><code>PalCycle_Sega</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0020F4</code></td><td><code>colorset</code></td><td>COLOR.ASM</td><td><code>PalLoad_Fade</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-colorset2"><td><code>002110</code></td><td><code>colorset2</code><sup><a href="Reading_the_Symbol_Files.html#ref-colorset2">19</a></sup></td><td>COLOR.ASM</td><td><code>PalLoad</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>002128</code></td><td><code>colorset3</code></td><td>COLOR.ASM</td><td><code>PalLoad_Fade_Water</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>002144</code></td><td><code>colorset4</code></td><td>COLOR.ASM</td><td><code>PalLoad_Water</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-sync"><td><code>0029A0</code></td><td><code>sync</code><sup><a href="What_s_in_the_Box.html#ref-sync">3</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-sync">19</a></sup></td><td>ETC.ASM</td><td><code>WaitForVBla</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-random"><td><code>0029AC</code></td><td><code>random</code><sup><a href="What_s_in_the_Box.html#ref-random">3</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-random">19</a></sup></td><td>ETC.ASM</td><td><code>RandomNumber</code></td><td><code>_incObj/sub RandomNumber.asm</code></td></tr>
+<tr id="row-sinset"><td><code>0029D2</code></td><td><code>sinset</code><sup><a href="Cut_Gameplay.html#ref-sinset">12</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-sinset">19</a></sup></td><td>ETC.ASM</td><td><code>CalcSine</code></td><td><code>_incObj/sub CalcSine.asm</code></td></tr>
+<tr id="row-atan"><td><code>002C6A</code></td><td><code>atan</code><sup><a href="What_s_in_the_Box.html#ref-atan">3</a></sup><sup><a href="Cut_Gameplay.html#ref-atan">12</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-atan">19</a></sup></td><td>ETC.ASM</td><td><code>CalcAngle</code></td><td><code>_incObj/sub CalcAngle.asm</code></td></tr>
+<tr id="row-GM_Sega"><td><code>002DD2</code></td><td><code>logo</code><sup><a href="What_s_in_the_Box.html#ref-GM_Sega">3</a></sup><sup><a href="The_Calendar.html#ref-GM_Sega">7</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-logo">19</a></sup></td><td>LOGO.ASM</td><td><code>GM_Sega</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-GM_Title"><td><code>002EF4</code></td><td><code>adva</code><sup><a href="What_s_in_the_Box.html#ref-GM_Title">3</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-adva">19</a></sup></td><td>ADVA.ASM</td><td><code>GM_Title</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>003796</code></td><td><code>soundtblg</code></td><td>GAME.ASM</td><td><code>MusicList</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-GM_Level"><td><code>00379E</code></td><td><code>game</code><sup><a href="What_s_in_the_Box.html#ref-GM_Level">3</a></sup><sup><a href="Cut_Engine_Features.html#ref-GM_Level" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-game">19</a></sup></td><td>GAME.ASM</td><td><code>GM_Level</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-Level_MainLoop"><td><code>003ADE</code></td><td><code>gameloop</code><sup><a href="The_Calendar.html#ref-Level_MainLoop">7</a></sup><sup><a href="The_Demo_Recorder.html#ref-gameloop" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>Level_MainLoop</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>003B6A</code></td><td><code>gameend2</code></td><td>GAME.ASM</td><td><code>Level_EndDemo</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-gameloop2"><td><code>003B94</code></td><td><code>gameloop2</code><sup><a href="The_Demo_Recorder.html#ref-gameloop2" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>Level_FDLoop</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-LZWaterFeatures"><td><code>003BCC</code></td><td><code>watercnt</code><sup><a href="The_Calendar.html#ref-LZWaterFeatures">7</a></sup></td><td>GAME.ASM</td><td><code>LZWaterFeatures</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003C2C</code></td><td><code>waterpositbl</code></td><td>GAME.ASM</td><td><code>WaterHeight</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003C34</code></td><td><code>watercntsub</code></td><td>GAME.ASM</td><td><code>LZDynamicWater</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003C5E</code></td><td><code>watertbl</code></td><td>GAME.ASM</td><td><code>DynWater_Index</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003C66</code></td><td><code>water1chk</code></td><td>GAME.ASM</td><td><code>DynWater_LZ1</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003CD2</code></td><td><code>water1chk2</code></td><td>GAME.ASM</td><td><code>DynWater_LZ1+$6C</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003CF6</code></td><td><code>water1chk3</code></td><td>GAME.ASM</td><td><code>DynWater_LZ1+$90</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003CF8</code></td><td><code>water2chk</code></td><td>GAME.ASM</td><td><code>DynWater_LZ2</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003D1A</code></td><td><code>water3chk</code></td><td>GAME.ASM</td><td><code>DynWater_LZ3</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003D60</code></td><td><code>water3chk2</code></td><td>GAME.ASM</td><td><code>DynWater_LZ3+$46</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003DAA</code></td><td><code>water3chk3</code></td><td>GAME.ASM</td><td><code>DynWater_LZ3+$90</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003DD4</code></td><td><code>water3chk4</code></td><td>GAME.ASM</td><td><code>DynWater_LZ3+$BA</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003E10</code></td><td><code>water3chk5</code></td><td>GAME.ASM</td><td><code>DynWater_LZ3+$F6</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003E1E</code></td><td><code>water4chk</code></td><td>GAME.ASM</td><td><code>DynWater_SBZ3</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003E34</code></td><td><code>watercoli</code></td><td>GAME.ASM</td><td><code>LZWindTunnels</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003F0E</code></td><td><code>watercolitbl</code></td><td>GAME.ASM</td><td><code>LZWind_Data</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr id="row-mizucoli"><td><code>003F36</code></td><td><code>mizucoli</code><sup><a href="Mysteries_Solved.html#ref-mizucoli" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>GAME.ASM</td><td><code>LZWaterSlides</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr><td><code>003FC2</code></td><td><code>mizuflagtbl</code></td><td>GAME.ASM</td><td><code>Slide_Speeds</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr id="row-mizutbl"><td><code>003FCA</code></td><td><code>mizutbl</code><sup><a href="Mysteries_Solved.html#ref-mizutbl" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>GAME.ASM</td><td><code>Slide_Chunks</code></td><td><code>_inc/LZWaterFeatures.asm</code></td></tr>
+<tr id="row-swbufset"><td><code>003FD2</code></td><td><code>swbufset</code><sup><a href="The_Demo_Recorder.html#ref-swbufset" class="tainted-link"><span style="color:#c00000;">16</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-swbufset">19</a></sup></td><td>GAME.ASM</td><td><code>MoveSonicInDemo</code></td><td><code>_inc/MoveSonicInDemo.asm</code></td></tr>
+<tr id="row-MDemo_On"><td><code>004012</code></td><td><code>replay</code><sup><a href="The_Calendar.html#ref-MDemo_On">7</a></sup><sup><a href="The_Demo_Recorder.html#ref-replay" class="tainted-link"><span style="color:#c00000;">16</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-replay">19</a></sup></td><td>GAME.ASM</td><td><code>MDemo_On</code></td><td><code>_inc/MoveSonicInDemo.asm</code></td></tr>
+<tr id="row-replaytbl"><td><code>004082</code></td><td><code>replaytbl</code><sup><a href="The_Demo_Recorder.html#ref-replaytbl" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>DemoDataPtr</code></td><td><code>_inc/MoveSonicInDemo.asm</code></td></tr>
+<tr id="row-replaytbl2"><td><code>0040A2</code></td><td><code>replaytbl2</code><sup><a href="The_Demo_Recorder.html#ref-replaytbl2" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>DemoEndDataPtr</code></td><td><code>_inc/MoveSonicInDemo.asm</code></td></tr>
+<tr id="row-swbufdat"><td><code>0040C2</code></td><td><code>swbufdat</code><sup><a href="Byte_for_Byte.html#ref-swbufdat">2</a></sup><sup><a href="The_Demo_Recorder.html#ref-swbufdat" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>Demo_Unused</code></td><td><code>_inc/MoveSonicInDemo.asm</code></td></tr>
+<tr><td><code>0040F2</code></td><td><code>scdset</code></td><td>GAME.ASM</td><td><code>ColIndexLoad</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004102</code></td><td><code>scdsettbl</code></td><td>GAME.ASM</td><td><code>ColPointers</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00411A</code></td><td><code>sysdirinit</code></td><td>GAME.ASM</td><td><code>OscillateNumInit</code></td><td><code>_inc/Oscillatory Routines.asm</code></td></tr>
+<tr><td><code>00412E</code></td><td><code>sysdirinittbl</code></td><td>GAME.ASM</td><td><code>OscillateNumInit+$14</code></td><td><code>_inc/Oscillatory Routines.asm</code></td></tr>
+<tr><td><code>004170</code></td><td><code>sysdircnt</code></td><td>GAME.ASM</td><td><code>OscillateNumDo</code></td><td><code>_inc/Oscillatory Routines.asm</code></td></tr>
+<tr><td><code>0041C8</code></td><td><code>sysdirtbl</code></td><td>GAME.ASM</td><td><code>OscillateNumDo+$58</code></td><td><code>_inc/Oscillatory Routines.asm</code></td></tr>
+<tr><td><code>004208</code></td><td><code>syspatchg</code></td><td>GAME.ASM</td><td><code>Sync1</code>, <code>SynchroAnimate</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004276</code></td><td><code>clearcheck</code></td><td>GAME.ASM</td><td><code>SignpostArtLoad</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-zone0demo"><td><code>0042AE</code></td><td><code>zone0demo</code><sup><a href="The_Demo_Recorder.html#ref-zone0demo" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>Demo_GHZ</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-zone1demo"><td><code>00432E</code></td><td><code>zone1demo</code><sup><a href="The_Demo_Recorder.html#ref-zone1demo" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>Demo_MZ</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-zone2demo"><td><code>00445E</code></td><td><code>zone2demo</code><sup><a href="The_Demo_Recorder.html#ref-zone2demo" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>Demo_SYZ</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-zone6demo"><td><code>0044DE</code></td><td><code>zone6demo</code><sup><a href="The_Demo_Recorder.html#ref-zone6demo" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>GAME.ASM</td><td><code>Demo_SS</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-GM_Special"><td><code>0045DE</code></td><td><code>spgame</code><sup><a href="What_s_in_the_Box.html#ref-GM_Special">3</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-spgame">19</a></sup></td><td>SPGAME.ASM</td><td><code>GM_Special</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00472C</code></td><td><code>spgameloop</code></td><td>SPGAME.ASM</td><td><code>SS_MainLoop</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004772</code></td><td><code>spgameend</code></td><td>SPGAME.ASM</td><td><code>SS_ChkEnd+$A</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00479C</code></td><td><code>spgameloop2</code></td><td>SPGAME.ASM</td><td><code>SS_FinLoop</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004852</code></td><td><code>loop</code></td><td>SPGAME.ASM</td><td><code>loc_47D4+$7C</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00485E</code></td><td><code>spgameloop3</code></td><td>SPGAME.ASM</td><td><code>SS_NormalExit</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-SS_ToSegaScreen"><td><code>004896</code></td><td><code>spgameend2</code><sup><a href="The_Calendar.html#ref-SS_ToSegaScreen">7</a></sup></td><td>SPGAME.ASM</td><td><code>SS_ToSegaScreen</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00489E</code></td><td><code>spgameend3</code></td><td>SPGAME.ASM</td><td><code>SS_ToLevel</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0048A8</code></td><td><code>spmapset</code></td><td>SPGAME.ASM</td><td><code>SS_BGLoad</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00496E</code></td><td><code>spbgcnt</code></td><td>SPGAME.ASM</td><td><code>PalCycle_SS</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004A48</code></td><td><code>spbgcnttbl</code></td><td>SPGAME.ASM</td><td><code>byte_4A3C</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004AC8</code></td><td><code>bgscratbl</code></td><td>SPGAME.ASM</td><td><code>byte_4ABC</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004AD6</code></td><td><code>spbgcolortbl</code></td><td>SPGAME.ASM</td><td><code>Pal_SSCyc1</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-spbgcolortbl2"><td><code>004B1E</code></td><td><code>spbgcolortbl2</code><sup><a href="Mysteries_Solved.html#ref-spbgcolortbl2" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>SPGAME.ASM</td><td><code>Pal_SSCyc2</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004BF0</code></td><td><code>spbgscr</code></td><td>SPGAME.ASM</td><td><code>SS_BGAnimate</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004C5A</code></td><td><code>spbgscr1</code></td><td>SPGAME.ASM</td><td><code>loc_4C4E</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004C8A</code></td><td><code>spbgscr2</code></td><td>SPGAME.ASM</td><td><code>loc_4C7E</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004CC4</code></td><td><code>spbgscrtbl</code></td><td>SPGAME.ASM</td><td><code>byte_4CB8</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004CD0</code></td><td><code>spbgscrtbl2</code></td><td>SPGAME.ASM</td><td><code>byte_4CC4</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004CD8</code></td><td><code>spbgscrtbl3</code></td><td>SPGAME.ASM</td><td><code>byte_4CCC</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004CEC</code></td><td><code>continue</code></td><td>CONT.ASM</td><td><code>GM_Continue</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>004E4E</code></td><td><code>cont</code></td><td>CONT.ASM</td><td><code>ContScrItem</code></td><td><code>_incObj/80 Continue Screen Elements.asm</code></td></tr>
+<tr><td><code>004F68</code></td><td><code>contplay</code></td><td>CONT.ASM</td><td><code>ContSonic</code></td><td><code>_incObj/81 Continue Screen Sonic.asm</code></td></tr>
+<tr id="row-GM_Ending"><td><code>0050F2</code></td><td><code>ending</code><sup><a href="What_s_in_the_Box.html#ref-GM_Ending">3</a></sup></td><td>ENDING.ASM</td><td><code>GM_Ending</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0053EE</code></td><td><code>endpl</code></td><td>ENDING.ASM</td><td><code>EndSonic</code></td><td><code>_incObj/87 Ending Sequence Sonic.asm</code></td></tr>
+<tr><td><code>005548</code></td><td><code>edchaos</code></td><td>ENDING.ASM</td><td><code>EndChaos</code></td><td><code>_incObj/88 Ending Sequence Emeralds.asm</code></td></tr>
+<tr id="row-EndSTH"><td><code>005622</code></td><td><code>rogo</code><sup><a href="The_Calendar.html#ref-EndSTH">7</a></sup></td><td>ENDING.ASM</td><td><code>EndSTH</code></td><td><code>_incObj/89 Ending Sequence STH.asm</code></td></tr>
+<tr><td><code>005788</code></td><td><code>edchaospat</code></td><td>ENDING.ASM</td><td><code>Map_ECha</code></td><td><code>_maps/Ending Sequence Emeralds.asm</code></td></tr>
+<tr id="row-GM_Credits"><td><code>0057D2</code></td><td><code>enddemo</code><sup><a href="What_s_in_the_Box.html#ref-GM_Credits">3</a></sup></td><td>ENDDEMO.ASM</td><td><code>GM_Credits</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0059F0</code></td><td><code>endboss</code></td><td>ENDDEMO.ASM</td><td><code>EndEggman</code></td><td><code>_incObj/8B Try Again & End Eggman.asm</code></td></tr>
+<tr><td><code>005AD0</code></td><td><code>edchaos2</code></td><td>ENDDEMO.ASM</td><td><code>TryChaos</code></td><td><code>_incObj/8C Try Again Emeralds.asm</code></td></tr>
+<tr><td><code>005D5E</code></td><td><code>end0demo</code></td><td>ENDDEMO.ASM</td><td><code>Demo_EndGHZ1</code></td><td><code>_maps/Try Again & End Eggman.asm</code></td></tr>
+<tr><td><code>005D8C</code></td><td><code>end1demo</code></td><td>ENDDEMO.ASM</td><td><code>Demo_EndMZ</code></td><td><code>_maps/Try Again & End Eggman.asm</code></td></tr>
+<tr><td><code>005DCC</code></td><td><code>end2demo</code></td><td>ENDDEMO.ASM</td><td><code>Demo_EndSYZ</code></td><td><code>_maps/Try Again & End Eggman.asm</code></td></tr>
+<tr><td><code>005DFC</code></td><td><code>end3demo</code></td><td>ENDDEMO.ASM</td><td><code>Demo_EndLZ</code></td><td><code>_maps/Try Again & End Eggman.asm</code></td></tr>
+<tr><td><code>005E2C</code></td><td><code>end4demo</code></td><td>ENDDEMO.ASM</td><td><code>Demo_EndSLZ</code></td><td><code>_maps/Try Again & End Eggman.asm</code></td></tr>
+<tr><td><code>005E4C</code></td><td><code>end5demo</code></td><td>ENDDEMO.ASM</td><td><code>Demo_EndSBZ1</code></td><td><code>_maps/Try Again & End Eggman.asm</code></td></tr>
+<tr><td><code>005E6C</code></td><td><code>end6demo</code></td><td>ENDDEMO.ASM</td><td><code>Demo_EndSBZ2</code></td><td><code>_maps/Try Again & End Eggman.asm</code></td></tr>
+<tr><td><code>005E9C</code></td><td><code>end7demo</code></td><td>ENDDEMO.ASM</td><td><code>Demo_EndGHZ2</code></td><td><code>_maps/Try Again & End Eggman.asm</code></td></tr>
+<tr id="row-LevelSizeLoad"><td><code>005ECC</code></td><td><code>scr_set</code><sup><a href="Mysteries_Solved.html#ref-LevelSizeLoad" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>SCROLL.ASM</td><td><code>LevelSizeLoad</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>005F2A</code></td><td><code>scr_dir_tbl</code></td><td>SCROLL.ASM</td><td><code>LevelSizeArray</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>00607A</code></td><td><code>endplpositbl</code></td><td>SCROLL.ASM</td><td><code>EndingStLocArray</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>00609A</code></td><td><code>playposiset</code></td><td>SCROLL.ASM</td><td><code>LevSz_ChkLamp</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>00611E</code></td><td><code>playpositbl</code></td><td>SCROLL.ASM</td><td><code>StartLocArray</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>00618E</code></td><td><code>playmapnotbl</code></td><td>SCROLL.ASM</td><td><code>LoopTileNums</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>0061AA</code></td><td><code>scrbinit</code></td><td>SCROLL.ASM</td><td><code>BgScrollSpeed</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>0061D4</code></td><td><code>scrbinittbl</code></td><td>SCROLL.ASM</td><td><code>BgScroll_Index</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>0061E2</code></td><td><code>zone1init</code></td><td>SCROLL.ASM</td><td><code>BgScroll_GHZ</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>0061FE</code></td><td><code>zone2init</code></td><td>SCROLL.ASM</td><td><code>BgScroll_LZ</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>006206</code></td><td><code>zone3init</code></td><td>SCROLL.ASM</td><td><code>BgScroll_MZ</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>006208</code></td><td><code>zone4init</code></td><td>SCROLL.ASM</td><td><code>BgScroll_SLZ</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>006218</code></td><td><code>zone5init</code></td><td>SCROLL.ASM</td><td><code>BgScroll_SYZ</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>00622E</code></td><td><code>zone6init</code></td><td>SCROLL.ASM</td><td><code>BgScroll_SBZ</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr><td><code>00623C</code></td><td><code>zone7init</code></td><td>SCROLL.ASM</td><td><code>BgScroll_SBZ+$E</code></td><td><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code></td></tr>
+<tr id="row-scroll"><td><code>00626E</code></td><td><code>scroll</code><sup><a href="The_Prototype.html#ref-scroll" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Cut_Engine_Features.html#ref-DeformLayers" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Fossils.html#ref-DeformLayers">15</a></sup></td><td>SCROLL.ASM</td><td><code>DeformLayers</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>00628A</code></td><td><code>scroll1</code></td><td>SCROLL.ASM</td><td><code>DeformLayers+$1C</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>00628E</code></td><td><code>scroll2</code></td><td>SCROLL.ASM</td><td><code>DeformLayers+$20</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006292</code></td><td><code>scroll_end</code></td><td>SCROLL.ASM</td><td><code>DeformLayers+$24</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0062AE</code></td><td><code>scrsettbl</code></td><td>SCROLL.ASM</td><td><code>Deform_Index</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0062BC</code></td><td><code>zone1set</code></td><td>SCROLL.ASM</td><td><code>Deform_GHZ</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr id="row-Deform_LZ"><td><code>0063B6</code></td><td><code>zone2set</code><sup><a href="Cut_Engine_Features.html#ref-Deform_LZ" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td><td>SCROLL.ASM</td><td><code>Deform_LZ</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006448</code></td><td><code>zone2settbl</code></td><td>SCROLL.ASM</td><td><code>Lz_Scroll_Data</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006548</code></td><td><code>zone3set</code></td><td>SCROLL.ASM</td><td><code>Deform_MZ</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006640</code></td><td><code>zone4set</code></td><td>SCROLL.ASM</td><td><code>Deform_SLZ</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0066CC</code></td><td><code>zonescrsetsub</code></td><td>SCROLL.ASM</td><td><code>Bg_Scroll_X</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006710</code></td><td><code>zone5set</code></td><td>SCROLL.ASM</td><td><code>Deform_SYZ</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0067BC</code></td><td><code>zone6set</code></td><td>SCROLL.ASM</td><td><code>Deform_SBZ</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0068A2</code></td><td><code>zone6set_2</code></td><td>SCROLL.ASM</td><td><code>Deform_SBZ2</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0068DA</code></td><td><code>scroll_h</code></td><td>SCROLL.ASM</td><td><code>ScrollHoriz</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>00690E</code></td><td><code>scrh_move</code></td><td>SCROLL.ASM</td><td><code>MoveScreenHoriz</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006922</code></td><td><code>scrl_h_end</code></td><td>SCROLL.ASM</td><td><code>MoveScreenHoriz+$14</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006928</code></td><td><code>right_check</code></td><td>SCROLL.ASM</td><td><code>SH_AheadOfMid</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006940</code></td><td><code>check_ok</code></td><td>SCROLL.ASM</td><td><code>SH_SetScreen</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006952</code></td><td><code>left_check</code><sup><a href="Mysteries_Solved.html#ref-SH_BehindMid" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>SCROLL.ASM</td><td><code>SH_BehindMid</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr id="row-hs_move"><td><code>006962</code></td><td><code>hs_move</code><sup><a href="Mysteries_Solved.html#ref-hs_move" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>SCROLL.ASM</td><td><code>SH_BehindMid+$10</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr id="row-hs_plus"><td><code>00696C</code></td><td><code>hs_plus</code><sup><a href="Mysteries_Solved.html#ref-hs_plus" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>SCROLL.ASM</td><td><code>loc_6610</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006972</code></td><td><code>scroll_v</code></td><td>SCROLL.ASM</td><td><code>ScrollVertical</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0069B2</code></td><td><code>sv_end</code></td><td>SCROLL.ASM</td><td><code>loc_6656</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0069B8</code></td><td><code>sv_move_main</code></td><td>SCROLL.ASM</td><td><code>loc_665C</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0069E0</code></td><td><code>sv_move_main1</code></td><td>SCROLL.ASM</td><td><code>loc_6684</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>0069F2</code></td><td><code>sv_move_main2</code></td><td>SCROLL.ASM</td><td><code>loc_6696</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006A04</code></td><td><code>sv_move_sub2</code></td><td>SCROLL.ASM</td><td><code>loc_66A8</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006A0A</code></td><td><code>sv_move_sub</code></td><td>SCROLL.ASM</td><td><code>loc_66AE</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006A1C</code></td><td><code>sv_move_minus</code></td><td>SCROLL.ASM</td><td><code>loc_66C0</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006A28</code></td><td><code>scrv_up_ch</code></td><td>SCROLL.ASM</td><td><code>loc_66CC</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006A52</code></td><td><code>sv_move_plus</code></td><td>SCROLL.ASM</td><td><code>loc_66F6</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006A5C</code></td><td><code>scrv_down_ch</code></td><td>SCROLL.ASM</td><td><code>loc_6700</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006A80</code></td><td><code>scrv_move</code></td><td>SCROLL.ASM</td><td><code>loc_6724</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006AC4</code></td><td><code>scrollb_hv</code></td><td>SCROLL.ASM</td><td><code>BGScroll_XY</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006AF8</code></td><td><code>scrollb_hvv</code></td><td>SCROLL.ASM</td><td><code>BGScroll_YRelative</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006B2E</code></td><td><code>scrollb_hv2</code></td><td>SCROLL.ASM</td><td><code>Bg_Scroll_Y</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006B64</code></td><td><code>scrollb_v</code></td><td>SCROLL.ASM</td><td><code>BGScroll_YAbsolute</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006B94</code></td><td><code>scrollb_h</code></td><td>SCROLL.ASM</td><td><code>BGScroll_Block1</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006BC8</code></td><td><code>scrollc_h</code></td><td>SCROLL.ASM</td><td><code>BGScroll_Block2</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006BFC</code></td><td><code>scrollz_h</code></td><td>SCROLL.ASM</td><td><code>BGScroll_Block3</code></td><td><code>_inc/DeformLayers (JP1).asm</code></td></tr>
+<tr><td><code>006C30</code></td><td><code>scrollwrtadva</code></td><td>SCROLL.ASM</td><td><code>LoadTilesAsYouMove_BGOnly</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006C5C</code></td><td><code>scrollwrt</code></td><td>SCROLL.ASM</td><td><code>LoadTilesAsYouMove</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006CA4</code></td><td><code>scrollwrt2</code></td><td>SCROLL.ASM</td><td><code>LoadTilesAsYouMove+$48</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006D0A</code></td><td><code>scrollwrtb</code></td><td>SCROLL.ASM</td><td><code>DrawBGScrollBlock1</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006DA6</code></td><td><code>scrollwrtc</code></td><td>SCROLL.ASM</td><td><code>DrawBGScrollBlock2</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006DF4</code></td><td><code>zone6wrttbl</code></td><td>SCROLL.ASM</td><td><code>locj_6DF4</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006E16</code></td><td><code>scrollwrtc2</code></td><td>SCROLL.ASM</td><td><code>Draw_SBz</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006E78</code></td><td><code>scrollwrtc3</code></td><td>SCROLL.ASM</td><td><code>locj_6E78</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr id="row-scrollwrtz"><td><code>006EA4</code></td><td><code>scrollwrtz</code><sup><a href="Mysteries_Solved.html#ref-scrollwrtz" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>SCROLL.ASM</td><td><code>DrawBGScrollBlock3</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006EF2</code></td><td><code>zone3wrttbl</code></td><td>SCROLL.ASM</td><td><code>locj_6EF2</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006F54</code></td><td><code>scrollwrtz2</code></td><td>SCROLL.ASM</td><td><code>Draw_Mz</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006FB4</code></td><td><code>scrollwrtz3</code></td><td>SCROLL.ASM</td><td><code>locj_6FB4</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006FE4</code></td><td><code>vblockwrt3tbl</code></td><td>SCROLL.ASM</td><td><code>locj_6FE4</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>006FEC</code></td><td><code>vblockwrt3</code></td><td>SCROLL.ASM</td><td><code>locj_6FEC</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>007028</code></td><td><code>hblockwrt</code></td><td>SCROLL.ASM</td><td><code>DrawBlocks_LR</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>00702A</code></td><td><code>hblockwrt2</code></td><td>SCROLL.ASM</td><td><code>DrawBlocks_LR_2</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>007054</code></td><td><code>hblockwrt1</code></td><td>SCROLL.ASM</td><td><code>DrawBlocks_LR_3</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>00707E</code></td><td><code>vblockwrt</code></td><td>SCROLL.ASM</td><td><code>DrawBlocks_TB</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>007080</code></td><td><code>vblockwrt2</code></td><td>SCROLL.ASM</td><td><code>DrawBlocks_TB_2</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0070AC</code></td><td><code>blockwrt</code></td><td>SCROLL.ASM</td><td><code>DrawBlock</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0070B0</code></td><td><code>blkwrt_nl</code></td><td>SCROLL.ASM</td><td><code>DrawBlock+$4</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0070C8</code></td><td><code>blkwrt_lr</code></td><td>SCROLL.ASM</td><td><code>DrawFlipX</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0070E8</code></td><td><code>blkwrt_ud</code></td><td>SCROLL.ASM</td><td><code>DrawFlipY</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>00710A</code></td><td><code>blkwrt_ul</code></td><td>SCROLL.ASM</td><td><code>DrawFlipXY</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>00712A</code></td><td><code>mapadrset</code></td><td>SCROLL.ASM</td><td><code>GetBlockData</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>00712C</code></td><td><code>mapadrset1</code></td><td>SCROLL.ASM</td><td><code>GetBlockData_2</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>007130</code></td><td><code>mapadrset2</code></td><td>SCROLL.ASM</td><td><code>GetBlockData_2+$4</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>007174</code></td><td><code>vramadrset</code></td><td>SCROLL.ASM</td><td><code>Calc_VRAM_Pos</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>007176</code></td><td><code>vramadrset1</code></td><td>SCROLL.ASM</td><td><code>Calc_VRAM_Pos_2</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr id="row-Calc_VRAM_Pos_Unknown"><td><code>007190</code></td><td><code>vramadrset2</code><sup><a href="Cut_Engine_Features.html#ref-Calc_VRAM_Pos_Unknown" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Mysteries_Solved.html#ref-Calc_VRAM_Pos_Unknown" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>SCROLL.ASM</td><td><code>Calc_VRAM_Pos_Unknown</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0071AC</code></td><td><code>mapwrt</code></td><td>SCROLL.ASM</td><td><code>LoadTilesFromStart</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0071F8</code></td><td><code>mapwrt2</code></td><td>SCROLL.ASM</td><td><code>DrawChunks</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0071FC</code></td><td><code>mapwrt3</code></td><td>SCROLL.ASM</td><td><code>DrawChunks+$4</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>007220</code></td><td><code>mapwrt_z1</code></td><td>SCROLL.ASM</td><td><code>Draw_GHz_Bg</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>00724A</code></td><td><code>zone1wrttbl</code></td><td>SCROLL.ASM</td><td><code>locj_724a</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>00725A</code></td><td><code>mapwrt_z3</code></td><td>SCROLL.ASM</td><td><code>Draw_Mz_Bg</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>007288</code></td><td><code>mapwrt_z6</code></td><td>SCROLL.ASM</td><td><code>Draw_SBz_Bg</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0072B2</code></td><td><code>mapwrt_tbl</code></td><td>SCROLL.ASM</td><td><code>locj_72B2</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0072BA</code></td><td><code>mapwrt_sub</code></td><td>SCROLL.ASM</td><td><code>locj_72Ba</code></td><td><code>_inc/Level Drawing (JP1).asm</code></td></tr>
+<tr><td><code>0072F0</code></td><td><code>mapinit</code></td><td>SCROLL.ASM</td><td><code>LevelDataLoad</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00735C</code></td><td><code>mapset</code></td><td>SCROLL.ASM</td><td><code>LevelLayoutLoad</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00737C</code></td><td><code>mapset2</code></td><td>SCROLL.ASM</td><td><code>LevelLayoutLoad2</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-DynamicLevelEvents"><td><code>0073B6</code></td><td><code>scrchk</code><sup><a href="What_s_in_the_Box.html#ref-DynamicLevelEvents">3</a></sup><sup><a href="The_Calendar.html#ref-DynamicLevelEvents">7</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-scrchk">19</a></sup></td><td>SCRCHK.ASM</td><td><code>DynamicLevelEvents</code></td><td><code>_inc/DynamicLevelEvents.asm</code></td></tr>
+<tr id="row-hashi"><td><code>0079A6</code></td><td><code>hashi</code><sup><a href="The_Prototype.html#ref-hashi" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="The_Dictionary.html#ref-hashi">18</a></sup></td><td>HASHI.ASM</td><td><code>Bridge</code></td><td><code>_incObj/11 Bridge (part 1).asm</code></td></tr>
+<tr id="row-rideonchk2"><td><code>007AA8</code></td><td><code>rideonchk2</code><sup><a href="Cut_Gameplay.html#ref-rideonchk2">12</a></sup></td><td>HASHI.ASM</td><td><code>Bri_Solid+$E</code></td><td><code>_incObj/11 Bridge (part 1).asm</code></td></tr>
+<tr><td><code>007ACA</code></td><td><code>rideonchk</code></td><td>HASHI.ASM</td><td><code>PlatformObject</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>007B2C</code></td><td><code>rideonset</code></td><td>HASHI.ASM</td><td><code>loc_74AE</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>007B9E</code></td><td><code>rideonchk_t</code></td><td>HASHI.ASM</td><td><code>SlopeObject</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>007BDA</code></td><td><code>rideonchk_h</code></td><td>HASHI.ASM</td><td><code>Swing_Solid</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-ridechk"><td><code>007C3E</code></td><td><code>ridechk</code><sup><a href="Reading_the_Symbol_Files.html#ref-ridechk">19</a></sup></td><td>HASHI.ASM</td><td><code>ExitPlatform</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>007C40</code></td><td><code>ridechk2</code></td><td>HASHI.ASM</td><td><code>ExitPlatform2</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>007FB2</code></td><td><code>hashipat</code></td><td>HASHI.ASM</td><td><code>Map_Bri</code></td><td><code>_maps/Bridge.asm</code></td></tr>
+<tr id="row-buranko"><td><code>007FD0</code></td><td><code>buranko</code><sup><a href="The_Prototype.html#ref-buranko" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BURANKO.ASM</td><td><code>SwingingPlatform</code></td><td><code>_incObj/15 Swinging Platforms (part 1).asm</code></td></tr>
+<tr><td><code>0081A0</code></td><td><code>rideplayset2</code></td><td>BURANKO.ASM</td><td><code>MvSonicOnPtfm</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0081AC</code></td><td><code>rideplayset</code></td><td>BURANKO.ASM</td><td><code>MvSonicOnPtfm2</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0081F8</code></td><td><code>burankoposiset</code></td><td>BURANKO.ASM</td><td><code>Obj48_Move</code></td><td><code>_incObj/15 Swinging Platforms (part 2).asm</code></td></tr>
+<tr><td><code>008238</code></td><td><code>burankoposiset2</code></td><td>BURANKO.ASM</td><td><code>Swing_Move2</code></td><td><code>_incObj/15 Swinging Platforms (part 2).asm</code></td></tr>
+<tr><td><code>0082C6</code></td><td><code>burankopat</code></td><td>BURANKO.ASM</td><td><code>Map_Swing_GHZ</code></td><td><code>_maps/Swinging Platforms (GHZ).asm</code></td></tr>
+<tr id="row-thashi"><td><code>008320</code></td><td><code>thashi</code><sup><a href="The_Prototype.html#ref-thashi" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Cut_Gameplay.html#ref-thashi">12</a></sup></td><td>THASHI.ASM</td><td><code>Helix</code></td><td><code>_incObj/17 Spiked Pole Helix.asm</code></td></tr>
+<tr id="row-shima"><td><code>0084B0</code></td><td><code>shima</code><sup><a href="The_Prototype.html#ref-shima" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>SHIMA.ASM</td><td><code>BasicPlatform</code></td><td><code>_incObj/18 Platforms.asm</code></td></tr>
+<tr><td><code>0087BA</code></td><td><code>shimapat2</code></td><td>SHIMA.ASM</td><td><code>Map_Plat_GHZ</code></td><td><code>_maps/Platforms (GHZ).asm</code></td></tr>
+<tr><td><code>008806</code></td><td><code>z5daipat</code></td><td>SHIMA.ASM</td><td><code>Map_Plat_SYZ</code></td><td><code>_maps/Platforms (SYZ).asm</code></td></tr>
+<tr><td><code>008818</code></td><td><code>z4daipat</code></td><td>SHIMA.ASM</td><td><code>Map_Plat_SLZ</code></td><td><code>_maps/Platforms (SLZ).asm</code></td></tr>
+<tr id="row-ball"><td><code>008826</code></td><td><code>ball</code><sup><a href="The_Prototype.html#ref-ball" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Mysteries_Solved.html#ref-Obj19" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="The_Dictionary.html#ref-ball">18</a></sup></td><td>BALL.ASM</td><td><code>Obj19</code></td><td><code>_incObj/19.asm</code></td></tr>
+<tr id="row-ballpat"><td><code>008828</code></td><td><code>ballpat</code><sup><a href="Cut_Gameplay.html#ref-ballpat">12</a></sup></td><td>BALL.ASM</td><td><code>Map_GBall</code></td><td><code>_maps/GHZ Ball.asm</code></td></tr>
+<tr id="row-break"><td><code>00888E</code></td><td><code>break</code><sup><a href="The_Prototype.html#ref-break" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Who_Wrote_What.html#ref-break">10</a></sup></td><td>BREAK.ASM</td><td><code>CollapseLedge</code></td><td><code>_incObj/1A Collapsing Ledge (part 1).asm</code></td></tr>
+<tr id="row-break2"><td><code>00899E</code></td><td><code>break2</code><sup><a href="The_Prototype.html#ref-break2" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BREAK.ASM</td><td><code>CollapseFloor</code></td><td><code>_incObj/53 Collapsing Floors.asm</code></td></tr>
+<tr><td><code>008BA8</code></td><td><code>rideplayset_t</code></td><td>BREAK.ASM</td><td><code>SlopeObject2</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>008DC4</code></td><td><code>break2pat</code></td><td>BREAK.ASM</td><td><code>Map_CFlo</code></td><td><code>_maps/Collapsing Floors.asm</code></td></tr>
+<tr id="row-bgspr"><td><code>008E48</code></td><td><code>bgspr</code><sup><a href="The_Prototype.html#ref-bgspr" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-bgspr">11</a></sup></td><td>BGSPR.ASM</td><td><code>Scenery</code></td><td><code>_incObj/1C Scenery.asm</code></td></tr>
+<tr><td><code>008ED4</code></td><td><code>hassyapat</code></td><td>BGSPR.ASM</td><td><code>Map_Scen</code></td><td><code>_maps/Scenery.asm</code></td></tr>
+<tr id="row-switch"><td><code>008EDC</code></td><td><code>switch</code><sup><a href="The_Prototype.html#ref-switch" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-MagicSwitch">11</a></sup><sup><a href="Cut_Gameplay.html#ref-MagicSwitch">12</a></sup></td><td>SWITCH.ASM</td><td><code>MagicSwitch</code></td><td><code>_incObj/1D Unused Switch.asm</code></td></tr>
+<tr><td><code>008FB2</code></td><td><code>door</code></td><td>DOOR.ASM</td><td><code>AutoDoor</code></td><td><code>_incObj/2A SBZ Small Door.asm</code></td></tr>
+<tr><td><code>00906A</code></td><td><code>doorpat</code></td><td>DOOR.ASM</td><td><code>Map_ADoor</code></td><td><code>_maps/SBZ Small Door.asm</code></td></tr>
+<tr id="row-atarichksub"><td><code>0090E0</code></td><td><code>atarichksub</code><sup><a href="Cut_Gameplay.html#ref-atarichksub">12</a></sup></td><td>DOOR.ASM</td><td><code>Obj44_SolidWall</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-buta"><td><code>0091CA</code></td><td><code>buta</code><sup><a href="The_Prototype.html#ref-buta" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BUTA.ASM</td><td><code>BallHog</code></td><td><code>_incObj/1E Ball Hog.asm</code></td></tr>
+<tr id="row-bbomb"><td><code>00929A</code></td><td><code>bbomb</code><sup><a href="The_Prototype.html#ref-bbomb" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BUTA.ASM</td><td><code>Cannonball</code></td><td><code>_incObj/20 Cannonball.asm</code></td></tr>
+<tr id="row-bakuha"><td><code>009370</code></td><td><code>bakuha</code><sup><a href="The_Prototype.html#ref-bakuha" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Cut_Gameplay.html#ref-bakuha">12</a></sup><sup><a href="Mysteries_Solved.html#ref-bakuha" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>BUTA.ASM</td><td><code>MissileDissolve</code></td><td><code>_incObj/24, 27 & 3F Explosions.asm</code></td></tr>
+<tr id="row-yarare"><td><code>0093E0</code></td><td><code>yarare</code><sup><a href="The_Prototype.html#ref-yarare" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BUTA.ASM</td><td><code>ExplosionItem</code></td><td><code>_incObj/24, 27 & 3F Explosions.asm</code></td></tr>
+<tr id="row-yarare2"><td><code>009474</code></td><td><code>yarare2</code><sup><a href="The_Prototype.html#ref-yarare2" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BUTA.ASM</td><td><code>ExplosionBomb</code></td><td><code>_incObj/24, 27 & 3F Explosions.asm</code></td></tr>
+<tr><td><code>0094E0</code></td><td><code>butapat</code></td><td>BUTA.ASM</td><td><code>Map_Hog</code></td><td><code>_maps/Ball Hog.asm</code></td></tr>
+<tr id="row-usagi"><td><code>0095A0</code></td><td><code>usagi</code><sup><a href="The_Prototype.html#ref-usagi" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>FRIEND.ASM</td><td><code>Animals</code></td><td><code>_incObj/28 Animals.asm</code></td></tr>
+<tr><td><code>009A82</code></td><td><code>where_is_sonic</code></td><td>FRIEND.ASM</td><td><code>sub_9404</code></td><td><code>_incObj/28 Animals.asm</code></td></tr>
+<tr id="row-tensuu"><td><code>009A90</code></td><td><code>tensuu</code><sup><a href="The_Prototype.html#ref-tensuu" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>FRIEND.ASM</td><td><code>Points</code></td><td><code>_incObj/29 Points.asm</code></td></tr>
+<tr><td><code>009AE4</code></td><td><code>pengpat</code></td><td>FRIEND.ASM</td><td><code>Map_Animal1</code></td><td><code>_maps/Animals 1.asm</code></td></tr>
+<tr><td><code>009AE4</code></td><td><code>usagipat</code></td><td>FRIEND.ASM</td><td><code>Map_Animal1</code></td><td><code>_maps/Animals 1.asm</code></td></tr>
+<tr><td><code>009AFC</code></td><td><code>azarpat</code></td><td>FRIEND.ASM</td><td><code>Map_Animal2</code></td><td><code>_maps/Animals 2.asm</code></td></tr>
+<tr><td><code>009AFC</code></td><td><code>flicpat</code></td><td>FRIEND.ASM</td><td><code>Map_Animal2</code></td><td><code>_maps/Animals 2.asm</code></td></tr>
+<tr><td><code>009AFC</code></td><td><code>niwapat</code></td><td>FRIEND.ASM</td><td><code>Map_Animal2</code></td><td><code>_maps/Animals 2.asm</code></td></tr>
+<tr><td><code>009B14</code></td><td><code>fbutapat</code></td><td>FRIEND.ASM</td><td><code>Map_Animal3</code></td><td><code>_maps/Animals 3.asm</code></td></tr>
+<tr><td><code>009B14</code></td><td><code>risupat</code></td><td>FRIEND.ASM</td><td><code>Map_Animal3</code></td><td><code>_maps/Animals 3.asm</code></td></tr>
+<tr id="row-kani"><td><code>009B6E</code></td><td><code>kani</code><sup><a href="The_Prototype.html#ref-kani" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="The_Dictionary.html#ref-kani">18</a></sup></td><td>KANI.ASM</td><td><code>Crabmeat</code></td><td><code>_incObj/1F Crabmeat.asm</code></td></tr>
+<tr><td><code>009DCE</code></td><td><code>kanipat</code></td><td>KANI.ASM</td><td><code>Map_Crab</code></td><td><code>_maps/Crabmeat.asm</code></td></tr>
+<tr id="row-hachi"><td><code>009E5C</code></td><td><code>hachi</code><sup><a href="The_Prototype.html#ref-hachi" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="The_Dictionary.html#ref-hachi">18</a></sup></td><td>HACHI.ASM</td><td><code>BuzzBomber</code></td><td><code>_incObj/22 Buzz Bomber.asm</code></td></tr>
+<tr id="row-htama"><td><code>009FB0</code></td><td><code>htama</code><sup><a href="The_Prototype.html#ref-htama" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Mysteries_Solved.html#ref-htama" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>HACHI.ASM</td><td><code>Missile</code></td><td><code>_incObj/23 Buzz Bomber Missile.asm</code></td></tr>
+<tr><td><code>00A0B4</code></td><td><code>hachipat</code></td><td>HACHI.ASM</td><td><code>Map_Buzz</code></td><td><code>_maps/Buzz Bomber.asm</code></td></tr>
+<tr><td><code>00A184</code></td><td><code>htamapat</code></td><td>HACHI.ASM</td><td><code>Map_Missile</code></td><td><code>_maps/Buzz Bomber Missile.asm</code></td></tr>
+<tr id="row-ring"><td><code>00A1A4</code></td><td><code>ring</code><sup><a href="The_Prototype.html#ref-ring" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>RING.ASM</td><td><code>Rings</code></td><td><code>_incObj/25 & 37 Rings.asm</code></td></tr>
+<tr><td><code>00A2F4</code></td><td><code>ringgetsub</code></td><td>RING.ASM</td><td><code>CollectRing</code></td><td><code>_incObj/25 & 37 Rings.asm</code></td></tr>
+<tr id="row-flyring"><td><code>00A334</code></td><td><code>flyring</code><sup><a href="The_Prototype.html#ref-flyring" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>RING.ASM</td><td><code>RingLoss</code></td><td><code>_incObj/25 & 37 Rings.asm</code></td></tr>
+<tr id="row-bigring"><td><code>00A484</code></td><td><code>bigring</code><sup><a href="The_Prototype.html#ref-bigring" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>RING.ASM</td><td><code>GiantRing</code></td><td><code>_incObj/4B Giant Ring.asm</code></td></tr>
+<tr><td><code>00A554</code></td><td><code>ebigring</code></td><td>RING.ASM</td><td><code>RingFlash</code></td><td><code>_incObj/7C Ring Flash.asm</code></td></tr>
+<tr id="row-Map_Ring"><td><code>00A610</code></td><td><code>ringpat</code><sup><a href="The_Calendar.html#ref-Map_Ring">7</a></sup></td><td>RING.ASM</td><td><code>Map_Ring</code></td><td><code>_maps/Rings (JP1).asm</code></td></tr>
+<tr><td><code>00A654</code></td><td><code>bigringpat</code></td><td>RING.ASM</td><td><code>Map_GRing</code></td><td><code>_maps/Giant Ring.asm</code></td></tr>
+<tr id="row-item"><td><code>00A79A</code></td><td><code>item</code><sup><a href="The_Prototype.html#ref-item" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ITEM.ASM</td><td><code>Monitor</code></td><td><code>_incObj/26 Monitor.asm</code></td></tr>
+<tr id="row-item2"><td><code>00A984</code></td><td><code>item2</code><sup><a href="The_Prototype.html#ref-item2" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ITEM.ASM</td><td><code>PowerUp</code></td><td><code>_incObj/2E Monitor Content Power-Up.asm</code></td></tr>
+<tr><td><code>00AC14</code></td><td><code>itempat</code></td><td>ITEM.ASM</td><td><code>Map_Monitor</code></td><td><code>_maps/Monitor.asm</code></td></tr>
+<tr id="row-advasp0"><td><code>00ACA6</code></td><td><code>advasp0</code><sup><a href="The_Prototype.html#ref-advasp0" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-advasp0">11</a></sup></td><td>ADVASP.ASM</td><td><code>TitleSonic</code></td><td><code>_incObj/0E Title Screen Sonic.asm</code></td></tr>
+<tr id="row-advasp1"><td><code>00AD26</code></td><td><code>advasp1</code><sup><a href="The_Prototype.html#ref-advasp1" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ADVASP.ASM</td><td><code>PSBTM</code></td><td><code>_incObj/0F Press Start and TM.asm</code></td></tr>
+<tr id="row-AnimateSprite"><td><code>00ADA2</code></td><td><code>patchg</code><sup><a href="What_s_in_the_Box.html#ref-AnimateSprite">3</a></sup><sup><a href="Never_Linked.html#ref-patchg">11</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-patchg">19</a></sup></td><td>ADVASP.ASM</td><td><code>AnimateSprite</code></td><td><code>_incObj/sub AnimateSprite.asm</code></td></tr>
+<tr id="row-fish"><td><code>00B1AA</code></td><td><code>fish</code><sup><a href="The_Prototype.html#ref-fish" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>FISH.ASM</td><td><code>Chopper</code></td><td><code>_incObj/2B Chopper.asm</code></td></tr>
+<tr><td><code>00B254</code></td><td><code>fishpat</code></td><td>FISH.ASM</td><td><code>Map_Chop</code></td><td><code>_maps/Chopper.asm</code></td></tr>
+<tr id="row-fish2"><td><code>00B264</code></td><td><code>fish2</code><sup><a href="The_Prototype.html#ref-fish2" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>FISH.ASM</td><td><code>Jaws</code></td><td><code>_incObj/2C Jaws.asm</code></td></tr>
+<tr><td><code>00B2FA</code></td><td><code>fish2pat</code></td><td>FISH.ASM</td><td><code>Map_Jaws</code></td><td><code>_maps/Jaws.asm</code></td></tr>
+<tr id="row-mogura"><td><code>00B32E</code></td><td><code>mogura</code><sup><a href="The_Prototype.html#ref-mogura" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>MOGURA.ASM</td><td><code>Burrobot</code></td><td><code>_incObj/2D Burrobot.asm</code></td></tr>
+<tr><td><code>00B4E6</code></td><td><code>mogurapat</code></td><td>MOGURA.ASM</td><td><code>Map_Burro</code></td><td><code>_maps/Burrobot.asm</code></td></tr>
+<tr id="row-yuka"><td><code>00B542</code></td><td><code>yuka</code><sup><a href="The_Prototype.html#ref-yuka" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>YUKA.ASM</td><td><code>LargeGrass</code></td><td><code>_incObj/2F MZ Large Grassy Platforms.asm</code></td></tr>
+<tr id="row-yfire"><td><code>00B866</code></td><td><code>yfire</code><sup><a href="The_Prototype.html#ref-yfire" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>YUKA.ASM</td><td><code>GrassFire</code></td><td><code>_incObj/35 Burning Grass.asm</code></td></tr>
+<tr id="row-firepat"><td><code>00B9F8</code></td><td><code>firepat</code><sup><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#ref-firepat">9</a></sup></td><td>YUKA.ASM</td><td><code>Map_Fire</code></td><td><code>_maps/Fireballs.asm</code></td></tr>
+<tr id="row-ochi"><td><code>00BA28</code></td><td><code>ochi</code><sup><a href="The_Prototype.html#ref-ochi" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>OCHI.ASM</td><td><code>GlassBlock</code></td><td><code>_incObj/30 MZ Large Green Glass Blocks.asm</code></td></tr>
+<tr id="row-turi"><td><code>00BD06</code></td><td><code>turi</code><sup><a href="The_Prototype.html#ref-turi" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>TURI.ASM</td><td><code>ChainStomp</code></td><td><code>_incObj/31 Chained Stompers.asm</code></td></tr>
+<tr id="row-yturi"><td><code>00C024</code></td><td><code>yturi</code><sup><a href="The_Prototype.html#ref-yturi" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>TURI.ASM</td><td><code>SideStomp</code></td><td><code>_incObj/45 Sideways Stomper.asm</code></td></tr>
+<tr id="row-switch2"><td><code>00C3B8</code></td><td><code>switch2</code><sup><a href="The_Prototype.html#ref-switch2" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>SWITCH2.ASM</td><td><code>Button</code></td><td><code>_incObj/32 Button.asm</code></td></tr>
+<tr><td><code>00C52E</code></td><td><code>switch2pat</code></td><td>SWITCH2.ASM</td><td><code>Map_But</code></td><td><code>_maps/Button.asm</code></td></tr>
+<tr id="row-box"><td><code>00C55C</code></td><td><code>box</code><sup><a href="The_Prototype.html#ref-box" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BOX.ASM</td><td><code>PushBlock</code></td><td><code>_incObj/33 Pushable Blocks.asm</code></td></tr>
+<tr><td><code>00C970</code></td><td><code>boxpat</code></td><td>BOX.ASM</td><td><code>Map_Push</code></td><td><code>_maps/Pushable Blocks.asm</code></td></tr>
+<tr id="row-zone"><td><code>00C990</code></td><td><code>zone</code><sup><a href="The_Prototype.html#ref-zone" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ZONE.ASM</td><td><code>TitleCard</code></td><td><code>_incObj/34 Title Cards.asm</code></td></tr>
+<tr id="row-gameover"><td><code>00CB42</code></td><td><code>gameover</code><sup><a href="The_Prototype.html#ref-gameover" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ZONE.ASM</td><td><code>GameOverCard</code></td><td><code>_incObj/39 Game Over.asm</code></td></tr>
+<tr id="row-stclear"><td><code>00CC00</code></td><td><code>stclear</code><sup><a href="The_Prototype.html#ref-stclear" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ZONE.ASM</td><td><code>GotThroughCard</code></td><td></td></tr>
+<tr><td><code>00CE3C</code></td><td><code>spclear</code></td><td>ZONE.ASM</td><td><code>SSResult</code></td><td><code>_incObj/7E Special Stage Results.asm</code></td></tr>
+<tr><td><code>00CFE4</code></td><td><code>chaos</code></td><td>ZONE.ASM</td><td><code>SSRChaos</code></td><td><code>_incObj/7F SS Result Chaos Emeralds.asm</code></td></tr>
+<tr id="row-toge"><td><code>00D4B6</code></td><td><code>toge</code><sup><a href="The_Prototype.html#ref-toge" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>TOGE.ASM</td><td><code>Spikes</code></td><td><code>_incObj/36 Spikes.asm</code></td></tr>
+<tr><td><code>00D676</code></td><td><code>togepat</code></td><td>TOGE.ASM</td><td><code>Map_Spike</code></td><td><code>_maps/Spikes.asm</code></td></tr>
+<tr id="row-jyama"><td><code>00D6DE</code></td><td><code>jyama</code><sup><a href="The_Prototype.html#ref-jyama" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>JYAMA.ASM</td><td><code>PurpleRock</code></td><td><code>_incObj/3B Purple Rock.asm</code></td></tr>
+<tr id="row-taki"><td><code>00D74C</code></td><td><code>taki</code><sup><a href="The_Prototype.html#ref-taki" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>JYAMA.ASM</td><td><code>WaterSound</code></td><td><code>_incObj/49 Waterfall Sound.asm</code></td></tr>
+<tr><td><code>00D79C</code></td><td><code>jyamapat</code></td><td>JYAMA.ASM</td><td><code>Map_PRock</code></td><td><code>_maps/Purple Rock.asm</code></td></tr>
+<tr id="row-brkabe"><td><code>00D7AA</code></td><td><code>brkabe</code><sup><a href="The_Prototype.html#ref-brkabe" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BRKABE.ASM</td><td><code>SmashWall</code></td><td><code>_incObj/3C Smashable Wall.asm</code></td></tr>
+<tr><td><code>00D87C</code></td><td><code>breakgosub</code></td><td>BRKABE.ASM</td><td><code>SmashObject</code></td><td><code>_incObj/sub SmashObject.asm</code></td></tr>
+<tr><td><code>00D944</code></td><td><code>brkabepat</code></td><td>BRKABE.ASM</td><td><code>Map_Smash</code></td><td><code>_maps/Smashable Walls.asm</code></td></tr>
+<tr id="row-action"><td><code>00D9C6</code></td><td><code>action</code><sup><a href="Reading_the_Symbol_Files.html#ref-action">19</a></sup></td><td>ACTION.ASM</td><td><code>ExecuteObjects</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-ObjectFall"><td><code>00DC40</code></td><td><code>speedset</code><sup><a href="Press_Start.html#ref-NullObject">1</a></sup><sup><a href="What_s_in_the_Box.html#ref-ObjectFall">3</a></sup><sup><a href="The_Prototype.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-speedset">11</a></sup><sup><a href="Cut_Gameplay.html#ref-speedset">12</a></sup><sup><a href="Cut_Engine_Features.html#ref-speedset" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Mysteries_Solved.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-speedset">19</a></sup></td><td>ACTION.ASM</td><td><code>NullObject</code>, <code>ObjectFall</code></td><td><code>_incObj/sub ObjectFall.asm</code></td></tr>
+<tr id="row-SpeedToPos"><td><code>00DC6C</code></td><td><code>speedset2</code><sup><a href="What_s_in_the_Box.html#ref-SpeedToPos">3</a></sup><sup><a href="Cut_Gameplay.html#ref-speedset2">12</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-speedset2">19</a></sup></td><td>ACTION.ASM</td><td><code>SpeedToPos</code></td><td><code>_incObj/sub SpeedToPos.asm</code></td></tr>
+<tr id="row-DisplaySprite"><td><code>00DC92</code></td><td><code>actionsub</code><sup><a href="What_s_in_the_Box.html#ref-DisplaySprite">3</a></sup><sup><a href="The_Prototype.html#ref-actionsub" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-actionsub">11</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-actionsub">19</a></sup></td><td>ACTION.ASM</td><td><code>DisplaySprite</code></td><td><code>_incObj/sub DisplaySprite.asm</code></td></tr>
+<tr><td><code>00DCB0</code></td><td><code>actionsub2</code></td><td>ACTION.ASM</td><td><code>DisplaySprite1</code></td><td><code>_incObj/sub DisplaySprite.asm</code></td></tr>
+<tr id="row-DeleteObject"><td><code>00DCCE</code></td><td><code>frameout</code><sup><a href="What_s_in_the_Box.html#ref-DeleteObject">3</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-frameout">19</a></sup></td><td>ACTION.ASM</td><td><code>DeleteObject</code></td><td><code>_incObj/sub DeleteObject.asm</code></td></tr>
+<tr><td><code>00DCD0</code></td><td><code>frameout2</code></td><td>ACTION.ASM</td><td><code>DeleteChild</code></td><td><code>_incObj/sub DeleteObject.asm</code></td></tr>
+<tr id="row-BuildSprites"><td><code>00DCEC</code></td><td><code>patset</code><sup><a href="What_s_in_the_Box.html#ref-BuildSprites">3</a></sup></td><td>ACTION.ASM</td><td><code>BuildSprites</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00DDF0</code></td><td><code>spatsetsub</code></td><td>ACTION.ASM</td><td><code>BuildSpr_Normal</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>00DF0C</code></td><td><code>scronchk</code></td><td>ACTION.ASM</td><td><code>ChkObjectVisible</code></td><td><code>_incObj/sub ChkObjectVisible.asm</code></td></tr>
+<tr><td><code>00DF34</code></td><td><code>scronchk2</code></td><td>ACTION.ASM</td><td><code>ChkPartiallyVisible</code></td><td><code>_incObj/sub ChkObjectVisible.asm</code></td></tr>
+<tr id="row-ObjPosLoad"><td><code>00DF68</code></td><td><code>actsetchk</code><sup><a href="What_s_in_the_Box.html#ref-ObjPosLoad">3</a></sup></td><td>ACTSET.ASM</td><td><code>ObjPosLoad</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-FindFreeObj"><td><code>00E11A</code></td><td><code>actwkchk</code><sup><a href="What_s_in_the_Box.html#ref-FindFreeObj">3</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-actwkchk">19</a></sup></td><td>ACTSET.ASM</td><td><code>FindFreeObj</code></td><td><code>_incObj/sub FindFreeObj.asm</code></td></tr>
+<tr id="row-actwkchk2"><td><code>00E130</code></td><td><code>actwkchk2</code><sup><a href="Who_Wrote_What.html#ref-actwkchk2">10</a></sup></td><td>ACTSET.ASM</td><td><code>FindNextFreeObj</code></td><td><code>_incObj/sub FindFreeObj.asm</code></td></tr>
+<tr id="row-sjump"><td><code>00E14C</code></td><td><code>sjump</code><sup><a href="The_Prototype.html#ref-sjump" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>SJUMP.ASM</td><td><code>Springs</code></td><td><code>_incObj/41 Springs.asm</code></td></tr>
+<tr><td><code>00E3A8</code></td><td><code>sjumppat</code></td><td>SJUMP.ASM</td><td><code>Map_Spring</code></td><td><code>_maps/Springs.asm</code></td></tr>
+<tr id="row-kamere"><td><code>00E3F6</code></td><td><code>kamere</code><sup><a href="The_Prototype.html#ref-kamere" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>KAMERE.ASM</td><td><code>Newtron</code></td><td><code>_incObj/42 Newtron.asm</code></td></tr>
+<tr><td><code>00E5D0</code></td><td><code>kamerepat</code></td><td>KAMERE.ASM</td><td><code>Map_Newt</code></td><td><code>_maps/Newtron.asm</code></td></tr>
+<tr id="row-aruma"><td><code>00E688</code></td><td><code>aruma</code><sup><a href="The_Prototype.html#ref-aruma" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ARUMA.ASM</td><td><code>Roller</code></td><td><code>_incObj/43 Roller.asm</code></td></tr>
+<tr><td><code>00E830</code></td><td><code>arumapat</code></td><td>ARUMA.ASM</td><td><code>Map_Roll</code></td><td><code>_maps/Roller.asm</code></td></tr>
+<tr id="row-kageb"><td><code>00E862</code></td><td><code>kageb</code><sup><a href="The_Prototype.html#ref-kageb" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>KAGEB.ASM</td><td><code>EdgeWalls</code></td><td><code>_incObj/44 GHZ Edge Walls.asm</code></td></tr>
+<tr><td><code>00E8DE</code></td><td><code>kagebpat</code></td><td>KAGEB.ASM</td><td><code>Map_Edge</code></td><td><code>_maps/GHZ Edge Walls.asm</code></td></tr>
+<tr id="row-mfire"><td><code>00E924</code></td><td><code>mfire</code><sup><a href="The_Prototype.html#ref-mfire" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>FIRE.ASM</td><td><code>LavaMaker</code></td><td><code>_incObj/13 Lava Ball Maker.asm</code></td></tr>
+<tr id="row-fire"><td><code>00E992</code></td><td><code>fire</code><sup><a href="The_Prototype.html#ref-fire" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-fire">11</a></sup></td><td>FIRE.ASM</td><td><code>LavaBall</code></td><td><code>_incObj/14 Lava Ball.asm</code></td></tr>
+<tr><td><code>00EB52</code></td><td><code>firechg</code></td><td>FIRE.ASM</td><td><code>Ani_Fire</code></td><td><code>_anim/Fireballs.asm</code></td></tr>
+<tr><td><code>00EB6E</code></td><td><code>fire6</code></td><td>FIRE.ASM</td><td><code>Flamethrower</code></td><td><code>_incObj/6D Flamethrower.asm</code></td></tr>
+<tr><td><code>00EC82</code></td><td><code>fire6pat</code></td><td>FIRE.ASM</td><td><code>Map_Flame</code></td><td><code>_maps/Flamethrower.asm</code></td></tr>
+<tr id="row-fblock"><td><code>00EE5E</code></td><td><code>fblock</code><sup><a href="The_Prototype.html#ref-fblock" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>FBLOCK.ASM</td><td><code>MarbleBrick</code></td><td><code>_incObj/46 MZ Bricks.asm</code></td></tr>
+<tr><td><code>00EF90</code></td><td><code>fblockpat</code></td><td>FBLOCK.ASM</td><td><code>Map_Brick</code></td><td><code>_maps/MZ Bricks.asm</code></td></tr>
+<tr id="row-signal"><td><code>00EF98</code></td><td><code>signal</code><sup><a href="The_Prototype.html#ref-signal" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>SIGNAL.ASM</td><td><code>SpinningLight</code></td><td><code>_incObj/12 Light.asm</code></td></tr>
+<tr><td><code>00F00E</code></td><td><code>signalpat</code></td><td>SIGNAL.ASM</td><td><code>Map_Light</code></td><td><code>_maps/Light.asm</code></td></tr>
+<tr id="row-bobin"><td><code>00F05C</code></td><td><code>bobin</code><sup><a href="The_Prototype.html#ref-bobin" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BOBIN.ASM</td><td><code>Bumper</code></td><td><code>_incObj/47 Bumper.asm</code></td></tr>
+<tr><td><code>00F18C</code></td><td><code>bobinpat</code></td><td>BOBIN.ASM</td><td><code>Map_Bump</code></td><td><code>_maps/Bumper.asm</code></td></tr>
+<tr id="row-gole"><td><code>00F1B4</code></td><td><code>gole</code><sup><a href="The_Prototype.html#ref-gole" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>GOLE.ASM</td><td><code>Signpost</code></td><td><code>_incObj/0D Signpost.asm</code></td></tr>
+<tr><td><code>00F316</code></td><td><code>goleset</code></td><td>GOLE.ASM</td><td><code>GotThroughAct</code></td><td><code>_incObj/0D Signpost.asm</code></td></tr>
+<tr><td><code>00F3C4</code></td><td><code>golepat</code></td><td>GOLE.ASM</td><td><code>Map_Sign</code></td><td><code>_maps/Signpost.asm</code></td></tr>
+<tr id="row-myogan"><td><code>00F410</code></td><td><code>myogan</code><sup><a href="The_Prototype.html#ref-myogan" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>YOGAN.ASM</td><td><code>GeyserMaker</code></td><td><code>_incObj/4C & 4D Lava Geyser Maker.asm</code></td></tr>
+<tr id="row-yogan"><td><code>00F4FC</code></td><td><code>yogan</code><sup><a href="The_Prototype.html#ref-yogan" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>YOGAN.ASM</td><td><code>LavaGeyser</code></td><td><code>_incObj/4C & 4D Lava Geyser Maker.asm</code></td></tr>
+<tr id="row-yogan2"><td><code>00F6EA</code></td><td><code>yogan2</code><sup><a href="The_Prototype.html#ref-yogan2" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>YOGAN.ASM</td><td><code>LavaWall</code></td><td><code>_incObj/4E Wall of Lava.asm</code></td></tr>
+<tr id="row-yoganc"><td><code>00F844</code></td><td><code>yoganc</code><sup><a href="The_Prototype.html#ref-yoganc" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>YOGAN.ASM</td><td><code>LavaTag</code></td><td><code>_incObj/54 Lava Tag.asm</code></td></tr>
+<tr><td><code>00F89C</code></td><td><code>yogancpat</code></td><td>YOGAN.ASM</td><td><code>Map_LTag</code></td><td><code>_maps/Lava Tag.asm</code></td></tr>
+<tr><td><code>00F8D6</code></td><td><code>yoganpat</code></td><td>YOGAN.ASM</td><td><code>Map_Geyser</code></td><td><code>_maps/Lava Geyser.asm</code></td></tr>
+<tr><td><code>00FBBA</code></td><td><code>yogan2pat</code></td><td>YOGAN.ASM</td><td><code>Map_LWall</code></td><td><code>_maps/Wall of Lava.asm</code></td></tr>
+<tr id="row-musi"><td><code>00FCA6</code></td><td><code>musi</code><sup><a href="The_Prototype.html#ref-musi" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>MUSI.ASM</td><td><code>MotoBug</code></td><td><code>_incObj/40 Moto Bug.asm</code></td></tr>
+<tr id="row-RememberState"><td><code>00FD38</code></td><td><code>frameoutchk</code><sup><a href="What_s_in_the_Box.html#ref-RememberState">3</a></sup><sup><a href="The_Prototype.html#ref-frameoutchk" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>MUSI.ASM</td><td><code>RememberState</code></td><td><code>_incObj/sub RememberState.asm</code></td></tr>
+<tr><td><code>00FE2C</code></td><td><code>musipat</code></td><td>MUSI.ASM</td><td><code>Map_Moto</code></td><td></td></tr>
+<tr id="row-usa"><td><code>00FE92</code></td><td><code>usa</code><sup><a href="The_Prototype.html#ref-usa" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Mysteries_Solved.html#ref-Obj4F" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="The_Dictionary.html#ref-usa">18</a></sup></td><td>USA.ASM</td><td><code>Obj4F</code></td><td><code>_incObj/4F.asm</code></td></tr>
+<tr id="row-kabecolchk"><td><code>00FE94</code></td><td><code>kabecolchk</code><sup><a href="Cut_Gameplay.html#ref-kabecolchk">12</a></sup></td><td>USA.ASM</td><td><code>Yad_ChkWall</code></td><td><code>_incObj/50 Yadrin.asm</code></td></tr>
+<tr id="row-yado"><td><code>00FEC6</code></td><td><code>yado</code><sup><a href="The_Prototype.html#ref-yado" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>YADO.ASM</td><td><code>Yadrin</code></td><td></td></tr>
+<tr><td><code>00FFBA</code></td><td><code>yadopat</code></td><td>YADO.ASM</td><td><code>Map_Yad</code></td><td><code>_maps/Yadrin.asm</code></td></tr>
+<tr id="row-SolidObject"><td><code>010062</code></td><td><code>atariridesub</code><sup><a href="What_s_in_the_Box.html#ref-SolidObject">3</a></sup><sup><a href="The_Calendar.html#ref-SolidObject">7</a></sup><sup><a href="Cut_Gameplay.html#ref-atariridesub">12</a></sup></td><td>RIDECHK.ASM</td><td><code>SolidObject</code></td><td><code>_incObj/sub SolidObject.asm</code></td></tr>
+<tr><td><code>0100A8</code></td><td><code>atariridesub2</code></td><td>RIDECHK.ASM</td><td><code>SolidObject71</code></td><td><code>_incObj/sub SolidObject.asm</code></td></tr>
+<tr><td><code>0100EE</code></td><td><code>atariridechk_t</code></td><td>RIDECHK.ASM</td><td><code>SolidObject2F</code></td><td><code>_incObj/sub SolidObject.asm</code></td></tr>
+<tr id="row-atariridechk"><td><code>010154</code></td><td><code>atariridechk</code><sup><a href="Reading_the_Symbol_Files.html#ref-atariridechk">19</a></sup></td><td>RIDECHK.ASM</td><td><code>Solid_ChkEnter</code></td><td><code>_incObj/sub SolidObject.asm</code></td></tr>
+<tr id="row-bryuka"><td><code>01031E</code></td><td><code>bryuka</code><sup><a href="The_Prototype.html#ref-bryuka" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BRYUKA.ASM</td><td><code>SmashBlock</code></td><td><code>_incObj/51 Smashable Green Block.asm</code></td></tr>
+<tr><td><code>010460</code></td><td><code>bryukapat</code></td><td>BRYUKA.ASM</td><td><code>Map_Smab</code></td><td><code>_maps/Smashable Green Block.asm</code></td></tr>
+<tr id="row-dai"><td><code>010484</code></td><td><code>dai</code><sup><a href="The_Prototype.html#ref-dai" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>DAI.ASM</td><td><code>MovingBlock</code></td><td><code>_incObj/52 Moving Blocks.asm</code></td></tr>
+<tr><td><code>0106D6</code></td><td><code>daipat</code></td><td>DAI.ASM</td><td><code>Map_MBlock</code></td><td><code>_maps/Moving Blocks (MZ and SBZ).asm</code></td></tr>
+<tr><td><code>01072C</code></td><td><code>udaipat</code></td><td>DAI.ASM</td><td><code>Map_MBlockLZ</code></td><td><code>_maps/Moving Blocks (LZ).asm</code></td></tr>
+<tr id="row-bat"><td><code>010734</code></td><td><code>bat</code><sup><a href="The_Prototype.html#ref-bat" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BAT.ASM</td><td><code>Basaran</code></td><td><code>_incObj/55 Basaran.asm</code></td></tr>
+<tr><td><code>0108CA</code></td><td><code>batpat</code></td><td>BAT.ASM</td><td><code>Map_Bas</code></td><td><code>_maps/Basaran.asm</code></td></tr>
+<tr id="row-dai2"><td><code>010912</code></td><td><code>dai2</code><sup><a href="The_Prototype.html#ref-dai2" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>DAI2.ASM</td><td><code>FloatingBlock</code></td><td><code>_incObj/56 Floating Blocks and Doors.asm</code></td></tr>
+<tr><td><code>010DD4</code></td><td><code>dai2pat</code></td><td>DAI2.ASM</td><td><code>Map_FBlock</code></td><td><code>_maps/Floating Blocks and Doors.asm</code></td></tr>
+<tr id="row-tekyu"><td><code>010E56</code></td><td><code>tekyu</code><sup><a href="The_Prototype.html#ref-tekyu" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Fossils.html#ref-tekyu">15</a></sup></td><td>TEKYU.ASM</td><td><code>SpikeBall</code></td><td><code>_incObj/57 Spiked Ball and Chain.asm</code></td></tr>
+<tr id="row-fetama"><td><code>01104A</code></td><td><code>fetama</code><sup><a href="The_Prototype.html#ref-fetama" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>FETAMA.ASM</td><td><code>BigSpikeBall</code></td><td><code>_incObj/58 Big Spiked Ball.asm</code></td></tr>
+<tr><td><code>011174</code></td><td><code>fetamapat</code></td><td>FETAMA.ASM</td><td><code>Map_BBall</code></td><td><code>_maps/Big Spiked Ball.asm</code></td></tr>
+<tr id="row-elev"><td><code>0111A6</code></td><td><code>elev</code><sup><a href="The_Prototype.html#ref-elev" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ELEV.ASM</td><td><code>Elevator</code></td><td><code>_incObj/59 SLZ Elevators.asm</code></td></tr>
+<tr><td><code>01141C</code></td><td><code>elevpat</code></td><td>ELEV.ASM</td><td><code>Map_Elev</code></td><td><code>_maps/SLZ Elevators.asm</code></td></tr>
+<tr id="row-pedal"><td><code>01142E</code></td><td><code>pedal</code><sup><a href="The_Prototype.html#ref-pedal" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>PEDAL.ASM</td><td><code>CirclingPlatform</code></td><td><code>_incObj/5A SLZ Circling Platform.asm</code></td></tr>
+<tr><td><code>011556</code></td><td><code>pedalpat</code></td><td>PEDAL.ASM</td><td><code>Map_Circ</code></td><td><code>_maps/SLZ Circling Platform.asm</code></td></tr>
+<tr id="row-step"><td><code>011564</code></td><td><code>step</code><sup><a href="The_Prototype.html#ref-step" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>STEP.ASM</td><td><code>Staircase</code></td><td><code>_incObj/5B Staircase.asm</code></td></tr>
+<tr><td><code>011710</code></td><td><code>steppat</code></td><td>STEP.ASM</td><td><code>Map_Stair</code></td><td><code>_maps/Staircase.asm</code></td></tr>
+<tr id="row-hashira"><td><code>011718</code></td><td><code>hashira</code><sup><a href="The_Prototype.html#ref-hashira" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>ETCSPR.ASM</td><td><code>Pylon</code></td><td><code>_incObj/5C Pylon.asm</code></td></tr>
+<tr id="row-water"><td><code>01179A</code></td><td><code>water</code><sup><a href="Never_Linked.html#ref-water">11</a></sup></td><td>ETCSPR.ASM</td><td><code>WaterSurface</code></td><td><code>_incObj/1B Water Surface.asm</code></td></tr>
+<tr><td><code>0118DA</code></td><td><code>bou</code></td><td>ETCSPR.ASM</td><td><code>Pole</code></td><td><code>_incObj/0B Pole that Breaks.asm</code></td></tr>
+<tr><td><code>0119F6</code></td><td><code>boupat</code></td><td>ETCSPR.ASM</td><td><code>Map_Pole</code></td><td><code>_maps/Pole that Breaks.asm</code></td></tr>
+<tr><td><code>011A1A</code></td><td><code>ben</code></td><td>ETCSPR.ASM</td><td><code>FlapDoor</code></td><td><code>_incObj/0C Flapping Door.asm</code></td></tr>
+<tr><td><code>011AC6</code></td><td><code>benpat</code></td><td>ETCSPR.ASM</td><td><code>Map_Flap</code></td><td><code>_maps/Flapping Door.asm</code></td></tr>
+<tr id="row-scoli"><td><code>011AEE</code></td><td><code>scoli</code><sup><a href="Cut_Gameplay.html#ref-scoli">12</a></sup></td><td>ETCSPR.ASM</td><td><code>Invisibarrier</code></td><td><code>_incObj/71 Invisible Barriers.asm</code></td></tr>
+<tr><td><code>011B8A</code></td><td><code>scolipat</code></td><td>ETCSPR.ASM</td><td><code>Map_Invis</code></td><td><code>_maps/Invisible Barriers.asm</code></td></tr>
+<tr id="row-fun"><td><code>011BD0</code></td><td><code>fun</code><sup><a href="The_Prototype.html#ref-fun" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>FUN.ASM</td><td><code>Fan</code></td><td><code>_incObj/5D Fan.asm</code></td></tr>
+<tr><td><code>011CE4</code></td><td><code>funpat</code></td><td>FUN.ASM</td><td><code>Map_Fan</code></td><td><code>_maps/Fan.asm</code></td></tr>
+<tr id="row-sisoo"><td><code>011D10</code></td><td><code>sisoo</code><sup><a href="The_Prototype.html#ref-sisoo" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>SISOO.ASM</td><td><code>Seesaw</code></td><td><code>_incObj/5E Seesaw.asm</code></td></tr>
+<tr><td><code>012078</code></td><td><code>sisoopat</code></td><td>SISOO.ASM</td><td><code>Map_Seesaw</code></td><td><code>_maps/Seesaw.asm</code></td></tr>
+<tr><td><code>0120BA</code></td><td><code>sballpat</code></td><td>SISOO.ASM</td><td><code>Map_SSawBall</code></td><td><code>_maps/Seesaw Ball.asm</code></td></tr>
+<tr id="row-brobo"><td><code>0120CA</code></td><td><code>brobo</code><sup><a href="The_Prototype.html#ref-brobo" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BROBO.ASM</td><td><code>Bomb</code></td><td><code>_incObj/5F Bomb Enemy.asm</code></td></tr>
+<tr><td><code>0122FC</code></td><td><code>brobopat</code></td><td>BROBO.ASM</td><td><code>Map_Bomb</code></td><td><code>_maps/Bomb Enemy.asm</code></td></tr>
+<tr id="row-uni"><td><code>0123A2</code></td><td><code>uni</code><sup><a href="Fossils.html#ref-uni">15</a></sup></td><td>UNI.ASM</td><td><code>Orbinaut</code></td><td><code>_incObj/60 Orbinaut.asm</code></td></tr>
+<tr><td><code>0125B8</code></td><td><code>unipat</code></td><td>UNI.ASM</td><td><code>Map_Orb</code></td><td><code>_maps/Orbinaut.asm</code></td></tr>
+<tr><td><code>0125D8</code></td><td><code>yari</code></td><td>YARI.ASM</td><td><code>Harpoon</code></td><td><code>_incObj/16 Harpoon.asm</code></td></tr>
+<tr><td><code>01266E</code></td><td><code>yaripat</code></td><td>YARI.ASM</td><td><code>Map_Harp</code></td><td><code>_maps/Harpoon.asm</code></td></tr>
+<tr><td><code>0126A8</code></td><td><code>dai3</code></td><td>DAI3.ASM</td><td><code>LabyrinthBlock</code></td><td><code>_incObj/61 LZ Blocks.asm</code></td></tr>
+<tr><td><code>012896</code></td><td><code>dai3pat</code></td><td>DAI3.ASM</td><td><code>Map_LBlock</code></td><td><code>_maps/LZ Blocks.asm</code></td></tr>
+<tr><td><code>0128BC</code></td><td><code>kazari</code></td><td>KAZARI.ASM</td><td><code>Gargoyle</code></td><td><code>_incObj/62 Gargoyle.asm</code></td></tr>
+<tr><td><code>0129EC</code></td><td><code>kazaripat</code></td><td>KAZARI.ASM</td><td><code>Map_Gar</code></td><td><code>_maps/Gargoyle.asm</code></td></tr>
+<tr><td><code>012A10</code></td><td><code>kassya</code></td><td>KASSYA.ASM</td><td><code>LabyrinthConvey</code></td><td><code>_incObj/63 LZ Conveyor.asm</code></td></tr>
+<tr><td><code>012C44</code></td><td><code>kassyaspdset</code></td><td>KASSYA.ASM</td><td><code>LCon_ChangeDir</code></td><td><code>_incObj/63 LZ Conveyor.asm</code></td></tr>
+<tr><td><code>012D50</code></td><td><code>kassyapat</code></td><td>KASSYA.ASM</td><td><code>Map_LConv</code></td><td><code>_maps/LZ Conveyor.asm</code></td></tr>
+<tr id="row-awa"><td><code>012D78</code></td><td><code>awa</code><sup><a href="Cut_Engine_Features.html#ref-awa" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td><td>AWA.ASM</td><td><code>Bubble</code></td><td><code>_incObj/64 Bubbles.asm</code></td></tr>
+<tr><td><code>0130A0</code></td><td><code>awapat</code></td><td>AWA.ASM</td><td><code>Map_Bub</code></td><td><code>_maps/Bubbles.asm</code></td></tr>
+<tr><td><code>013172</code></td><td><code>mizu</code></td><td>MIZU.ASM</td><td><code>Waterfall</code></td><td><code>_incObj/65 Waterfalls.asm</code></td></tr>
+<tr><td><code>013228</code></td><td><code>mizupat</code></td><td>MIZU.ASM</td><td><code>Map_WFall</code></td><td><code>_maps/Waterfalls.asm</code></td></tr>
+<tr id="row-play00"><td><code>0132AC</code></td><td><code>play00</code><sup><a href="The_Prototype.html#ref-play00" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>PLAYER.ASM</td><td><code>SonicPlayer</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0132C6</code></td><td><code>play00_move_tbl</code></td><td>PLAYER.ASM</td><td><code>Sonic_Index</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0132D0</code></td><td><code>play00init</code></td><td>PLAYER.ASM</td><td><code>Sonic_Main</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013312</code></td><td><code>play00move</code></td><td>PLAYER.ASM</td><td><code>Sonic_Control</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013394</code></td><td><code>play00move_tbl</code></td><td>PLAYER.ASM</td><td><code>Sonic_Modes</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>01339C</code></td><td><code>soundtbl</code></td><td>PLAYER.ASM</td><td><code>MusicList2</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0133A2</code></td><td><code>playpowercnt</code></td><td>PLAYER.ASM</td><td><code>Sonic_Display</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0133B6</code></td><td><code>plcnt_muteki</code></td><td>PLAYER.ASM</td><td><code>Sonic_Display+$14</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0133FC</code></td><td><code>plcnt_speedup</code></td><td>PLAYER.ASM</td><td><code>Sonic_Display+$5A</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013432</code></td><td><code>playposiwkset</code></td><td>PLAYER.ASM</td><td><code>Sonic_RecordPosition</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>01344C</code></td><td><code>plwaterchk</code></td><td>PLAYER.ASM</td><td><code>Sonic_Water</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-play00walk"><td><code>0134EC</code></td><td><code>play00walk</code><sup><a href="Cut_Gameplay.html#ref-play00walk">12</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_MdNormal</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-play00jump"><td><code>013510</code></td><td><code>play00jump</code><sup><a href="Cut_Gameplay.html#ref-play00jump">12</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_MdJump</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>01353A</code></td><td><code>ball00walk</code></td><td>PLAYER.ASM</td><td><code>Sonic_MdRoll</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>01355A</code></td><td><code>ball00jump</code></td><td>PLAYER.ASM</td><td><code>Sonic_MdJump2</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013584</code></td><td><code>levermove</code></td><td>PLAYER.ASM</td><td><code>Sonic_Move</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0136E0</code></td><td><code>lmovecol</code></td><td>PLAYER.ASM</td><td><code>loc_1300C</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0136F8</code></td><td><code>lmovecol1</code></td><td>PLAYER.ASM</td><td><code>loc_13024</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013750</code></td><td><code>lmovecole</code></td><td>PLAYER.ASM</td><td><code>locret_1307C</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013752</code></td><td><code>plwalk_l</code></td><td>PLAYER.ASM</td><td><code>Sonic_MoveLeft</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0137BE</code></td><td><code>plwalk_r</code></td><td>PLAYER.ASM</td><td><code>Sonic_MoveRight</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013824</code></td><td><code>balllmove</code></td><td>PLAYER.ASM</td><td><code>Sonic_RollSpeed</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0138D6</code></td><td><code>ballwalk_l</code></td><td>PLAYER.ASM</td><td><code>Sonic_RollLeft</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0138FA</code></td><td><code>ballwalk_r</code></td><td>PLAYER.ASM</td><td><code>Sonic_RollRight</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>01391C</code></td><td><code>jumpmove</code></td><td>PLAYER.ASM</td><td><code>Sonic_JumpDirection</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013966</code></td><td><code>jumpmove2</code></td><td>PLAYER.ASM</td><td><code>Obj01_ResetScr2</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-Sonic_SquashUnused"><td><code>0139A8</code></td><td><code>hedcolchk</code><sup><a href="Cut_Gameplay.html#ref-hedcolchk">12</a></sup><sup><a href="Mysteries_Solved.html#ref-Sonic_SquashUnused" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_SquashUnused</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0139D8</code></td><td><code>limitchk</code></td><td>PLAYER.ASM</td><td><code>Sonic_LevelBound</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-ballchk"><td><code>013A58</code></td><td><code>ballchk</code><sup><a href="The_Workbench.html#ref-ballchk">4</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_Roll</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-ballset"><td><code>013A80</code></td><td><code>ballset</code><sup><a href="Cut_Gameplay.html#ref-ballset">12</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_ChkRoll</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-Sonic_Jump"><td><code>013ABE</code></td><td><code>jumpchk</code><sup><a href="Cut_Gameplay.html#ref-Sonic_Jump">12</a></sup><sup><a href="Mysteries_Solved.html#ref-Sonic_Jump" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_Jump</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013B6C</code></td><td><code>jumpchk2</code></td><td>PLAYER.ASM</td><td><code>Sonic_JumpHeight</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013BA8</code></td><td><code>keispd</code></td><td>PLAYER.ASM</td><td><code>Sonic_SlopeResist</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013BDE</code></td><td><code>keispd2</code></td><td>PLAYER.ASM</td><td><code>Sonic_RollRepel</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-Sonic_SlopeRepel"><td><code>013C1A</code></td><td><code>fallchk</code><sup><a href="Mysteries_Solved.html#ref-Sonic_SlopeRepel" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_SlopeRepel</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013C5C</code></td><td><code>direcchg</code></td><td>PLAYER.ASM</td><td><code>Sonic_JumpAngle</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-Sonic_Floor"><td><code>013C78</code></td><td><code>jumpcolchk</code><sup><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#ref-Sonic_Floor">9</a></sup><sup><a href="Cut_Gameplay.html#ref-jumpcolchk">12</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_Floor</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013CB2</code></td><td><code>jumpcol_d</code></td><td>PLAYER.ASM</td><td><code>Sonic_Floor+$3A</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013D54</code></td><td><code>jumpcol_l</code></td><td>PLAYER.ASM</td><td><code>loc_13680</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013DB6</code></td><td><code>jumpcol_u</code></td><td>PLAYER.ASM</td><td><code>loc_136E2</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>013E12</code></td><td><code>jumpcol_r</code></td><td>PLAYER.ASM</td><td><code>loc_1373E</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-Sonic_ResetOnFloor"><td><code>013E74</code></td><td><code>jumpcolsub</code><sup><a href="Press_Start.html#ref-Sonic_ResetOnFloor">1</a></sup><sup><a href="Cut_Gameplay.html#ref-jumpcolsub">12</a></sup><sup><a href="Mysteries_Solved.html#ref-Sonic_ResetOnFloor" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_ResetOnFloor</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-play00damage"><td><code>013EC6</code></td><td><code>play00damage</code><sup><a href="Cut_Gameplay.html#ref-play00damage">12</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_Hurt</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-play00die"><td><code>013F36</code></td><td><code>play00die</code><sup><a href="Cut_Gameplay.html#ref-play00die">12</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_Death</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-play00erase"><td><code>013FD6</code></td><td><code>play00erase</code><sup><a href="Cut_Gameplay.html#ref-play00erase">12</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_ResetLevel</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr id="row-loopchk"><td><code>013FEA</code></td><td><code>loopchk</code><sup><a href="Cut_Gameplay.html#ref-loopchk">12</a></sup></td><td>PLAYER.ASM</td><td><code>Sonic_Loops</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>014098</code></td><td><code>patchgmain</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>014098</code></td><td><code>playpatchg</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0140E0</code></td><td><code>patchgmain2</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate+$48</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0140EC</code></td><td><code>patchgsubend</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate+$54</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0140F4</code></td><td><code>patchgend</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate+$5C</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0140F6</code></td><td><code>patchgsub</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate+$5E</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>014126</code></td><td><code>playrunchg</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate+$8E</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0141A6</code></td><td><code>playrunchg2</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate+$10E</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>0141EA</code></td><td><code>playrunchg3</code></td><td>PLAYER.ASM</td><td><code>Sonic_Animate+$152</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>01421C</code></td><td><code>playchg</code></td><td>PLAYER.ASM</td><td><code>Ani_Sonic</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>01425A</code></td><td><code>plchg00</code></td><td>PLAYER.ASM</td><td><code>SonAni_Walk</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>014262</code></td><td><code>plchg01</code></td><td>PLAYER.ASM</td><td><code>SonAni_Run</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>01426A</code></td><td><code>plchg02</code></td><td>PLAYER.ASM</td><td><code>SonAni_Roll</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>014272</code></td><td><code>plchg03</code></td><td>PLAYER.ASM</td><td><code>SonAni_Roll2</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>01427A</code></td><td><code>plchg04</code></td><td>PLAYER.ASM</td><td><code>SonAni_Push</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>014282</code></td><td><code>plchg05</code></td><td>PLAYER.ASM</td><td><code>SonAni_Wait</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>014298</code></td><td><code>plchg06</code></td><td>PLAYER.ASM</td><td><code>SonAni_Balance</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>01429C</code></td><td><code>plchg07</code></td><td>PLAYER.ASM</td><td><code>SonAni_LookUp</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142A0</code></td><td><code>plchg08</code></td><td>PLAYER.ASM</td><td><code>SonAni_Duck</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr id="row-plchg09"><td><code>0142A4</code></td><td><code>plchg09</code><sup><a href="Cut_Gameplay.html#ref-plchg09">12</a></sup><sup><a href="Mysteries_Solved.html#ref-SonAni_Warp1" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>SonAni_Warp1</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142A8</code></td><td><code>plchg10</code></td><td>PLAYER.ASM</td><td><code>SonAni_Warp2</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142AC</code></td><td><code>plchg11</code></td><td>PLAYER.ASM</td><td><code>SonAni_Warp3</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr id="row-plchg12"><td><code>0142B0</code></td><td><code>plchg12</code><sup><a href="Cut_Gameplay.html#ref-plchg12">12</a></sup></td><td>PLAYER.ASM</td><td><code>SonAni_Warp4</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142B4</code></td><td><code>plchg13</code></td><td>PLAYER.ASM</td><td><code>SonAni_Stop</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142B8</code></td><td><code>plchg14</code></td><td>PLAYER.ASM</td><td><code>SonAni_Float1</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142BC</code></td><td><code>plchg15</code></td><td>PLAYER.ASM</td><td><code>SonAni_Float2</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142C4</code></td><td><code>plchg16</code></td><td>PLAYER.ASM</td><td><code>SonAni_Spring</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142C8</code></td><td><code>plchg17</code></td><td>PLAYER.ASM</td><td><code>SonAni_Hang</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr id="row-SonAni_Leap1"><td><code>0142CC</code></td><td><code>plchg18</code><sup><a href="Mysteries_Solved.html#ref-SonAni_Leap1" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>SonAni_Leap1</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr id="row-SonAni_Leap2"><td><code>0142D2</code></td><td><code>plchg19</code><sup><a href="Cut_Gameplay.html#ref-SonAni_Leap2">12</a></sup><sup><a href="Mysteries_Solved.html#ref-SonAni_Leap2" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>SonAni_Leap2</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr id="row-SonAni_Surf"><td><code>0142D8</code></td><td><code>plchg20</code><sup><a href="Mysteries_Solved.html#ref-SonAni_Surf" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>SonAni_Surf</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142DC</code></td><td><code>plchg21</code></td><td>PLAYER.ASM</td><td><code>SonAni_GetAir</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142E4</code></td><td><code>plchg22</code></td><td>PLAYER.ASM</td><td><code>SonAni_Burnt</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142E8</code></td><td><code>plchg23</code></td><td>PLAYER.ASM</td><td><code>SonAni_Drown</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr id="row-SonAni_Death"><td><code>0142EC</code></td><td><code>plchg24</code><sup><a href="Mysteries_Solved.html#ref-SonAni_Death" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>SonAni_Death</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr id="row-SonAni_Shrink"><td><code>0142F0</code></td><td><code>plchg25</code><sup><a href="Mysteries_Solved.html#ref-SonAni_Shrink" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>PLAYER.ASM</td><td><code>SonAni_Shrink</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142FA</code></td><td><code>plchg26</code></td><td>PLAYER.ASM</td><td><code>SonAni_Hurt</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>0142FE</code></td><td><code>plchg27</code></td><td>PLAYER.ASM</td><td><code>SonAni_WaterSlide</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>014302</code></td><td><code>plchg28</code></td><td>PLAYER.ASM</td><td><code>SonAni_Null</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>014306</code></td><td><code>plchg29</code></td><td>PLAYER.ASM</td><td><code>SonAni_Float3</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>01430E</code></td><td><code>plchg30</code></td><td>PLAYER.ASM</td><td><code>SonAni_Float4</code></td><td><code>_anim/Sonic.asm</code></td></tr>
+<tr><td><code>014312</code></td><td><code>playwrt</code></td><td>PLAYER.ASM</td><td><code>Sonic_LoadGfx</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>01436A</code></td><td><code>playwrtend</code></td><td>PLAYER.ASM</td><td><code>Sonic_LoadGfx+$58</code></td><td><code>_incObj/01 Sonic.asm</code></td></tr>
+<tr><td><code>01436C</code></td><td><code>plawa</code></td><td>PLAYSUB.ASM</td><td><code>DrownCount</code></td><td><code>_incObj/0A Drowning Countdown.asm</code></td></tr>
+<tr id="row-Drown_WobbleData"><td><code>0144F0</code></td><td><code>awasintbl</code><sup><a href="The_Calendar.html#ref-Drown_WobbleData">7</a></sup></td><td>PLAYSUB.ASM</td><td><code>Drown_WobbleData</code></td><td><code>_incObj/0A Drowning Countdown.asm</code></td></tr>
+<tr id="row-ResumeMusic"><td><code>0147E2</code></td><td><code>plairset</code><sup><a href="The_Calendar.html#ref-ResumeMusic">7</a></sup></td><td>PLAYSUB.ASM</td><td><code>ResumeMusic</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-baria"><td><code>0148C0</code></td><td><code>baria</code><sup><a href="The_Prototype.html#ref-baria" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Cut_Gameplay.html#ref-baria">12</a></sup></td><td>PLAYSUB.ASM</td><td><code>ShieldItem</code></td><td><code>_incObj/38 Shield and Invincibility.asm</code></td></tr>
+<tr id="row-backto"><td><code>0149BC</code></td><td><code>backto</code><sup><a href="Press_Start.html#ref-backto">1</a></sup><sup><a href="What_s_in_the_Box.html#ref-backto">3</a></sup><sup><a href="The_Prototype.html#ref-backto" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Cut_Gameplay.html#ref-backto">12</a></sup></td><td>PLAYSUB.ASM</td><td><code>VanishSonic</code></td><td><code>_incObj/4A Special Stage Entry (Unused).asm</code></td></tr>
+<tr><td><code>014A58</code></td><td><code>mizuhane</code></td><td>PLAYSUB.ASM</td><td><code>Splash</code></td><td><code>_incObj/08 Water Splash.asm</code></td></tr>
+<tr id="row-fcol"><td><code>014D56</code></td><td><code>fcol</code><sup><a href="Never_Linked.html#ref-fcol">11</a></sup><sup><a href="Cut_Gameplay.html#ref-Sonic_AnglePos">12</a></sup><sup><a href="Foot_Collision.html#ref-fcol">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-fcol">19</a></sup></td><td>FCOL.ASM</td><td><code>Sonic_AnglePos</code></td><td><code>_incObj/Sonic AnglePos.asm</code></td></tr>
+<tr id="row-FindFloor"><td><code>015136</code></td><td><code>scdchk</code><sup><a href="What_s_in_the_Box.html#ref-FindFloor">3</a></sup><sup><a href="Foot_Collision.html#ref-scdchk">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-scdchk">19</a></sup></td><td>FCOL.ASM</td><td><code>FindFloor</code></td><td><code>_incObj/sub FindFloor.asm</code></td></tr>
+<tr id="row-FindWall"><td><code>015274</code></td><td><code>scdchk_r</code><sup><a href="What_s_in_the_Box.html#ref-FindWall">3</a></sup><sup><a href="Foot_Collision.html#ref-scdchk_r">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-scdchk_r">19</a></sup></td><td>FCOL.ASM</td><td><code>FindWall</code></td><td><code>_incObj/sub FindWall.asm</code></td></tr>
+<tr id="row-scdcnv"><td><code>0153B4</code></td><td><code>scdcnv</code><sup><a href="Mysteries_Solved.html#ref-ConvertCollisionArray" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="Foot_Collision.html#ref-scdcnv">17</a></sup></td><td>FCOL.ASM</td><td><code>ConvertCollisionArray</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-dircol"><td><code>015446</code></td><td><code>dircol</code><sup><a href="Cut_Engine_Features.html#ref-dircol" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td><td>DIRCOL.ASM</td><td><code>Sonic_WalkSpeed</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-dircolm"><td><code>015446</code></td><td><code>dircolm</code><sup><a href="Cut_Engine_Features.html#ref-dircolm" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td><td>DIRCOL.ASM</td><td><code>Sonic_WalkSpeed</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-dircol2"><td><code>0154B0</code></td><td><code>dircol2</code><sup><a href="Cut_Gameplay.html#ref-dircol2">12</a></sup><sup><a href="Cut_Engine_Features.html#ref-dircol2" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td><td>DIRCOL.ASM</td><td><code>sub_14D48</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-Sonic_HitFloor"><td><code>0154D8</code></td><td><code>dircol_d</code><sup><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#ref-Sonic_HitFloor">9</a></sup></td><td>DIRCOL.ASM</td><td><code>Sonic_HitFloor</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-ObjFloorDist"><td><code>015580</code></td><td><code>emycol_d</code><sup><a href="What_s_in_the_Box.html#ref-ObjFloorDist">3</a></sup><sup><a href="Never_Linked.html#ref-emycol_d">11</a></sup><sup><a href="Cut_Gameplay.html#ref-emycol_d">12</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-emycol_d">19</a></sup></td><td>DIRCOL.ASM</td><td><code>ObjFloorDist</code></td><td><code>_incObj/sub ObjFloorDist.asm</code></td></tr>
+<tr><td><code>015584</code></td><td><code>emycol_d2</code></td><td>DIRCOL.ASM</td><td><code>ObjFloorDist2</code></td><td><code>_incObj/sub ObjFloorDist.asm</code></td></tr>
+<tr><td><code>01561C</code></td><td><code>dircol_r2</code></td><td>DIRCOL.ASM</td><td><code>sub_14EB4</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>015642</code></td><td><code>emycol_r</code></td><td>DIRCOL.ASM</td><td><code>ObjHitWallRight</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>015670</code></td><td><code>dircol_u</code></td><td>DIRCOL.ASM</td><td><code>Sonic_DontRunOnWalls</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>015706</code></td><td><code>emycol_u</code></td><td>DIRCOL.ASM</td><td><code>ObjHitCeiling</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0157AA</code></td><td><code>dircol_l2</code></td><td>DIRCOL.ASM</td><td><code>Sonic_HitWall</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>0157D4</code></td><td><code>emycol_l</code></td><td>DIRCOL.ASM</td><td><code>ObjHitWallLeft</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>015802</code></td><td><code>mawaru</code></td><td>MAWARU.ASM</td><td><code>Junction</code></td><td><code>_incObj/66 Rotating Junction.asm</code></td></tr>
+<tr><td><code>0159FA</code></td><td><code>mawarupat</code></td><td>MAWARU.ASM</td><td><code>Map_Jun</code></td><td><code>_maps/Rotating Junction.asm</code></td></tr>
+<tr><td><code>015C4A</code></td><td><code>haguruma</code></td><td>HAGURUMA.ASM</td><td><code>RunningDisc</code></td><td><code>_incObj/67 Running Disc.asm</code></td></tr>
+<tr><td><code>015DEE</code></td><td><code>hagurumapat</code></td><td>HAGURUMA.ASM</td><td><code>Map_Disc</code></td><td><code>_maps/Running Disc.asm</code></td></tr>
+<tr><td><code>015DF6</code></td><td><code>belt</code></td><td>BELT.ASM</td><td><code>Conveyor</code></td><td><code>_incObj/68 Conveyor Belt.asm</code></td></tr>
+<tr><td><code>015E98</code></td><td><code>pata</code></td><td>PATA.ASM</td><td><code>SpinPlatform</code></td><td><code>_incObj/69 SBZ Spinning Platforms.asm</code></td></tr>
+<tr><td><code>016048</code></td><td><code>patapat</code></td><td>PATA.ASM</td><td><code>Map_Trap</code></td><td><code>_maps/Trapdoor.asm</code></td></tr>
+<tr><td><code>0160A2</code></td><td><code>yukafpat</code></td><td>PATA.ASM</td><td><code>Map_Spin</code></td><td><code>_maps/SBZ Spinning Platforms.asm</code></td></tr>
+<tr><td><code>0160E4</code></td><td><code>noko</code></td><td>NOKO.ASM</td><td><code>Saws</code></td><td><code>_incObj/6A Saws and Pizza Cutters.asm</code></td></tr>
+<tr><td><code>016300</code></td><td><code>nokopat</code></td><td>NOKO.ASM</td><td><code>Map_Saw</code></td><td><code>_maps/Saws and Pizza Cutters.asm</code></td></tr>
+<tr><td><code>01637A</code></td><td><code>dai4</code></td><td>DAI4.ASM</td><td><code>ScrapStomp</code></td><td><code>_incObj/6B SBZ Stomper and Door.asm</code></td></tr>
+<tr><td><code>0166D0</code></td><td><code>dai4pat</code></td><td>DAI4.ASM</td><td><code>Map_Stomp</code></td><td><code>_maps/SBZ Stomper and Door.asm</code></td></tr>
+<tr><td><code>016760</code></td><td><code>yukae</code></td><td>YUKAE.ASM</td><td><code>VanishPlatform</code></td><td><code>_incObj/6C SBZ Vanishing Platforms.asm</code></td></tr>
+<tr><td><code>016892</code></td><td><code>yukaepat</code></td><td>YUKAE.ASM</td><td><code>Map_VanP</code></td><td><code>_maps/SBZ Vanishing Platforms.asm</code></td></tr>
+<tr><td><code>0168AE</code></td><td><code>ele</code></td><td>ELE.ASM</td><td><code>Electro</code></td><td><code>_incObj/6E Electrocuter.asm</code></td></tr>
+<tr><td><code>016948</code></td><td><code>elepat</code></td><td>ELE.ASM</td><td><code>Map_Elec</code></td><td><code>_maps/Electrocuter.asm</code></td></tr>
+<tr><td><code>0169D2</code></td><td><code>beltc</code></td><td>BELTC.ASM</td><td><code>SpinConvey</code></td><td><code>_incObj/6F SBZ Spin Platform Conveyor.asm</code></td></tr>
+<tr><td><code>016C92</code></td><td><code>yukai</code></td><td>YUKAI.ASM</td><td><code>Girder</code></td><td><code>_incObj/70 Girder Block.asm</code></td></tr>
+<tr><td><code>016D90</code></td><td><code>yukaipat</code></td><td>YUKAI.ASM</td><td><code>Map_Gird</code></td><td><code>_maps/Girder Block.asm</code></td></tr>
+<tr><td><code>016DD0</code></td><td><code>shooter</code></td><td>SHOOTER.ASM</td><td><code>Teleport</code></td><td><code>_incObj/72 Teleporter.asm</code></td></tr>
+<tr id="row-imo"><td><code>01709C</code></td><td><code>imo</code><sup><a href="The_Dictionary.html#ref-imo">18</a></sup></td><td>IMO.ASM</td><td><code>Caterkiller</code></td><td><code>_incObj/78 Caterkiller.asm</code></td></tr>
+<tr><td><code>01751A</code></td><td><code>imopat</code></td><td>IMO.ASM</td><td><code>Map_Cat</code></td><td><code>_maps/Caterkiller.asm</code></td></tr>
+<tr id="row-save"><td><code>0175DA</code></td><td><code>save</code><sup><a href="The_Dictionary.html#ref-save">18</a></sup></td><td>SAVE.ASM</td><td><code>Lamppost</code></td><td><code>_incObj/79 Lamppost.asm</code></td></tr>
+<tr><td><code>01777E</code></td><td><code>playsave</code></td><td>SAVE.ASM</td><td><code>Lamp_StoreInfo</code></td><td><code>_incObj/79 Lamppost.asm</code></td></tr>
+<tr><td><code>0177F8</code></td><td><code>playload</code></td><td>SAVE.ASM</td><td><code>Lamp_LoadInfo</code></td><td><code>_incObj/79 Lamppost.asm</code></td></tr>
+<tr><td><code>0178A4</code></td><td><code>savepat</code></td><td>SAVE.ASM</td><td><code>Map_Lamp</code></td><td><code>_maps/Lamppost.asm</code></td></tr>
+<tr><td><code>01790A</code></td><td><code>bten</code></td><td>BTEN.ASM</td><td><code>HiddenBonus</code></td><td><code>_incObj/7D Hidden Bonuses.asm</code></td></tr>
+<tr><td><code>0179F4</code></td><td><code>btenpat</code></td><td>BTEN.ASM</td><td><code>Map_Bonus</code></td><td><code>_maps/Hidden Bonuses.asm</code></td></tr>
+<tr><td><code>017A10</code></td><td><code>staff</code></td><td>STAFF.ASM</td><td><code>CreditsText</code></td><td><code>_incObj/8A Credits.asm</code></td></tr>
+<tr id="row-boss1"><td><code>017EAC</code></td><td><code>boss1</code><sup><a href="The_Prototype.html#ref-boss1" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BOSS1.ASM</td><td><code>BossGreenHill</code></td><td><code>_incObj/3D Boss - Green Hill (part 1).asm</code></td></tr>
+<tr><td><code>017F92</code></td><td><code>boss_ysub</code></td><td>BOSS1.ASM</td><td><code>loc_177E6</code></td><td><code>_incObj/3D Boss - Green Hill (part 1).asm</code></td></tr>
+<tr><td><code>01800C</code></td><td><code>bossbomb</code></td><td>BOSS1.ASM</td><td><code>BossDefeated</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>018050</code></td><td><code>speedset_m</code></td><td>BOSS1.ASM</td><td><code>BossMove</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-boss1oyaji"><td><code>0181D0</code></td><td><code>boss1oyaji</code><sup><a href="Who_Wrote_What.html#ref-boss1oyaji">10</a></sup></td><td>BOSS1.ASM</td><td><code>BGHZ_FaceMain</code></td><td><code>_incObj/3D Boss - Green Hill (part 2).asm</code></td></tr>
+<tr><td><code>018222</code></td><td><code>boss1fire</code></td><td>BOSS1.ASM</td><td><code>BGHZ_FlameMain</code></td><td><code>_incObj/3D Boss - Green Hill (part 2).asm</code></td></tr>
+<tr id="row-btama"><td><code>018290</code></td><td><code>btama</code><sup><a href="The_Prototype.html#ref-btama" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>BOSS1.ASM</td><td><code>BossBall</code></td><td><code>_incObj/48 Eggman's Swinging Ball.asm</code></td></tr>
+<tr><td><code>018468</code></td><td><code>boss1chg</code></td><td>BOSS1.ASM</td><td><code>Ani_Eggman</code></td><td><code>_anim/Eggman.asm</code></td></tr>
+<tr><td><code>0184B8</code></td><td><code>boss1pat</code></td><td>BOSS1.ASM</td><td><code>Map_Eggman</code></td><td><code>_maps/Eggman.asm</code></td></tr>
+<tr><td><code>018507</code></td><td><code>boss1sp3</code></td><td>BOSS1.ASM</td><td><code>Map_Eggman+$4F</code></td><td><code>_maps/Eggman.asm</code></td></tr>
+<tr><td><code>018517</code></td><td><code>boss1sp4</code></td><td>BOSS1.ASM</td><td><code>Map_Eggman+$5F</code></td><td><code>_maps/Eggman.asm</code></td></tr>
+<tr><td><code>018580</code></td><td><code>boss2pat</code></td><td>BOSS1.ASM</td><td><code>Map_BossItems</code></td><td><code>_maps/Boss Items.asm</code></td></tr>
+<tr><td><code>0185E2</code></td><td><code>boss2</code></td><td>BOSS2.ASM</td><td><code>BossLabyrinth</code></td><td><code>_incObj/77 Boss - Labyrinth.asm</code></td></tr>
+<tr><td><code>0189E0</code></td><td><code>boss3</code></td><td>BOSS3.ASM</td><td><code>BossMarble</code></td><td><code>_incObj/73 Boss - Marble.asm</code></td></tr>
+<tr><td><code>018E54</code></td><td><code>b3fire</code></td><td>BOSS3.ASM</td><td><code>BossFire</code></td><td><code>_incObj/74 MZ Boss Fire.asm</code></td></tr>
+<tr><td><code>019068</code></td><td><code>boss4</code></td><td>BOSS4.ASM</td><td><code>BossStarLight</code></td><td><code>_incObj/7A Boss - Star Light.asm</code></td></tr>
+<tr><td><code>0193E4</code></td><td><code>boss4fire</code></td><td>BOSS4.ASM</td><td><code>BossStarLight_FlameMain</code></td><td><code>_incObj/7A Boss - Star Light.asm</code></td></tr>
+<tr><td><code>01947E</code></td><td><code>b4sball</code></td><td>BOSS4.ASM</td><td><code>BossSpikeball</code></td><td><code>_incObj/7B SLZ Boss Spikeball.asm</code></td></tr>
+<tr><td><code>019860</code></td><td><code>b4sb_mini</code></td><td>BOSS4.ASM</td><td><code>BossSpikeball_MoveFrag</code></td><td><code>_incObj/7B SLZ Boss Spikeball.asm</code></td></tr>
+<tr><td><code>01989E</code></td><td><code>boss5</code></td><td>BOSS5.ASM</td><td><code>BossSpringYard</code></td><td><code>_incObj/75 Boss - Spring Yard.asm</code></td></tr>
+<tr><td><code>019E42</code></td><td><code>b5blk</code></td><td>BOSS5.ASM</td><td><code>BossBlock</code></td><td><code>_incObj/76 SYZ Boss Blocks.asm</code></td></tr>
+<tr><td><code>019FE2</code></td><td><code>boss6</code></td><td>BOSS6.ASM</td><td><code>ScrapEggman</code></td><td><code>_incObj/82 Eggman - Scrap Brain 2.asm</code></td></tr>
+<tr><td><code>01A1B2</code></td><td><code>boss7chg</code></td><td>BOSS6.ASM</td><td><code>Ani_SEgg</code></td><td><code>_anim/Eggman - Scrap Brain 2 & Final.asm</code></td></tr>
+<tr><td><code>01A1E4</code></td><td><code>boss7pat</code></td><td>BOSS6.ASM</td><td><code>Map_SEgg</code></td><td><code>_maps/Eggman - Scrap Brain 2.asm</code></td></tr>
+<tr><td><code>01A310</code></td><td><code>b6blk</code></td><td>BOSS6.ASM</td><td><code>FalseFloor</code></td><td><code>_incObj/83 SBZ Eggman's Crumbling Floor.asm</code></td></tr>
+<tr><td><code>01A508</code></td><td><code>boss7</code></td><td>BOSS7.ASM</td><td><code>BossFinal</code></td><td><code>_incObj/85 Boss - Final.asm</code></td></tr>
+<tr id="row-b7oyaji"><td><code>01AA7C</code></td><td><code>b7oyaji</code><sup><a href="Who_Wrote_What.html#ref-b7oyaji">10</a></sup></td><td>BOSS7.ASM</td><td><code>loc_1A2C6</code></td><td><code>_incObj/85 Boss - Final.asm</code></td></tr>
+<tr><td><code>01AC04</code></td><td><code>piston</code></td><td>B7ETC.ASM</td><td><code>EggmanCylinder</code></td><td><code>_incObj/84 FZ Eggman's Cylinders.asm</code></td></tr>
+<tr><td><code>01AE2C</code></td><td><code>pistonpat</code></td><td>B7ETC.ASM</td><td><code>Map_EggCyl</code></td><td><code>_maps/FZ Eggman's Cylinders.asm</code></td></tr>
+<tr id="row-BossPlasma"><td><code>01AF90</code></td><td><code>lamp</code><sup><a href="Cut_Gameplay.html#ref-BossPlasma">12</a></sup><sup><a href="The_Dictionary.html#ref-lamp">18</a></sup></td><td>B7ETC.ASM</td><td><code>BossPlasma</code></td><td><code>_incObj/86 FZ Plasma Ball Launcher.asm</code></td></tr>
+<tr><td><code>01B060</code></td><td><code>lamp_fire</code></td><td>B7ETC.ASM</td><td><code>BossPlasma_MakeBalls</code></td><td><code>_incObj/86 FZ Plasma Ball Launcher.asm</code></td></tr>
+<tr><td><code>01B138</code></td><td><code>onibi</code></td><td>B7ETC.ASM</td><td><code>loc_1A982</code></td><td><code>_incObj/86 FZ Plasma Ball Launcher.asm</code></td></tr>
+<tr><td><code>01B20C</code></td><td><code>lamppat</code></td><td>B7ETC.ASM</td><td><code>Map_PLaunch</code></td><td><code>_maps/Plasma Ball Launcher.asm</code></td></tr>
+<tr><td><code>01B22C</code></td><td><code>onibichg</code></td><td>B7ETC.ASM</td><td><code>Ani_Plasma</code></td><td><code>_anim/Plasma Balls.asm</code></td></tr>
+<tr><td><code>01B25C</code></td><td><code>onibipat</code></td><td>B7ETC.ASM</td><td><code>Map_Plasma</code></td><td><code>_maps/Plasma Balls.asm</code></td></tr>
+<tr id="row-masin"><td><code>01B2D8</code></td><td><code>masin</code><sup><a href="The_Prototype.html#ref-masin" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>MASIN.ASM</td><td><code>Prison</code></td><td><code>_incObj/3E Prison Capsule.asm</code></td></tr>
+<tr><td><code>01B52A</code></td><td><code>masinpat</code></td><td>MASIN.ASM</td><td><code>Map_Pri</code></td><td><code>_maps/Prison Capsule.asm</code></td></tr>
+<tr id="row-ReactToItem"><td><code>01B59A</code></td><td><code>pcol</code><sup><a href="What_s_in_the_Box.html#ref-ReactToItem">3</a></sup><sup><a href="Mysteries_Solved.html#ref-ReactToItem" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>COLI.ASM</td><td><code>ReactToItem</code></td><td><code>_incObj/sub ReactToItem.asm</code></td></tr>
+<tr id="row-pcole"><td><code>01B7A0</code></td><td><code>pcole</code><sup><a href="Mysteries_Solved.html#ref-pcole" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td>COLI.ASM</td><td><code>React_ChkHurt+$A</code></td><td><code>_incObj/sub ReactToItem.asm</code></td></tr>
+<tr><td><code>01B7AA</code></td><td><code>playdamageset</code></td><td>COLI.ASM</td><td><code>HurtSonic</code></td><td><code>_incObj/sub ReactToItem.asm</code></td></tr>
+<tr id="row-KillSonic"><td><code>01B84E</code></td><td><code>playdieset</code><sup><a href="Cut_Gameplay.html#ref-KillSonic">12</a></sup></td><td>COLI.ASM</td><td><code>KillSonic</code></td><td><code>_incObj/sub ReactToItem.asm</code></td></tr>
+<tr><td><code>01B904</code></td><td><code>sprscr</code></td><td>SPRSCR.ASM</td><td><code>SS_ShowLayout</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>01B998</code></td><td><code>sprscre</code></td><td>SPRSCR.ASM</td><td><code>loc_1B1C0+$22</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>01BC70</code></td><td><code>scrwkchk</code></td><td>SPRSCR.ASM</td><td><code>SS_RemoveCollectedItem</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>01BE32</code></td><td><code>sprmapset</code></td><td>SPRSCR.ASM</td><td><code>SS_Load</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-play01"><td><code>01C13A</code></td><td><code>play01</code><sup><a href="The_Prototype.html#ref-play01" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td>SPACT.ASM</td><td><code>SonicSpecial</code></td><td><code>_incObj/09 Sonic in Special Stage.asm</code></td></tr>
+<tr id="row-play02"><td><code>01C7D8</code></td><td><code>play02</code><sup><a href="The_Prototype.html#ref-play02" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-play02">11</a></sup><sup><a href="Mysteries_Solved.html#ref-Obj10" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="Fossils.html#ref-play02">15</a></sup><sup><a href="The_Dictionary.html#ref-play02">18</a></sup></td><td>SPACT.ASM</td><td><code>Obj10</code></td><td><code>_incObj/10.asm</code></td></tr>
+<tr id="row-AnimateLevelGfx"><td><code>01C7DA</code></td><td><code>efectwrt</code><sup><a href="What_s_in_the_Box.html#ref-AnimateLevelGfx">3</a></sup></td><td>EFECT.ASM</td><td><code>AnimateLevelGfx</code></td><td><code>_inc/AnimateLevelGfx.asm</code></td></tr>
+<tr><td><code>01CCFE</code></td><td><code>score</code></td><td>SCORE.ASM</td><td><code>HUD</code></td><td><code>_incObj/21 HUD.asm</code></td></tr>
+<tr id="row-AddPoints"><td><code>01CE42</code></td><td><code>scoreup</code><sup><a href="The_Calendar.html#ref-AddPoints">7</a></sup><sup><a href="Mysteries_Solved.html#ref-scoreup" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-scoreup">19</a></sup></td><td>SCORE.ASM</td><td><code>AddPoints</code></td><td><code>sonic.asm</code></td></tr>
+<tr><td><code>01CE84</code></td><td><code>scoreset</code></td><td>SCORE.ASM</td><td><code>HUD_Update</code></td><td><code>_inc/HUD_Update.asm</code></td></tr>
+<tr><td><code>01CFEE</code></td><td><code>scoreinit</code></td><td>SCORE.ASM</td><td><code>Hud_Base</code></td><td><code>_inc/HUD_Update.asm</code></td></tr>
+<tr><td><code>01D104</code></td><td><code>contwrt</code></td><td>SCORE.ASM</td><td><code>ContScrCounter</code></td><td><code>sonic.asm</code></td></tr>
+<tr id="row-edit"><td><code>01D6E6</code></td><td><code>edit</code><sup><a href="Reading_the_Symbol_Files.html#ref-edit">19</a></sup></td><td>EDIT.ASM</td><td><code>DebugMode</code></td><td><code>_incObj/DebugMode.asm</code></td></tr>
+<tr><td><code>01DD16</code></td><td><code>mapinittbl</code></td><td>DEVTBL.ASM</td><td><code>LevelHeaders</code></td><td><code>_inc/LevelHeaders.asm</code></td></tr>
+<tr><td><code>01DD86</code></td><td><code>divdevtbl</code></td><td>DEVTBL.ASM</td><td><code>ArtLoadCues</code></td><td><code>_inc/Pattern Load Cues.asm</code></td></tr>
+<tr id="row-Nem_SegaLogo"><td><code>01E700</code></td><td><code>logocg</code><sup><a href="Five_Images__One_Cartridge.html#ref-Nem_SegaLogo">6</a></sup><sup><a href="Mysteries_Solved.html#ref-Nem_SegaLogo" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-logocg">19</a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_SegaLogo</code></td><td></td></tr>
+<tr><td><code>01EB70</code></td><td><code>logomap</code></td><td><code>data\data</code> (absent)</td><td><code>Eni_SegaLogo</code></td><td></td></tr>
+<tr><td><code>01EC6C</code></td><td><code>titlemap</code></td><td><code>data\data</code> (absent)</td><td><code>Eni_Title</code></td><td></td></tr>
+<tr><td><code>01ED80</code></td><td><code>titlecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_TitleFg</code></td><td></td></tr>
+<tr><td><code>01FD8C</code></td><td><code>titlesp</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_TitleSonic</code></td><td></td></tr>
+<tr><td><code>02175A</code></td><td><code>tmcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_TitleTM</code></td><td></td></tr>
+<tr><td><code>02178E</code></td><td><code>tonderumap</code></td><td><code>data\data</code> (absent)</td><td><code>Eni_JapNames</code></td><td></td></tr>
+<tr><td><code>02184C</code></td><td><code>tonderucg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_JapNames</code></td><td></td></tr>
+<tr><td><code>021CF4</code></td><td><code>playpat</code></td><td><code>data\data</code> (absent)</td><td><code>Map_Sonic</code></td><td></td></tr>
+<tr><td><code>022310</code></td><td><code>playwrtpat</code></td><td><code>data\data</code> (absent)</td><td><code>SonicDynPLC</code></td><td></td></tr>
+<tr id="row-playcg"><td><code>022610</code></td><td><code>playcg</code><sup><a href="Five_Images__One_Cartridge.html#ref-playcg">6</a></sup></td><td><code>data\data</code> (absent)</td><td><code>Art_Sonic</code></td><td></td></tr>
+<tr id="row-bariacg"><td><code>02C730</code></td><td><code>bariacg</code><sup><a href="Cut_Gameplay.html#ref-bariacg">12</a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_Shield</code></td><td></td></tr>
+<tr id="row-mutekicg"><td><code>02C8C6</code></td><td><code>mutekicg</code><sup><a href="Cut_Gameplay.html#ref-mutekicg">12</a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_Stars</code></td><td></td></tr>
+<tr><td><code>02CA0E</code></td><td><code>metpat</code></td><td><code>data\data</code> (absent)</td><td><code>Map_SSWalls</code></td><td></td></tr>
+<tr><td><code>02CA8E</code></td><td><code>metalcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSWalls</code></td><td></td></tr>
+<tr><td><code>02D3C6</code></td><td><code>tilemap</code></td><td><code>data\data</code> (absent)</td><td><code>Eni_SSBg1</code></td><td></td></tr>
+<tr><td><code>02D4FA</code></td><td><code>tilecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSBgFish</code></td><td></td></tr>
+<tr><td><code>02E18A</code></td><td><code>spawamap</code></td><td><code>data\data</code> (absent)</td><td><code>Eni_SSBg2</code></td><td></td></tr>
+<tr><td><code>02E48A</code></td><td><code>spawacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSBgCloud</code></td><td></td></tr>
+<tr><td><code>02E97E</code></td><td><code>spgolecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSGOAL</code></td><td></td></tr>
+<tr><td><code>02EA6C</code></td><td><code>sprevcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSRBlock</code></td><td></td></tr>
+<tr><td><code>02EB3C</code></td><td><code>sp1upcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SS1UpBlock</code></td><td></td></tr>
+<tr><td><code>02EC32</code></td><td><code>spefeccg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSEmStars</code></td><td></td></tr>
+<tr><td><code>02EC90</code></td><td><code>sphashcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSRedWhite</code></td><td></td></tr>
+<tr><td><code>02ED22</code></td><td><code>spzon1cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSZone1</code></td><td></td></tr>
+<tr><td><code>02EDE4</code></td><td><code>spzon2cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSZone2</code></td><td></td></tr>
+<tr><td><code>02EEB2</code></td><td><code>spzon3cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSZone3</code></td><td></td></tr>
+<tr><td><code>02EF7E</code></td><td><code>spzon4cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSZone4</code></td><td></td></tr>
+<tr><td><code>02F046</code></td><td><code>spzon5cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSZone5</code></td><td></td></tr>
+<tr><td><code>02F110</code></td><td><code>spzon6cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSZone6</code></td><td></td></tr>
+<tr><td><code>02F1E0</code></td><td><code>spupcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSUpDown</code></td><td></td></tr>
+<tr><td><code>02F3D4</code></td><td><code>sphouscg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSEmerald</code></td><td></td></tr>
+<tr><td><code>02F53C</code></td><td><code>derucg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSGhost</code></td><td></td></tr>
+<tr><td><code>02F5EC</code></td><td><code>warpcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSWBlock</code></td><td></td></tr>
+<tr><td><code>02F6C6</code></td><td><code>breakcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SSGlass</code></td><td></td></tr>
+<tr><td><code>02F74A</code></td><td><code>chaoscg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_ResultEm</code></td><td></td></tr>
+<tr><td><code>02F8C8</code></td><td><code>greencg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Stalk</code></td><td></td></tr>
+<tr><td><code>02F912</code></td><td><code>burankocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Swing</code></td><td></td></tr>
+<tr><td><code>02FA2C</code></td><td><code>hashicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Bridge</code></td><td></td></tr>
+<tr><td><code>02FB18</code></td><td><code>movecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_GhzUnkBlock</code></td><td></td></tr>
+<tr><td><code>02FB60</code></td><td><code>tamacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Ball</code></td><td></td></tr>
+<tr><td><code>02FCFE</code></td><td><code>togecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Spikes</code></td><td></td></tr>
+<tr id="row-togehcg"><td><code>02FD7A</code></td><td><code>togehcg</code><sup><a href="Cut_Gameplay.html#ref-togehcg">12</a></sup><sup><a href="Mysteries_Solved.html#ref-togehcg" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_GhzLog</code></td><td></td></tr>
+<tr><td><code>02FF8E</code></td><td><code>togehcg2</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SpikePole</code></td><td></td></tr>
+<tr><td><code>0300BA</code></td><td><code>jyamacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_PplRock</code></td><td></td></tr>
+<tr><td><code>0301E8</code></td><td><code>brkabecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_GhzWall1</code></td><td></td></tr>
+<tr><td><code>030286</code></td><td><code>kagebcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_GhzWall2</code></td><td></td></tr>
+<tr><td><code>0302E6</code></td><td><code>suimencg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Water</code></td><td></td></tr>
+<tr><td><code>03040A</code></td><td><code>mizucg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Splash</code></td><td></td></tr>
+<tr><td><code>030BFE</code></td><td><code>tetsukyucg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzSpikeBall</code></td><td></td></tr>
+<tr><td><code>030D7E</code></td><td><code>bencg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_FlapDoor</code></td><td></td></tr>
+<tr><td><code>030EE8</code></td><td><code>awacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Bubbles</code></td><td></td></tr>
+<tr><td><code>03153E</code></td><td><code>ugokudaicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzBlock3</code></td><td></td></tr>
+<tr><td><code>0315F4</code></td><td><code>tobiracg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzDoor1</code></td><td></td></tr>
+<tr><td><code>031696</code></td><td><code>yacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Harpoon</code></td><td></td></tr>
+<tr><td><code>0317F2</code></td><td><code>boucg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzPole</code></td><td></td></tr>
+<tr><td><code>031856</code></td><td><code>yukabcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzDoor2</code></td><td></td></tr>
+<tr><td><code>0319A8</code></td><td><code>kassyacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzWheel</code></td><td></td></tr>
+<tr><td><code>031E8A</code></td><td><code>kazaricg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Gargoyle</code></td><td></td></tr>
+<tr><td><code>031FFA</code></td><td><code>sekichyucg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzBlock2</code></td><td></td></tr>
+<tr><td><code>0322B2</code></td><td><code>ukabuiwacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzPlatfm</code></td><td></td></tr>
+<tr><td><code>0323EA</code></td><td><code>ukuishicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Cork</code></td><td></td></tr>
+<tr><td><code>032514</code></td><td><code>iwacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzBlock1</code></td><td></td></tr>
+<tr><td><code>032624</code></td><td><code>fecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_MzMetal</code></td><td></td></tr>
+<tr id="row-swichcg"><td><code>0328B2</code></td><td><code>swichcg</code><sup><a href="Mysteries_Solved.html#ref-swichcg" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_MzSwitch</code></td><td></td></tr>
+<tr><td><code>032970</code></td><td><code>ochicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_MzGlass</code></td><td></td></tr>
+<tr><td><code>032A28</code></td><td><code>kusacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_UnkGrass</code></td><td></td></tr>
+<tr><td><code>032A7C</code></td><td><code>firecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_MzFire</code></td><td></td></tr>
+<tr><td><code>032D5A</code></td><td><code>yogancg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Lava</code></td><td></td></tr>
+<tr><td><code>033670</code></td><td><code>blockcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_MzBlock</code></td><td></td></tr>
+<tr><td><code>03385C</code></td><td><code>sisoocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Seesaw</code></td><td></td></tr>
+<tr><td><code>033A98</code></td><td><code>sballcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SlzSpike</code></td><td></td></tr>
+<tr><td><code>033BDE</code></td><td><code>senpukicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Fan</code></td><td></td></tr>
+<tr><td><code>033E22</code></td><td><code>kowarecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SlzWall</code></td><td></td></tr>
+<tr><td><code>033E84</code></td><td><code>hashiracg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Pylon</code></td><td></td></tr>
+<tr><td><code>033F66</code></td><td><code>burancocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SlzSwing</code></td><td></td></tr>
+<tr><td><code>034148</code></td><td><code>break4</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SlzBlock</code></td><td></td></tr>
+<tr><td><code>034254</code></td><td><code>hassyacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SlzCannon</code></td><td></td></tr>
+<tr><td><code>0342F8</code></td><td><code>bobincg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Bumper</code></td><td></td></tr>
+<tr><td><code>034462</code></td><td><code>tekyucg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SyzSpike2</code></td><td></td></tr>
+<tr id="row-switchcg"><td><code>0344C4</code></td><td><code>switchcg</code><sup><a href="Mysteries_Solved.html#ref-switchcg" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_LzSwitch</code></td><td></td></tr>
+<tr><td><code>0345A6</code></td><td><code>fetamacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SyzSpike1</code></td><td></td></tr>
+<tr><td><code>034834</code></td><td><code>rkagecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SbzWheel1</code></td><td></td></tr>
+<tr><td><code>034888</code></td><td><code>mawaricg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SbzWheel2</code></td><td></td></tr>
+<tr><td><code>034B24</code></td><td><code>nokocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Cutter</code></td><td></td></tr>
+<tr><td><code>034D28</code></td><td><code>spcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Stomper</code></td><td></td></tr>
+<tr><td><code>034EC6</code></td><td><code>yukafcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SpinPform</code></td><td></td></tr>
+<tr><td><code>0351F6</code></td><td><code>pyukacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_TrapDoor</code></td><td></td></tr>
+<tr><td><code>0353D4</code></td><td><code>dai6cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SbzFloor</code></td><td></td></tr>
+<tr><td><code>03542C</code></td><td><code>elecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Electric</code></td><td></td></tr>
+<tr><td><code>0355AC</code></td><td><code>yukaecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SbzBlock</code></td><td></td></tr>
+<tr><td><code>0356AA</code></td><td><code>fire6cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_FlamePipe</code></td><td></td></tr>
+<tr><td><code>035836</code></td><td><code>door6cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SbzDoor1</code></td><td></td></tr>
+<tr><td><code>035886</code></td><td><code>yukagcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SlideFloor</code></td><td></td></tr>
+<tr><td><code>0358DE</code></td><td><code>yukahcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SbzDoor2</code></td><td></td></tr>
+<tr><td><code>0359DA</code></td><td><code>yukaicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Girder</code></td><td></td></tr>
+<tr><td><code>035AF0</code></td><td><code>butacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_BallHog</code></td><td></td></tr>
+<tr><td><code>035EB0</code></td><td><code>kanicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Crabmeat</code></td><td></td></tr>
+<tr><td><code>03639E</code></td><td><code>hachicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Buzz</code></td><td></td></tr>
+<tr id="row-bakuhacg"><td><code>036744</code></td><td><code>bakuhacg</code><sup><a href="Cut_Gameplay.html#ref-bakuhacg">12</a></sup><sup><a href="Mysteries_Solved.html#ref-bakuhacg" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_UnkExplode</code></td><td></td></tr>
+<tr><td><code>03692C</code></td><td><code>moguracg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Burrobot</code></td><td></td></tr>
+<tr><td><code>037016</code></td><td><code>fishcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Chopper</code></td><td></td></tr>
+<tr><td><code>03727E</code></td><td><code>fish2cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Jaws</code></td><td></td></tr>
+<tr><td><code>037508</code></td><td><code>arumacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Roller</code></td><td></td></tr>
+<tr><td><code>037A2C</code></td><td><code>musicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Motobug</code></td><td></td></tr>
+<tr><td><code>037CB6</code></td><td><code>kamerecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Newtron</code></td><td></td></tr>
+<tr><td><code>0382D4</code></td><td><code>yadocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Yadrin</code></td><td></td></tr>
+<tr><td><code>0386BC</code></td><td><code>batcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Basaran</code></td><td></td></tr>
+<tr id="row-usacg"><td><code>0389B8</code></td><td><code>usacg</code><sup><a href="Cut_Gameplay.html#ref-usacg">12</a></sup><sup><a href="Mysteries_Solved.html#ref-Nem_Splats" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_Splats</code></td><td></td></tr>
+<tr><td><code>038C00</code></td><td><code>brobocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Bomb</code></td><td></td></tr>
+<tr><td><code>038E98</code></td><td><code>unicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Orbinaut</code></td><td></td></tr>
+<tr><td><code>039076</code></td><td><code>imocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Cater</code></td><td></td></tr>
+<tr><td><code>039204</code></td><td><code>zonecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_TitleCard</code></td><td></td></tr>
+<tr><td><code>039812</code></td><td><code>scorecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Hud</code></td><td></td></tr>
+<tr><td><code>039908</code></td><td><code>playnocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Lives</code></td><td></td></tr>
+<tr><td><code>039A0E</code></td><td><code>ringcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Ring</code></td><td></td></tr>
+<tr><td><code>039B02</code></td><td><code>itemcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Monitors</code></td><td></td></tr>
+<tr><td><code>039F62</code></td><td><code>yararecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Explode</code></td><td></td></tr>
+<tr><td><code>03A5C8</code></td><td><code>tencg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Points</code></td><td></td></tr>
+<tr><td><code>03A678</code></td><td><code>overcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_GameOver</code></td><td></td></tr>
+<tr><td><code>03A80A</code></td><td><code>jumpcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_HSpring</code></td><td></td></tr>
+<tr><td><code>03A90C</code></td><td><code>jump2cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_VSpring</code></td><td></td></tr>
+<tr><td><code>03A9E8</code></td><td><code>golecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SignPost</code></td><td></td></tr>
+<tr><td><code>03AE64</code></td><td><code>savecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Lamp</code></td><td></td></tr>
+<tr><td><code>03AF24</code></td><td><code>ebigringcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_BigFlash</code></td><td></td></tr>
+<tr><td><code>03B098</code></td><td><code>btencg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Bonus</code></td><td></td></tr>
+<tr><td><code>03B39A</code></td><td><code>contcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_ContSonic</code></td><td></td></tr>
+<tr><td><code>03B64A</code></td><td><code>sdsoniccg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_MiniSonic</code></td><td></td></tr>
+<tr><td><code>03B884</code></td><td><code>usagicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Rabbit</code></td><td></td></tr>
+<tr><td><code>03B9DC</code></td><td><code>niwacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Chicken</code></td><td></td></tr>
+<tr><td><code>03BB38</code></td><td><code>pengcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Penguin</code></td><td></td></tr>
+<tr><td><code>03BCB4</code></td><td><code>azarcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Seal</code></td><td></td></tr>
+<tr><td><code>03BDD0</code></td><td><code>fbutacg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Pig</code></td><td></td></tr>
+<tr><td><code>03BF06</code></td><td><code>fliccg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Flicky</code></td><td></td></tr>
+<tr><td><code>03C040</code></td><td><code>risucg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Squirrel</code></td><td></td></tr>
+<tr><td><code>03C19C</code></td><td><code>zone1blk</code></td><td><code>data\data</code> (absent)</td><td><code>Blk16_GHZ</code></td><td></td></tr>
+<tr><td><code>03CB3C</code></td><td><code>enkeicg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_GHZ_1st</code></td><td></td></tr>
+<tr><td><code>03E19C</code></td><td><code>zone1cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_GHZ_2nd</code></td><td></td></tr>
+<tr id="row-zone1map"><td><code>03F544</code></td><td><code>zone1map</code><sup><a href="Five_Images__One_Cartridge.html#ref-zone1map">6</a></sup></td><td><code>data\data</code> (absent)</td><td><code>Blk256_GHZ</code></td><td></td></tr>
+<tr><td><code>041654</code></td><td><code>zone2blk</code></td><td><code>data\data</code> (absent)</td><td><code>Blk16_LZ</code></td><td></td></tr>
+<tr><td><code>04197E</code></td><td><code>zone2cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_LZ</code></td><td></td></tr>
+<tr><td><code>0434C6</code></td><td><code>zone2map</code></td><td><code>data\data</code> (absent)</td><td><code>Blk256_LZ</code></td><td></td></tr>
+<tr><td><code>045CB6</code></td><td><code>zone3blk</code></td><td><code>data\data</code> (absent)</td><td><code>Blk16_MZ</code></td><td></td></tr>
+<tr><td><code>0464C0</code></td><td><code>zone3cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_MZ</code></td><td></td></tr>
+<tr><td><code>048D04</code></td><td><code>zone3map</code></td><td><code>data\data</code> (absent)</td><td><code>Blk256_MZ</code></td><td></td></tr>
+<tr><td><code>04A4A4</code></td><td><code>zone4blk</code></td><td><code>data\data</code> (absent)</td><td><code>Blk16_SLZ</code></td><td></td></tr>
+<tr><td><code>04AC88</code></td><td><code>zone4cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SLZ</code></td><td></td></tr>
+<tr><td><code>04E7DC</code></td><td><code>zone4map</code></td><td><code>data\data</code> (absent)</td><td><code>Blk256_SLZ</code></td><td></td></tr>
+<tr><td><code>050C0C</code></td><td><code>zone5blk</code></td><td><code>data\data</code> (absent)</td><td><code>Blk16_SYZ</code></td><td></td></tr>
+<tr><td><code>05157A</code></td><td><code>zone5cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SYZ</code></td><td></td></tr>
+<tr><td><code>054CA6</code></td><td><code>zone5map</code></td><td><code>data\data</code> (absent)</td><td><code>Blk256_SYZ</code></td><td></td></tr>
+<tr><td><code>057056</code></td><td><code>zone6blk</code></td><td><code>data\data</code> (absent)</td><td><code>Blk16_SBZ</code></td><td></td></tr>
+<tr><td><code>057EF0</code></td><td><code>zone6cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_SBZ</code></td><td></td></tr>
+<tr id="row-zone6map"><td><code>05A69C</code></td><td><code>zone6map</code><sup><a href="Reading_the_Symbol_Files.html#ref-zone6map">19</a></sup></td><td><code>data\data</code> (absent)</td><td><code>Blk256_SBZ</code></td><td></td></tr>
+<tr><td><code>05D0FC</code></td><td><code>boss1cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Eggman</code></td><td></td></tr>
+<tr><td><code>05D960</code></td><td><code>boss2cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Weapons</code></td><td></td></tr>
+<tr><td><code>05DC4A</code></td><td><code>masincg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Prison</code></td><td></td></tr>
+<tr><td><code>05E4CE</code></td><td><code>boss7cg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Sbz2Eggman</code></td><td></td></tr>
+<tr><td><code>05ECFA</code></td><td><code>pistoncg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_FzBoss</code></td><td></td></tr>
+<tr><td><code>05F462</code></td><td><code>b7legcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_FzEggman</code></td><td></td></tr>
+<tr><td><code>05F9E2</code></td><td><code>bfirecg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_Exhaust</code></td><td></td></tr>
+<tr><td><code>05FB02</code></td><td><code>edchaoscg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_EndEm</code></td><td></td></tr>
+<tr><td><code>05FD00</code></td><td><code>endplaycg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_EndSonic</code></td><td></td></tr>
+<tr id="row-endbosscg"><td><code>060EDE</code></td><td><code>endbosscg</code><sup><a href="Reading_the_Symbol_Files.html#ref-endbosscg">19</a></sup></td><td><code>data\data</code> (absent)</td><td><code>Nem_TryAgain</code></td><td></td></tr>
+<tr><td><code>061822</code></td><td><code>endhanacg</code></td><td><code>data\data</code> (absent)</td><td><code>Kos_EndFlowers</code></td><td></td></tr>
+<tr><td><code>061DB2</code></td><td><code>endblkcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_EndFlower</code></td><td></td></tr>
+<tr><td><code>06203A</code></td><td><code>staffcg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_CreditText</code></td><td></td></tr>
+<tr><td><code>062638</code></td><td><code>rogocg</code></td><td><code>data\data</code> (absent)</td><td><code>Nem_EndStH</code></td><td></td></tr>
+<tr id="row-TBL.EQU"><td><code>062900</code></td><td><code>scddirtbl</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-scddirtbl">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>AngleMap</code></td><td></td></tr>
+<tr><td><code>062A00</code></td><td><code>scdtbl</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-scdtbl">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>CollArray1</code></td><td></td></tr>
+<tr><td><code>062A00</code></td><td><code>scdtblwk</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-scdtblwk">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>CollArray1</code></td><td></td></tr>
+<tr><td><code>063A00</code></td><td><code>scdtblwk2</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-scdtblwk2">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>CollArray2</code></td><td></td></tr>
+<tr><td><code>064A00</code></td><td><code>zone1scd</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-zone1scd">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Col_GHZ</code></td><td></td></tr>
+<tr><td><code>064B9A</code></td><td><code>zone2scd</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Col_LZ</code></td><td></td></tr>
+<tr><td><code>064C62</code></td><td><code>zone3scd</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Col_MZ</code></td><td></td></tr>
+<tr><td><code>064DF2</code></td><td><code>zone4scd</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Col_SLZ</code></td><td></td></tr>
+<tr><td><code>064FE6</code></td><td><code>zone5scd</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Col_SYZ</code></td><td></td></tr>
+<tr><td><code>0651DA</code></td><td><code>zone6scd</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-zone6scd">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Col_SBZ</code></td><td></td></tr>
+<tr><td><code>065432</code></td><td><code>rotmaptbl0</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Never_Linked.html#ref-rotmaptbl0">11</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>SS_1</code></td><td></td></tr>
+<tr><td><code>0656AC</code></td><td><code>rotmaptbl1</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>SS_2</code></td><td></td></tr>
+<tr><td><code>065ABE</code></td><td><code>rotmaptbl2</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>SS_3</code></td><td></td></tr>
+<tr><td><code>065E1A</code></td><td><code>rotmaptbl3</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>SS_4</code></td><td></td></tr>
+<tr><td><code>0662F4</code></td><td><code>rotmaptbl4</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>SS_5</code></td><td></td></tr>
+<tr><td><code>0667A4</code></td><td><code>rotmaptbl5</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Never_Linked.html#ref-rotmaptbl5">11</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="The_Dictionary.html#ref-rotmaptbl5">18</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>SS_6</code></td><td></td></tr>
+<tr><td><code>066A96</code></td><td><code>takicg</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Art_GhzWater</code></td><td></td></tr>
+<tr><td><code>066C96</code></td><td><code>himawaricg</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Art_GhzFlower1</code></td><td></td></tr>
+<tr><td><code>067096</code></td><td><code>hanacg</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Art_GhzFlower2</code></td><td></td></tr>
+<tr><td><code>067516</code></td><td><code>yogancg1</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Art_MzLava1</code></td><td></td></tr>
+<tr><td><code>067816</code></td><td><code>yogancg2</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Art_MzLava2</code></td><td></td></tr>
+<tr><td><code>067E16</code></td><td><code>efirecg</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Art_MzTorch</code></td><td></td></tr>
+<tr><td><code>068116</code></td><td><code>bomcg</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Art_SbzSmoke</code></td><td></td></tr>
+<tr><td><code>068B96</code></td><td><code>zonemaptbl</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Cut_Engine_Features.html#ref-Level_Index" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Level_Index</code></td><td></td></tr>
+<tr><td><code>06A2E4</code></td><td><code>bigringcg</code> (also in <code>TBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-TBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-TBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-TBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-TBL.EQU">6</a></sup><sup><a href="Foot_Collision.html#ref-TBL.EQU">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-TBL.EQU">19</a></sup></td><td>TBL.ASM</td><td><code>Art_BigRing</code></td><td></td></tr>
+<tr id="row-ACTTBL.EQU"><td><code>06B000</code></td><td><code>asettbl</code> (also in <code>ACTTBL.EQU</code>)<sup><a href="Byte_for_Byte.html#ref-ACTTBL.EQU">2</a></sup><sup><a href="What_s_in_the_Box.html#ref-ACTTBL.EQU">3</a></sup><sup><a href="The_Workbench.html#ref-ACTTBL.EQU">4</a></sup><sup><a href="Five_Images__One_Cartridge.html#ref-ObjPos_Index">6</a></sup><sup><a href="Cut_Engine_Features.html#ref-ObjPos_Index" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-ACTTBL.EQU">19</a></sup></td><td>ACTTBL.ASM</td><td><code>ObjPos_Index</code></td><td></td></tr>
+<tr><td><code>071B4C</code></td><td><code>sound</code><sup><a href="Five_Images__One_Cartridge.html#ref-sound">6</a></sup><sup><a href="The_Calendar.html#ref-sound">7</a></sup><sup><a href="The_Dictionary.html#ref-sound">18</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-sound">19</a></sup></td><td><code>sound\hegbnk</code> (absent)</td><td><code>UpdateMusic</code></td><td></td></tr>
+<tr><td><code>072E7C</code></td><td><code>pcm_top</code><sup><a href="Five_Images__One_Cartridge.html#ref-pcm_top">6</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-pcm_top">19</a></sup></td><td><code>sound\hegbnk</code> (absent)</td><td><code>DACDriver</code></td><td></td></tr>
+<tr><td><code>0745DC</code></td><td><code>pcm_end</code><sup><a href="Five_Images__One_Cartridge.html#ref-pcm_end">6</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-pcm_end">19</a></sup></td><td><code>sound\hegbnk</code> (absent)</td><td><code>Mus81_GHZ_Header</code>, <code>Music81</code></td><td></td></tr></tbody></table></div>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

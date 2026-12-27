@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused Code: Objects, MAWARU to MASIN, and the Bosses — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link active">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading tainted-page-title">Unused Code: Objects, MAWARU to MASIN, and the Bosses</h1>
+      <div class="page-meta"><span class="badge-tainted">3 false claims · 3 headers</span></div>
+    </div>
+    <p><em>Appendix K</em><br><em>Scrap Brain machinery, seven bosses and a capsule</em></p>
+<p>This page covers the late object files and the bosses, in link order: MAWARU, HAGURUMA, BELT, PATA, NOKO, DAI4, YUKAE, ELE, BELTC, YUKAI, SHOOTER, IMO, SAVE, BTEN, STAFF, BOSS1–BOSS7, B7ETC and MASIN. After the name table come three reference sections on the boss files (the EXIT banners, their RAM-field and tuning EQUs, and the habits they share), then one section per file.</p>
+<p>Line numbers are original-tree lines, the same in the UTF-8 copies. Where a chapter already tells a file’s story, a SEE card at the top of its section points there, and the section keeps the line-by-line detail.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Kind</th><th>What it is</th></tr>
+<tr><td>K1</td><td>commented-out instruction or data</td></tr>
+<tr><td>K2</td><td><code>comment @…@</code> block</td></tr>
+<tr><td>K3</td><td>after <code>end</code>, never assembled</td></tr>
+<tr><td>K4</td><td>assembled but dead</td></tr></tbody></table></div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>Four kinds of unused code</strong></p>
+<div class="mw-collapsible-content">
+<p>Not all dead code is equally dead, and the difference matters when you cite it.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Kind</th><th>Looks like</th><th>In the ROM?</th></tr>
+<tr><td><strong>1. Commented-out lines</strong></td><td><code>*</code> or <code>;</code> in column 1</td><td>no</td></tr>
+<tr><td><strong>2. <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> blocks</strong></td><td><code>comment @</code> … <code>@</code> (any delimiter; nearly always <code>@</code>)</td><td>no</td></tr>
+<tr><td><strong>3. Text after <code>end</code></strong></td><td>anything below the file’s <code>end</code> directive</td><td>no: the assembler stops reading</td></tr>
+<tr><td><strong>4. Assembled but dead</strong></td><td>code after an unconditional <code>rts</code>/<code>bra</code>, a routine stubbed with <code>rts</code>, an unreferenced label</td><td><strong>yes</strong></td></tr></tbody></table></div>
+<p>Only the first three are invisible in the ROM. Kind 4 is what the disassembly finds and wonders about: <a href="Mysteries_Solved.html" class="tainted-link"><span style="color:#c00000;">Chapter 14</span></a> is mostly kind 4 explained by kinds 1–3 sitting beside it.</p>
+<p><a href="Fossils.html#Four_kinds_of_unused_code">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<p><strong>No K3 in the bosses.</strong> BOSS1–7 and B7ETC have <strong>no</strong> <code>end</code> directive: they run to EOF, so they have no post-end scrap.</p>
+<p><strong>One line not repeated below.</strong> Every file has <code>*	globals	on</code> (a commented-out assembler directive) near the top.</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#Name_table">Name table</a></li><li style="margin-left:0.0em"><a href="#EXIT_and_ENTRANCE_banners">EXIT and ENTRANCE banners</a></li><li style="margin-left:0.0em"><a href="#Boss_RAM_fields_and_tuning_EQUs">Boss RAM fields and tuning EQUs</a></li><li style="margin-left:1.1em"><a href="#BOSS1">BOSS1</a></li><li style="margin-left:1.1em"><a href="#BOSS2">BOSS2</a></li><li style="margin-left:1.1em"><a href="#BOSS3">BOSS3</a></li><li style="margin-left:1.1em"><a href="#BOSS4">BOSS4</a></li><li style="margin-left:1.1em"><a href="#BOSS5">BOSS5</a></li><li style="margin-left:1.1em"><a href="#BOSS6">BOSS6</a></li><li style="margin-left:1.1em"><a href="#BOSS7_and_B7ETC">BOSS7 and B7ETC</a></li><li style="margin-left:0.0em"><a href="#Habits_shared_by_the_boss_files" class="tainted-toc">Habits shared by the boss files</a></li><li style="margin-left:1.1em"><a href="#The_afterburner%2C_cut_from_every_Eggmobile_boss">The afterburner, cut from every Eggmobile boss</a></li><li style="margin-left:1.1em"><a href="#moveq_%2363-1:_%E2%80%9Cthe_number_of_object_slots%E2%80%9D" class="tainted-toc">moveq #63-1: “the number of object slots”</a></li><li style="margin-left:1.1em"><a href="#bpl.w_frameout_turned_into_a_local_jmp">bpl.w frameout turned into a local jmp</a></li><li style="margin-left:1.1em"><a href="#break_work_in_BOSS5_and_BOSS6">break_work in BOSS5 and BOSS6</a></li><li style="margin-left:0.0em"><a href="#MAWARU.ASM">MAWARU.ASM</a></li><li style="margin-left:0.0em"><a href="#HAGURUMA.ASM">HAGURUMA.ASM</a></li><li style="margin-left:0.0em"><a href="#BELT.ASM">BELT.ASM</a></li><li style="margin-left:0.0em"><a href="#PATA.ASM">PATA.ASM</a></li><li style="margin-left:0.0em"><a href="#NOKO.ASM">NOKO.ASM</a></li><li style="margin-left:0.0em"><a href="#DAI4.ASM">DAI4.ASM</a></li><li style="margin-left:0.0em"><a href="#YUKAE.ASM">YUKAE.ASM</a></li><li style="margin-left:0.0em"><a href="#ELE.ASM%2C_YUKAI.ASM_and_STAFF.ASM">ELE.ASM, YUKAI.ASM and STAFF.ASM</a></li><li style="margin-left:0.0em"><a href="#BELTC.ASM">BELTC.ASM</a></li><li style="margin-left:0.0em"><a href="#SHOOTER.ASM">SHOOTER.ASM</a></li><li style="margin-left:0.0em"><a href="#IMO.ASM">IMO.ASM</a></li><li style="margin-left:0.0em"><a href="#SAVE.ASM">SAVE.ASM</a></li><li style="margin-left:0.0em"><a href="#BTEN.ASM" class="tainted-toc">BTEN.ASM</a></li><li style="margin-left:0.0em"><a href="#BOSS1.ASM">BOSS1.ASM</a></li><li style="margin-left:0.0em"><a href="#BOSS2.ASM">BOSS2.ASM</a></li><li style="margin-left:0.0em"><a href="#BOSS3.ASM">BOSS3.ASM</a></li><li style="margin-left:0.0em"><a href="#BOSS4.ASM">BOSS4.ASM</a></li><li style="margin-left:0.0em"><a href="#BOSS5.ASM">BOSS5.ASM</a></li><li style="margin-left:0.0em"><a href="#BOSS6.ASM">BOSS6.ASM</a></li><li style="margin-left:0.0em"><a href="#BOSS7.ASM">BOSS7.ASM</a></li><li style="margin-left:0.0em"><a href="#B7ETC.ASM">B7ETC.ASM</a></li><li style="margin-left:0.0em"><a href="#MASIN.ASM">MASIN.ASM</a></li></ul></nav>
+<h2 id="Name_table">Name table</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 10: Who Wrote What</strong><br><strong>Bosses by zone number, not by play order</strong></p>
+<div class="mw-collapsible-content">
+<p>Boss files are numbered by <strong>internal zone ID + 1</strong>, not by the order you meet them. BOSS7 is the exception: Final Zone is zone ID 5 (stage <code>$0502</code>, Scrap Brain act 3), the same as BOSS6, so it simply takes the next number.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Zone</th><th>Disassembly object</th></tr>
+<tr><td>BOSS1</td><td>Green Hill</td><td>Obj3D, Obj48 (the ball)</td></tr>
+<tr><td>BOSS2</td><td>Labyrinth</td><td>Obj77</td></tr>
+<tr><td>BOSS3</td><td>Marble</td><td>Obj73, Obj74 (fire)</td></tr>
+<tr><td>BOSS4</td><td>Star Light</td><td>Obj7A, Obj7B (spikeball)</td></tr>
+<tr><td>BOSS5</td><td>Spring Yard</td><td>Obj75, Obj76 (blocks)</td></tr>
+<tr><td>BOSS6</td><td>Scrap Brain 2 Eggman</td><td>Obj82, Obj83 (crumbling floor)</td></tr>
+<tr><td>BOSS7 + B7ETC</td><td>Final Zone</td><td>Obj85; Obj84 (pistons), Obj86 (lamp and plasma)</td></tr></tbody></table></div>
+<p>BOSS6 even calls itself “boss 1 of ZONE 6”, and BOSS7 opens with <code>最後の大ボスだーっ！！</code>, “It’s the last big boss!!”. The same 1-based zone numbering runs through <code>SONIC.DOC</code> (<a href="The_Paper_Trail.html">Appendix M</a>) and the <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code> file names.</p>
+<p><a href="Who_Wrote_What.html#Bosses_by_zone_number%2C_not_by_play_order">Go to Chapter 10: Who Wrote What →</a></p>
+</div>
+</div>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Romaji / meaning</th><th>Disasm object</th></tr>
+<tr><td>MAWARU</td><td>回る <em>mawaru</em> “rotate”</td><td>Obj66 Rotating Junction</td></tr>
+<tr><td>HAGURUMA</td><td>歯車 <em>haguruma</em> “gear wheel”</td><td>Obj67 Running Disc</td></tr>
+<tr><td>BELT</td><td>“belt”</td><td>Obj68 Conveyor Belt (invisible)</td></tr>
+<tr><td>PATA</td><td>パタパタ “flip-flap” (onomatopoeia); also <code>yukaf*</code> = “floor F”</td><td>Obj69 SBZ Spinning Platforms / Trapdoor</td></tr>
+<tr><td>NOKO</td><td>鋸 <em>noko(giri)</em> “saw”</td><td>Obj6A Saws and Pizza Cutters</td></tr>
+<tr><td>DAI4</td><td>台 “platform” #4; frame <code>SEKICHYU</code> 石柱 “stone pillar”, flag <code>sekichyuflag</code></td><td>Obj6B SBZ Stomper and Door</td></tr>
+<tr><td>YUKAE</td><td>床 <em>yuka</em> “floor” E</td><td>Obj6C SBZ Vanishing Platforms</td></tr>
+<tr><td>ELE</td><td>“elec(tric)”</td><td>Obj6E Electrocuter</td></tr>
+<tr><td>BELTC</td><td>“belt C”</td><td>Obj6F SBZ Spin Platform Conveyor</td></tr>
+<tr><td>YUKAI</td><td>床 “floor” I</td><td>Obj70 Girder Block</td></tr>
+<tr><td>SHOOTER</td><td>“shooter”</td><td>Obj72 Teleporter</td></tr>
+<tr><td>IMO</td><td>芋(虫) <em>imomushi</em> “caterpillar”; <code>imokarada</code> 体 “body”</td><td>Obj78 Caterkiller</td></tr>
+<tr><td>SAVE</td><td>“save” (<code>playsave</code>/<code>playload</code>)</td><td>Obj79 Lamppost</td></tr>
+<tr><td>BTEN</td><td>“bonus ten” (points)</td><td>Obj7D Hidden Bonuses</td></tr>
+<tr><td>STAFF</td><td>“staff” (credits)</td><td>Obj8A Credits</td></tr>
+<tr><td>BOSS1</td><td>boss 1 + <code>btama</code> “boss ball” (<code>kusari</code> 鎖 “chain”)</td><td>Obj3D GHZ boss, Obj48 swinging ball</td></tr>
+<tr><td>BOSS2</td><td>boss 2</td><td>Obj77 LZ boss</td></tr>
+<tr><td>BOSS3</td><td>boss 3 + <code>b3fire</code></td><td>Obj73 MZ boss, Obj74 MZ boss fire</td></tr>
+<tr><td>BOSS4</td><td>boss 4 + <code>b4sball</code> “boss-4 seesaw ball”, <code>b4sb_mini</code></td><td>Obj7A SLZ boss, Obj7B spikeball</td></tr>
+<tr><td>BOSS5</td><td>boss 5 + <code>b5blk</code> “block”, <code>bossneedle</code> 針 “needle”</td><td>Obj75 SYZ boss, Obj76 SYZ boss blocks</td></tr>
+<tr><td>BOSS6</td><td>boss 6 (“SBZ boss 1”, BOSS6.ASM:33) + <code>b6blk</code></td><td>Obj82 SBZ2 Eggman, Obj83 crumbling floor</td></tr>
+<tr><td>BOSS7</td><td>boss 7 (<code>最後の大ボスだーっ！！</code> = “the last big boss!!”, BOSS7.ASM:51)</td><td>Obj85 FZ boss</td></tr>
+<tr><td>B7ETC</td><td>“boss-7 etc.”: <code>piston</code>, <code>lamp</code>, <code>onibi</code> 鬼火 “will-o’-the-wisp”</td><td>Obj84 FZ cylinders, Obj86 plasma launcher + balls</td></tr>
+<tr><td>MASIN</td><td>マシン “machine”; comment <code>エネミー製造機</code> “enemy-making machine” (<code>:68</code>)</td><td>Obj3E Prison Capsule</td></tr></tbody></table></div>
+<h2 id="EXIT_and_ENTRANCE_banners">EXIT and ENTRANCE banners</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Appendix O: Boss Comments, Translated</strong><br><strong>Appendix O: Boss Comments, Translated</strong></p>
+<div class="mw-collapsible-content">
+<p>Translations of the Japanese comments in <code>BOSS1-7.ASM</code>, <code>B7ETC.ASM</code> and <code>MASIN.ASM</code>, the most heavily annotated files in the original Sonic 1 source tree. See also <a href="Source_Comments__Translated.html" class="tainted-link"><span style="color:#c00000;">Appendix N</span></a>, and <a href="Who_Wrote_What.html">Chapter 10</a> for the story.</p>
+<p>Source: the original tree (line numbers = original tree). Disasm counterparts from <a href="Module_Map.html">Appendix A</a> / <a href="Symbol_Cross-Reference.html">Appendix B</a>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Lines</th><th>Lines with Japanese</th><th>File date (mtime)</th><th>Disasm counterpart</th></tr>
+<tr><td>BOSS1.ASM</td><td>748</td><td>203</td><td>1991-04-29 14:35</td><td><code>3D Boss - Green Hill</code> (BossGreenHill), <code>48 Eggman's Swinging Ball</code> (BossBall), <code>BossDefeated</code>/<code>BossMove</code> (sonic.asm 6847–6890), <code>_maps/Eggman</code>, <code>_anim/Eggman</code>, <code>_maps/Boss Items</code></td></tr>
+<tr><td>BOSS2.ASM</td><td>454</td><td>129</td><td>1991-05-15 14:04</td><td><code>77 Boss - Labyrinth</code></td></tr>
+<tr><td>BOSS3.ASM</td><td>719</td><td>255</td><td>1991-04-29 14:39</td><td><code>73 Boss - Marble</code>, <code>74 MZ Boss Fire</code></td></tr>
+<tr><td>BOSS4.ASM</td><td>900</td><td>297</td><td>1991-04-29 15:46</td><td><code>7A Boss - Star Light</code>, <code>7B SLZ Boss Spikeball</code></td></tr>
+<tr><td>BOSS5.ASM</td><td>847</td><td>278</td><td>1991-04-29 14:41</td><td><code>75 Boss - Spring Yard</code>, <code>76 SYZ Boss Blocks</code></td></tr>
+<tr><td>BOSS6.ASM</td><td>526</td><td>137</td><td>1991-04-29 02:05</td><td><code>82 Eggman - Scrap Brain 2</code> (ScrapEggman), <code>83 SBZ Eggman's Crumbling Floor</code> (FalseFloor), <code>Map_SEgg</code>/<code>Ani_SEgg</code></td></tr>
+<tr><td>BOSS7.ASM</td><td>718</td><td>156</td><td>1991-05-15 00:35</td><td><code>85 Boss - Final</code> (BossFinal)</td></tr>
+<tr><td>B7ETC.ASM</td><td>709</td><td>140</td><td>1991-04-29 03:00</td><td><code>84 FZ Eggman's Cylinders</code> (EggmanCylinder), <code>86 FZ Plasma Ball Launcher</code> (BossPlasma)</td></tr>
+<tr><td>MASIN.ASM</td><td>320</td><td>90</td><td>1991-04-21 16:11</td><td><code>3E Prison Capsule</code> (Prison)</td></tr></tbody></table></div>
+<p><a href="Boss_Comments__Translated.html" class="tainted-link"><span style="color:#c00000;">Go to Appendix O: Boss Comments, Translated →</span></a></p>
+</div>
+</div>
+<p>The banner is entry B13 there. The <a href="Module_Map.html">Module Map</a> explains the range shift.</p>
+<p>The banners are drawn in PC-98 box characters.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Location</th><th>Banner</th><th>Labels</th><th>Disasm</th></tr>
+<tr><td>BOSS4.ASM:68-72</td><td><code>┌────┐│ＥＸＩＴ│└────┘</code></td><td><code>erase_status: jmp frameout</code></td><td><code>BossStarLight_Delete</code>, sonic.asm:6904 ($19062)</td></tr>
+<tr><td>BOSS6.ASM:26-30</td><td>same</td><td>same</td><td><code>loc_1982C</code>, sonic.asm:6914 ($19FDC; a stale label name)</td></tr>
+<tr><td>BOSS7.ASM:44-48</td><td>same</td><td>same</td><td><code>BossFinal_Delete</code> (<code>85 Boss - Final.asm:5</code>, $1A502)</td></tr>
+<tr><td>B7ETC.ASM:45-49</td><td>same</td><td>same</td><td><code>EggmanCylinder_Delete</code> (<code>84 FZ Eggman's Cylinders.asm:5</code>, $1ABFE)</td></tr>
+<tr><td>B7ETC.ASM:51-53</td><td><code>┌────────┐│ＥＮＴＲＡＮＣＥ│└────────┘</code></td><td><code>piston:</code> (the file’s first object entry)</td><td><code>EggmanCylinder</code></td></tr></tbody></table></div>
+<p>The EXIT stub is a shared “delete object” exit placed at the top of the file, so that the many <code>bpl.w erase_status</code> exits can reach it.</p>
+<p>Because each stub sits before the file’s first public symbol, <a href="Module_Map.html">Appendix A</a> assigns it to the <em>previous</em> file. BOSS3’s <code>sonic.asm[6905]</code> is really BOSS4’s EXIT, and BOSS5’s <code>sonic.asm[6915]</code> is BOSS6’s.</p>
+<h2 id="Boss_RAM_fields_and_tuning_EQUs">Boss RAM fields and tuning EQUs</h2>
+<p>The disasm uses <code>objoff_XX</code> throughout, and positions relative to <code>boss_*_x/y</code> (Constants.asm:360-385). Every original absolute value matches <code>boss_*</code> + the disasm’s offset, so the shipped values agree. Only the comments and the unused EQUs add information.</p>
+<h3 id="BOSS1">BOSS1</h3>
+<p>BOSS1.ASM:12-17 (the boss) and :380-386 (the ball and chain).</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>EQU</th><th>Meaning</th></tr>
+<tr><td><code>xposi_m $30</code></td><td>master X position (4 bytes), moved by <code>speedset_m</code></td></tr>
+<tr><td><code>yposi_m $38</code></td><td>master Y position (4 bytes)</td></tr>
+<tr><td><code>actwkadr $34</code></td><td><code>;本体のワークのアドレス</code> = “address of the main body’s work”</td></tr>
+<tr><td><code>boss1_time $3c</code></td><td>timer</td></tr>
+<tr><td><code>boss1_flag $3e</code></td><td>flash counter</td></tr>
+<tr><td><code>boss_direc $3f</code></td><td>sine angle for the hover</td></tr>
+<tr><td><code>yposi_plus $32</code></td><td>ball/chain field</td></tr>
+<tr><td><code>yposi_mm $38</code></td><td>ball/chain field</td></tr>
+<tr><td><code>xposi_mm $3a</code></td><td>ball/chain field</td></tr>
+<tr><td><code>length $3c</code></td><td>ball/chain field</td></tr>
+<tr><td><code>buranko_flag $3d</code></td><td>unused: it’s from BURANKO, the swing</td></tr>
+<tr><td><code>dirspeed $3e</code></td><td>ball/chain field</td></tr>
+<tr><td><code>kusarisuu equ userflag</code></td><td>“number of chain links”</td></tr></tbody></table></div>
+<p>The HP is <code>colicnt 8</code> (<code>:61</code>).</p>
+<h3 id="BOSS2">BOSS2</h3>
+<p>BOSS2.ASM:11-37, in two blocks headed <code>;ワークアサイン</code> “work assign” and <code>;ヴァリューアサイン</code> “value assign”.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>EQU</th><th>Meaning</th></tr>
+<tr><td><code>boss_time $3c ;汎用タイマー</code></td><td>“general timer”</td></tr>
+<tr><td><code>bomb_flag $3d ;爆発用タイマー</code></td><td>“explosion timer”</td></tr>
+<tr><td><code>boss_flag $3e ;汎用(主にダメージングカウント)</code></td><td>“general (mainly the damage count)”</td></tr>
+<tr><td><code>boss_angle $3f ;ｓｉｎ関数用</code></td><td>“for the sin function”</td></tr>
+<tr><td><code>init_H/V $1e10/$05c0</code></td><td>the start of the route</td></tr>
+<tr><td><code>h_01..h_04</code>/<code>v_01..v_04</code></td><td>“destination ①–④”, with deltas in comments</td></tr>
+<tr><td><code>h_03 equ $1e70 ;移動先③Ｈは、ダミー</code></td><td>“destination ③: H is a dummy” (unused)</td></tr>
+<tr><td><code>waitposi_H0 $1da0 ;移動を始めるきっかけ</code></td><td>“trigger to start moving”</td></tr>
+<tr><td><code>waitposi_H1/V1 $1ec8/$00f0 ;画面外に逃げるきっかけ</code></td><td>“trigger to flee off-screen”</td></tr>
+<tr><td><code>end_scr_limit $2030</code></td><td>the disasm’s <code>boss_lz_end</code></td></tr></tbody></table></div>
+<h3 id="BOSS3">BOSS3</h3>
+<p>BOSS3.ASM:16-45.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>EQU</th><th>Meaning</th></tr>
+<tr><td><code>canon_cnt equ $34 ;沸き上がる火の玉用のタイマー</code></td><td>“timer for the welling-up fireballs” (the lava “cannon”)</td></tr>
+<tr><td><code>r_no2 equ userflag</code></td><td>—</td></tr>
+<tr><td><code>;$19f0,xposi(a1) ;ボス３出現位置</code></td><td>“boss 3 appearance position” (<code>:26-27</code>)</td></tr>
+<tr><td><code>x_stop_right $1910</code> / <code>x_stop_left $1830</code></td><td>“right/left end during the swing”</td></tr>
+<tr><td><code>x_width</code>, <code>x_center</code></td><td>unused. The comment says “amplitude 224 ($e0) dots, centre $18a0”</td></tr>
+<tr><td><code>right_edge $1940 ;火の球を消す位置</code></td><td>“where fireballs are deleted”</td></tr>
+<tr><td><code>go_up_hight 72</code></td><td><code>go_up_hight equ 72&#32;;…(偶数の事！)</code> = “(must be even!)” (<code>:36-38</code>)</td></tr>
+<tr><td><code>y_stop_upper $022c</code></td><td>—</td></tr>
+<tr><td><code>y_stop_lower equ y_stop_upper+go_up_hight</code></td><td>an unused swing lower bound</td></tr>
+<tr><td><code>up_G $0004</code></td><td>upward acceleration</td></tr>
+<tr><td><code>down_V $0100</code></td><td>—</td></tr>
+<tr><td><code>horizon_V $0200</code></td><td>—</td></tr>
+<tr><td><code>edge_sp $0180 ;端で上昇する速度</code></td><td>“rising speed at the ends”</td></tr>
+<tr><td><code>canon_left $1878</code>, <code>canon_btm $02e8</code></td><td>—</td></tr>
+<tr><td><code>b3_fall_limit $0270 ;ボスが落ちる限界</code></td><td>“limit of the boss’s fall”</td></tr></tbody></table></div>
+<h3 id="BOSS4">BOSS4</h3>
+<p>BOSS4.ASM:16-64.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>EQU</th><th>Meaning</th></tr>
+<tr><td><code>b4siso0/1/2 $2a/$2c/$2e ;シーソーのワークアドレスの下位</code></td><td>“low word of the seesaw ①②③ work address”. Init scans for them: <code>;シーソーを捜せ！！ ３台あるはずだ！</code> = “Find the seesaws!! There should be three!” (<code>:131</code>)</td></tr>
+<tr><td><code>;userflag+1 equ $29 ;1:良く使うワークだね。</code></td><td>commented out: “a field we use a lot, huh” (<code>:18</code>)</td></tr>
+<tr><td><code>jumpflag $3c</code></td><td>Sonic’s field</td></tr>
+<tr><td><code>sxp_m $30</code>, <code>syp_m $34</code></td><td>the bomb’s fields</td></tr>
+<tr><td><code>sysp_m $38 ;yspeed_m 相当</code></td><td>“equivalent to yspeed_m”</td></tr>
+<tr><td><code>sisoo_flag $3a ;左下０，水平１，右下２</code></td><td>“left-down 0, level 1, right-down 2 (= frame number)”</td></tr>
+<tr><td><code>s_actwkadr $3c</code></td><td>the bomb’s field</td></tr>
+<tr><td><code>screen_l $2000</code></td><td>= <code>boss_slz_x</code> (number assign)</td></tr>
+<tr><td><code>xstop_l/xstop_r</code></td><td>—</td></tr>
+<tr><td><code>y_upper $02c0-19*8</code></td><td>—</td></tr>
+<tr><td><code>end_scr_limit $2160 ;1fc8</code></td><td><code>end_scr_limit equ $2160 ;1fc8</code> (<code>:52</code>): the old scroll limit in the comment</td></tr>
+<tr><td><code>horizon_V $0200</code></td><td>see below</td></tr>
+<tr><td><code>rise_V $02c0</code>, <code>fall_V $0280</code></td><td>unused</td></tr>
+<tr><td><code>fire_wait 40 ;攻撃中の停止時間</code></td><td>“stop time while attacking”</td></tr>
+<tr><td><code>swidth $28</code></td><td>—</td></tr>
+<tr><td><code>xs0..xs5</code></td><td>unused (seesaw X positions): <code>xs0</code>–<code>xs5</code></td></tr></tbody></table></div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 9: Signed, Dated, and Slightly Sleep-Deprived</strong><br><strong>Comments that contradict the code</strong></p>
+<div class="mw-collapsible-content">
+<p>Comments drift. Code gets retuned, the comment stays. These ones say something the code doesn’t do.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Where</th><th>Comment</th><th>Code</th></tr>
+<tr><td><a href="Module_Map.html#row-BOSS4.ASM"><code>BOSS4.ASM:54</code></a></td><td><code>horizon_V equ $0200 ;通常の横スピード。今回は絶対１以下！！！</code> “normal horizontal speed. This time absolutely 1 or less!!!”</td><td><code>$0200</code> (2 px/frame), as shipped</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS3.ASM"><code>BOSS3.ASM:205</code></a></td><td><code>;要らないかもしれない。</code> “might not be needed”</td><td>the <code>and</code> it labels is what wraps the state counter</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS3.ASM"><code>BOSS3.ASM:639</code></a></td><td>child timer <code>$34</code></td><td><code>$67</code> (also in the disasm)</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS2.ASM"><code>BOSS2.ASM:24-31</code></a></td><td>waypoint deltas</td><td>the constants they describe have since moved</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS6.ASM"><code>BOSS6.ASM:243</code></a> vs <code>:318</code></td><td>frame 9 is “surprised ②” in one place and “angry ②” in the other</td><td>—</td></tr>
+<tr><td><a href="Module_Map.html#row-FRIEND.ASM"><code>FRIEND.ASM:190</code></a></td><td><code>;縦も横もスピードを消す。</code> “clear both vertical and horizontal speed”</td><td><code>clr.w xspeed(a0)</code> only</td></tr>
+<tr><td><a href="Module_Map.html#row-FRIEND.ASM"><code>FRIEND.ASM:299-300</code></a></td><td><code>通常のフリッキー</code> “normal Flicky” / <code>;こいつは、本当に普通のフリッキー。</code> “this one really is a normal Flicky” (commented out)</td><td>falls through into the back-and-forth Flicky</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:2082-2099</code></a></td><td>GetAir = frame 74; the damage animations = <code>75/76/77, 78-82</code> (the <code>PLAY.TST</code> spec, <a href="The_Paper_Trail.html">Appendix M</a>)</td><td>GetAir is <code>86,86,10,11</code>. Each damage animation is its first frame only, and 78-82 moved to the death animation</td></tr>
+<tr><td><a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:1015</code></a></td><td><code>*普通　$60 上　$08　下　$c8</code> “normal $60, up $08, down $c8”</td><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM</code></a> drives looking <strong>up</strong> to <code>$C8</code> and <strong>down</strong> to <code>$08</code></td></tr>
+<tr><td><a href="Module_Map.html#row-FCOL.ASM"><code>FCOL.ASM:690</code></a></td><td>“building the rotated scd data”</td><td><code>rts</code> (<a href="Foot_Collision.html">Chapter 17</a>)</td></tr></tbody></table></div>
+<p><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#Comments_that_contradict_the_code">Go to Chapter 9: Signed, Dated, and Slightly Sleep-Deprived →</a></p>
+</div>
+</div>
+<p><code>horizon_V equ $0200 ;通常の横スピード。今回は絶対１以下！！！</code> = “normal horizontal speed. This time absolutely 1 or less!!!” (<code>:54</code>), on a value of 2 px/frame. The disasm also uses <code>$200</code>.</p>
+<h3 id="BOSS5">BOSS5</h3>
+<p>BOSS5.ASM:12-32. Lines <code>:24</code> and <code>:30-32</code> use <code>:</code> instead of <code>;</code> before the comment, and it still assembles.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>EQU</th><th>Meaning</th></tr>
+<tr><td><code>boss_blk $34 ;どのブロックの上にいるのか</code></td><td>“which block it’s above”</td></tr>
+<tr><td><code>b5blkadr $36 ;壊れるブロックのアドレスの下位</code></td><td>“low word of the breaking block’s address”</td></tr>
+<tr><td><code>attack_flag $3d ;連続攻撃を避けるため。本体専用</code></td><td>“to avoid consecutive attacks; body only”</td></tr>
+<tr><td><code>needle_offset $3c ;針専用。本体からのＹオフセット</code></td><td>“needle only; Y offset from the body”</td></tr>
+<tr><td><code>screen_l $2c00</code></td><td>—</td></tr>
+<tr><td><code>floor_hight $0572 ;床の高さ</code></td><td>“floor height”</td></tr>
+<tr><td><code>end_scr_limit $2d40</code></td><td>—</td></tr>
+<tr><td><code>yp_top floor_hight-8*19 ;高さのマックス</code></td><td>“max height”</td></tr>
+<tr><td><code>horizon_V $0140</code>, <code>rise_V $0800</code>, <code>fall_V $0180</code></td><td>—</td></tr></tbody></table></div>
+<h3 id="BOSS6">BOSS6</h3>
+<p>BOSS6.ASM:12-22.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>EQU</th><th>Meaning</th></tr>
+<tr><td><code>xstop_r $2140</code></td><td>unused</td></tr>
+<tr><td><code>sw_x/sw_y $2130/$05bc ;スイッチのＸ位置</code></td><td>“switch X/Y”</td></tr>
+<tr><td><code>initx/inity $2160/$05a4</code></td><td>—</td></tr>
+<tr><td><code>xposi_m</code>, <code>yposi_m</code>, <code>boss_flag</code>, <code>boss_angle</code></td><td>all unused: the file was copied from the Eggmobile bosses</td></tr></tbody></table></div>
+<p>The HP is <code>colicnt 16</code> (<code>:60</code>), the only boss with 16 (disasm <code>$10</code>). <em>Inference</em>: it’s a cutscene, so the HP never matters.</p>
+<h3 id="BOSS7_and_B7ETC">BOSS7 and B7ETC</h3>
+<p>BOSS7.ASM:18-35 and B7ETC.ASM:13-41.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>EQU</th><th>Meaning</th></tr>
+<tr><td><code>b7flag0 $30 ;汎用フラグ１(主にOUT)</code></td><td>“general flag 1 (mainly OUT)”</td></tr>
+<tr><td><code>b7flag1 $32&#32;;…(主に IN)</code></td><td>“flag 2 (mainly IN)”</td></tr>
+<tr><td><code>subr $34 ;r_no1の代わり</code></td><td>“replacement for r_no1”</td></tr>
+<tr><td><code>bywork $35</code></td><td>BOSS7 says 1 byte, B7ETC says <code>;4:</code></td></tr>
+<tr><td><code>lampadr $36</code></td><td>low word of the lamp’s address</td></tr>
+<tr><td><code>pisadr0..3 $38-$3e</code></td><td>low words of the piston addresses. <code>pisadr1-3</code> are only reached by indexing</td></tr>
+<tr><td><code>wait_x/wait_y $26e0/$0596</code></td><td>—</td></tr>
+<tr><td><code>boss_ride $30 ;00 == no ride, ff == ride</code></td><td>—</td></tr></tbody></table></div>
+<p>B7ETC adds:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>EQU</th><th>Meaning</th></tr>
+<tr><td><code>move_speed $8000</code>, <code>move_speed2 $30000</code>, <code>move_speed3 $20000</code>, <code>slow_speed $10000</code></td><td>all <code>;slide speed.</code></td></tr>
+<tr><td><code>offset_max $a0</code></td><td>—</td></tr>
+<tr><td><code>y_offset $3c ;ピストン用移動量</code></td><td>“piston travel”</td></tr>
+<tr><td><code>index $30</code></td><td>lamp only</td></tr>
+<tr><td><code>childcnt $32 ;鬼火の数</code></td><td>“number of will-o’-wisps”</td></tr>
+<tr><td><code>childcnt2 $38</code></td><td>its backup</td></tr>
+<tr><td><code>start_scroll $24e0 ;action start switch.</code></td><td><strong>unused</strong></td></tr>
+<tr><td><code>erase_scroll $259c ;action stop switch.</code></td><td><strong>unused</strong></td></tr></tbody></table></div>
+<p>BOSS7.ASM:37-41 lists the VRAM load map: <code>dco pistoncg ,$300*$20&#32;;$9c</code>, <code>boss1cg ,$400*$20&#32;;$6c</code>, <code>boss7cg ,$470*$20&#32;;$90</code>.</p>
+<p>The <code>b7init_word</code> rows carry test marks <code>ok</code>/<code>OK</code> (<code>:71-86</code>). The body’s table entry uses the placeholder position <code>$0100,$0100</code>.</p>
+<h2 id="Habits_shared_by_the_boss_files" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">Habits shared by the boss files</span></h2>
+<h3 id="The_afterburner,_cut_from_every_Eggmobile_boss">The afterburner, cut from every Eggmobile boss</h3>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The afterburner</strong></p>
+<div class="mw-collapsible-content">
+<p>Every Eggmobile boss, BOSS1 to BOSS5, carries the same seven commented-out lines at its re-ignition point (<a href="Module_Map.html#row-BOSS1.ASM"><code>BOSS1.ASM:271-277</code></a> and the matching block in each of BOSS2–5):</p>
+<pre>;		jsr	actwkchk		;アフターバーナー   afterburner</pre>
+<p>They spawned a separate <a href="Object_IDs.html#row-yarare2_act" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">yarare2_act</code></span></a> explosion at −34,+7 as an afterburner. It was replaced by flame frames on the ship itself, labelled <code>;追加のバックファイア</code>, “additional backfire” (<a href="Module_Map.html#row-BOSS1.ASM"><code>BOSS1.ASM:677-689</code></a>, the disassembly’s <code>.escapeflame</code>). <a href="Module_Map.html#row-BOSS1.ASM"><code>BOSS1.ASM:596-597</code></a> also shows that ship and pilot were once one sprite: the ship mapping still has Eggman’s two head pieces, commented out.</p>
+<p><a href="Cut_Gameplay.html#The_afterburner">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>The same 7 commented lines (<code>;jsr actwkchk ;アフターバーナー</code> = “afterburner”, spawning <code>yarare2_act</code> at −34,+7) appear in five files:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Lines</th></tr>
+<tr><td>BOSS1</td><td>BOSS1:271-277</td></tr>
+<tr><td>BOSS2</td><td>BOSS2:323-329</td></tr>
+<tr><td>BOSS3</td><td>BOSS3:375-381</td></tr>
+<tr><td>BOSS4</td><td>BOSS4:392-398</td></tr>
+<tr><td>BOSS5</td><td>BOSS5:459-465</td></tr></tbody></table></div>
+<p>They were replaced by the flame animation on the backfire part. In BOSS1.ASM:677-689 the extra frames are labelled <code>;追加のバックファイア</code> = “additional backfire” (disasm <code>.escapeflame</code>).</p>
+<h3 id="moveq_#63-1:_“the_number_of_object_slots”" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;"><code style="color:#c00000;">moveq #63-1</code>: “the number of object slots”</span></h3>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>Case 13: the “nonsensical” moveq #63-1 slot scans</strong></p>
+<div class="mw-collapsible-content">
+<p><strong>The disassembly</strong> flags every one of them: “Nonsensical length, it only covers the first half of object RAM”, in the prison capsule (<code>Pri_EndAct</code>), the Star Light boss and its spikeball, the Spring Yard boss and the SBZ2 Eggman. Why would six scans stop at slot 63 of a 128-slot table?</p>
+<p><strong>The original</strong> shows it was a belief, not a slip. <span style="color:#c00000;background:#ffe5e5;" title="Audit: in real SONIC1/JPN only MASIN.ASM:194 has &#x27;;ワーク数&#x27;; BOSS5.ASM:395 has English &#x27;;numbers of buffers.&#x27; and BOSS4:135/314/696 and BOSS6:169 have no comment.">The same idiom, commented <code style="color:#c00000;">;ワーク数</code> (“number of work slots”), appears in <a href="Module_Map.html#row-BOSS4.ASM"><code style="color:#c00000;">BOSS4.ASM:135</code></a>, <code style="color:#c00000;">:314</code>, <code style="color:#c00000;">:696</code>, <a href="Module_Map.html#row-BOSS5.ASM"><code style="color:#c00000;">BOSS5.ASM:395</code></a>, <a href="Module_Map.html#row-BOSS6.ASM"><code style="color:#c00000;">BOSS6.ASM:169</code></a> and <a href="Module_Map.html#row-MASIN.ASM"><code style="color:#c00000;">MASIN.ASM:194</code></a>.</span> And <code>EQU.LIB:78</code> still defines <a href="EQU_LIB_and_MACRO_LIB.html#row-actcnt" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">actcnt equ 64</code></span></a>, referenced nowhere, while the RAM map at <code>EQU.LIB:430</code> says <code>(128 action)</code>.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Sixty-four slots</th></tr>
+<tr><td style="padding:0 1.2em .4em;">A consistent idiom plus a stale constant: the boss author was working from a 64-slot object table that had since doubled.</td></tr></tbody></table>
+<p><a href="Mysteries_Solved.html#Case_13:_the_%E2%80%9Cnonsensical%E2%80%9D_moveq_%2363-1_slot_scans" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Lines</th></tr>
+<tr><td>BOSS4</td><td>BOSS4:135, 314, 696</td></tr>
+<tr><td>BOSS5</td><td>BOSS5:395</td></tr>
+<tr><td>BOSS6</td><td>BOSS6:169</td></tr>
+<tr><td>MASIN</td><td>MASIN:194 (<code>;ワーク数</code> = “number of work slots”)</td></tr></tbody></table></div>
+<p>The scans cover only slots 1–63 of 128. The disasm flags every instance: “Nonsensical length, it only covers the first half of object RAM” (<code>Pri_EndAct</code>, the SLZ boss and spikeball, the SYZ boss, the SBZ2 Eggman). <em>Inference</em>: the idiom is consistent, and <code>EQU.LIB:78</code> still has <code>actcnt equ 64</code>, so the author probably assumed 64 slots.</p>
+<h3 id="bpl.w_frameout_turned_into_a_local_jmp"><code>bpl.w frameout</code> turned into a local <code>jmp</code></h3>
+<p><code>bpl.w frameout</code> was replaced by a local <code>jmp</code>, because <code>frameout</code> went out of short range. It starts in BOSS1 (<code>:295</code>, <code>:336</code>, <code>:355</code>) and recurs in BOSS2, BOSS3 and BOSS5: see their sections.</p>
+<h3 id="break_work_in_BOSS5_and_BOSS6"><code>break_work</code> in BOSS5 and BOSS6</h3>
+<p>BOSS6’s routine is a copy of BOSS5’s with the X speeds removed.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Kind</th><th>What</th></tr>
+<tr><td>BOSS5:770, BOSS6:454</td><td>K4</td><td><code>moveq #$0038,d2 ;additional Y speed.</code> is never read</td></tr>
+<tr><td>BOSS5:802, BOSS6:484</td><td>K1</td><td><code>move.w #$cb,d0 *b9,d0</code>: the sound went from collapse (<code>$B9</code>) to wall-smash (<code>$CB</code>)</td></tr>
+<tr><td>BOSS5:809</td><td>K1</td><td>old, faster shatter speeds</td></tr></tbody></table></div>
+<h2 id="MAWARU.ASM">MAWARU.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Smaller object changes</strong></p>
+<div class="mw-collapsible-content">
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Object</th><th>What changed</th><th>Where</th></tr>
+<tr><td>Rotating junction (<code>MAWARU</code>)</td><td>turned every 2 frames, now every 8: <strong>four times slower</strong> than first written</td><td><a href="Module_Map.html#row-MAWARU.ASM"><code>MAWARU.ASM:133</code></a>, <code>move.b #08-1,pattim(a0) *#2-1</code></td></tr>
+<tr><td>Vanishing platform (<code>YUKAE</code>)</td><td>was a <strong>solid block</strong> (<a href="Symbol_Cross-Reference.html#row-SolidObject"><code>atariridesub</code></a>, width <code>($20+22)/2</code>) before it became a top-only platform</td><td>post-<code>end</code>, <a href="Module_Map.html#row-YUKAE.ASM"><code>YUKAE.ASM:155-160</code></a></td></tr>
+<tr><td>Lamppost (<code>SAVE</code>)</td><td>once counted lampposts up (<code>*	addq.b #1,plflag</code>), now stores its subtype</td><td><a href="Module_Map.html#row-SAVE.ASM"><code>SAVE.ASM:151</code></a></td></tr>
+<tr><td>Lamppost (<code>SAVE</code>)</td><td>restores the ring count and 1-up flags, then <strong>clears both at once</strong>: an assembled dead store the disassembly keeps</td><td><a href="Module_Map.html#row-SAVE.ASM"><code>SAVE.ASM:177-179</code></a></td></tr>
+<tr><td>Spikes (<code>TOGE</code>)</td><td>once deleted on spawn (<code>*	bra.w frameout</code>), and once used touch collision instead of being solid</td><td><a href="Module_Map.html#row-TOGE.ASM"><code>TOGE.ASM:19</code></a>, <code>:28-33</code></td></tr>
+<tr><td>Lava Tag (<code>YOGAN</code>, Obj54)</td><td>drew <strong>4 corner markers</strong> in debug mode; the shipped mapping is empty</td><td><a href="Module_Map.html#row-YOGAN.ASM"><code>YOGAN.ASM:376-391</code></a>, <code>:409-431</code></td></tr></tbody></table></div>
+<p><a href="Cut_Gameplay.html#Smaller_object_changes">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>Obj66.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:133</code></td><td>K1</td><td><code>move.b	#08-1,pattim(a0)		*#2-1,pattim(a0)</code>. The rotation step was every 2 frames, now every 8: the junction turns 4× slower than first written</td></tr>
+<tr><td><code>:193</code>, <code>:392-401</code></td><td>K1, K2</td><td><code>*	dc.w	mawarusp17-mawarupat</code>, and the <code>comment</code> block holding <code>mawarusp17</code>, <code>; A Ｈサイズ 048 Ｖサイズ 048</code>: a standalone 48×48 4-piece frame (the centre block on its own), cut from the table</td></tr>
+<tr><td><code>:206-209</code></td><td>K1</td><td>four <code>$0a</code> pieces at origin offsets in frame 0, an earlier placement of the 2×2 centre</td></tr>
+<tr><td><code>:50</code></td><td>K4</td><td><code>move.w #1*60,mawaru_timer(a0)</code> is written and never read (also in the disasm, <code>objoff_30</code>): a leftover timer</td></tr></tbody></table></div>
+<h2 id="HAGURUMA.ASM">HAGURUMA.ASM</h2>
+<p>Obj67.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:162-180</code></td><td>K2</td><td><code>hagurumaposi</code>, a 128-pair (x,y) circle table of radius <code>$18</code> (= <code>length</code>), replaced by <code>sinset</code> in <code>hagurumaposiset</code></td></tr>
+<tr><td><code>:104-105</code></td><td>K1</td><td>the direction was taken from <code>cd_right</code>; it’s now the sign of <code>dirspeed</code></td></tr>
+<tr><td><code>:18</code></td><td>K4</td><td><code>falltimer equ $3e</code> is unused (copied from a platform file)</td></tr>
+<tr><td><code>:62</code></td><td>—</td><td><code>*$730-$6ed=$043</code>, a size or address note (inference)</td></tr></tbody></table></div>
+<h2 id="BELT.ASM">BELT.ASM</h2>
+<p>Obj68.</p>
+<dl class="wiki-dl"><dt><code>:30-34</code> · K1, and <code>:84-93</code> · K2</dt><dd>The sprite init and <code>beltpat</code> (“KAGE” 16×16). The invisible conveyor had a debug sprite during development.</dd><dd>Its <code>beltfoutchk</code> returns without <code>actionsub</code>, so it never displays.</dd></dl>
+<h2 id="PATA.ASM">PATA.ASM</h2>
+<p>Obj69.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:92</code></td><td>K1</td><td><code>*	andi.w	#$3f,d0</code>: the fixed spin period was replaced by the subtype-derived <code>pataand</code></td></tr>
+<tr><td><code>:103-104</code></td><td>K1</td><td>spinning platforms no longer play <code>$bb</code> (the trapdoor/door sound) when they flip</td></tr>
+<tr><td><code>:116-119</code></td><td>K1</td><td>an <code>r_no0</code> fix-up was removed</td></tr>
+<tr><td><code>:145-146</code>, <code>:152-153</code></td><td>K1</td><td>older spin animations (<code>06-1</code> timer, 5 frames), replaced by the 17-frame <code>02-1</code> versions</td></tr></tbody></table></div>
+<h2 id="NOKO.ASM">NOKO.ASM</h2>
+<p>Obj6A.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:27</code></td><td>K1</td><td><code>*	dc.w	nokomove2-noko_move_tbl</code>, a cut third routine</td></tr>
+<tr><td><code>:41-42</code></td><td>K1</td><td><code>sprvsize $80/2</code> + <code>af_sprvsize</code> was dropped</td></tr>
+<tr><td><code>:120-122</code></td><td>K1</td><td>the vertical saw (<code>noko_ud6</code>) played <code>$b0</code> every 16 frames. Now it plays it once, when the oscillator <code>sysdirec1 == $18</code></td></tr>
+<tr><td><code>:248-253</code></td><td>K1</td><td><code>; SASAE</code>, 支え “support”, a 3-piece pole frame. Its pieces were merged into frames 0/1 (<code>$04+3</code>)</td></tr></tbody></table></div>
+<h2 id="DAI4.ASM">DAI4.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>Where the scrap is</strong></p>
+<div class="mw-collapsible-content">
+<p>Twenty-seven modules have non-blank text after <code>end</code>. The biggest piles, in non-blank lines:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Lines</th><th>What’s in it</th></tr>
+<tr><td><a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM</code></a></td><td>457</td><td>demo-recorder fragments, <code>changeblockset</code>, the hex readouts and capacity tests, the early end-of-act routine</td></tr>
+<tr><td><code>ACT.ASM</code></td><td>455</td><td>scenery sprites, <code>de1991</code>, PHOTO’s objects (<a href="Never_Linked.html">Chapter 11</a>)</td></tr>
+<tr><td><a href="Module_Map.html#row-SPRSCR.ASM"><code>SPRSCR.ASM</code></a></td><td>450</td><td>old special-stage map setup, unfinished rotation code, a pasted <code>ERX68K>d 0ff8000,-2</code> session</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM</code></a></td><td>306</td><td>the old animation engine, death sequence and speed tables</td></tr>
+<tr><td><a href="Module_Map.html#row-BALL.ASM"><code>BALL.ASM</code></a></td><td>267</td><td>two versions of the boulder</td></tr>
+<tr><td><a href="Module_Map.html#row-DAI4.ASM"><code>DAI4.ASM</code></a></td><td>154</td><td>a copy of DAI2’s kinds table, LZ <a href="The_RAM_Map.html#row-waterstop"><code>waterstop</code></a> code and all: DAI4 was cloned from DAI2</td></tr>
+<tr><td><a href="Module_Map.html#row-INT.ASM"><code>INT.ASM</code></a></td><td>131</td><td>plane z’s raster split, the window HBlank, the load meter</td></tr>
+<tr><td><a href="Module_Map.html#row-HASHI.ASM"><code>HASHI.ASM</code></a></td><td>125</td><td>the bridge-sag generator and older ride code</td></tr>
+<tr><td><a href="Module_Map.html#row-EFECT.ASM"><code>EFECT.ASM</code></a></td><td>100</td><td>an older lava shifter</td></tr>
+<tr><td><a href="Module_Map.html#row-SHOOTER.ASM"><code>SHOOTER.ASM</code></a></td><td>86</td><td>three older teleporter speed routines</td></tr></tbody></table></div>
+<p><a href="Fossils.html#Where_the_scrap_is">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<p>DAI4 was cloned from DAI2.</p>
+<p>Obj6B, the SBZ stomper and door.</p>
+<dl class="wiki-dl"><dt><code>DAI4.ASM:370-528</code> · K3</dt><dd>DAI2’s kind table, types 0–7 (<code>lr4 lr8 ud4 ud8 swu swd rmv</code>), renamed <code>dai4_*</code>.</dd><dd>It includes DAI2’s LZ-only <code>waterstop</code> code (<code>cmpi.w #$100,stageno</code> … <code>move.b #1,waterstop</code>). Compare DAI2.ASM:152-160, 209-231, 303-314.</dd><dd>The <code>dai4_rmv</code> there moves <code>56*16</code> px when <code>switchflag+15</code> is set (DAI2’s <code>dai2_rmv</code>).</dd><dt><code>:102-105</code> · K1</dt><dd>A restore of the “already moved” state from <code>flagworkcnt</code> on respawn was disabled.</dd><dt><code>:305-306</code>, <code>:329</code></dt><dd>Coordinate notes <code>*a80 0c0 / *980 140</code>, and the VRAM arithmetic <code>*$46f-$2c0=$1af</code>.</dd></dl>
+<h2 id="YUKAE.ASM">YUKAE.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Smaller object changes</strong></p>
+<div class="mw-collapsible-content">
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Object</th><th>What changed</th><th>Where</th></tr>
+<tr><td>Rotating junction (<code>MAWARU</code>)</td><td>turned every 2 frames, now every 8: <strong>four times slower</strong> than first written</td><td><a href="Module_Map.html#row-MAWARU.ASM"><code>MAWARU.ASM:133</code></a>, <code>move.b #08-1,pattim(a0) *#2-1</code></td></tr>
+<tr><td>Vanishing platform (<code>YUKAE</code>)</td><td>was a <strong>solid block</strong> (<a href="Symbol_Cross-Reference.html#row-SolidObject"><code>atariridesub</code></a>, width <code>($20+22)/2</code>) before it became a top-only platform</td><td>post-<code>end</code>, <a href="Module_Map.html#row-YUKAE.ASM"><code>YUKAE.ASM:155-160</code></a></td></tr>
+<tr><td>Lamppost (<code>SAVE</code>)</td><td>once counted lampposts up (<code>*	addq.b #1,plflag</code>), now stores its subtype</td><td><a href="Module_Map.html#row-SAVE.ASM"><code>SAVE.ASM:151</code></a></td></tr>
+<tr><td>Lamppost (<code>SAVE</code>)</td><td>restores the ring count and 1-up flags, then <strong>clears both at once</strong>: an assembled dead store the disassembly keeps</td><td><a href="Module_Map.html#row-SAVE.ASM"><code>SAVE.ASM:177-179</code></a></td></tr>
+<tr><td>Spikes (<code>TOGE</code>)</td><td>once deleted on spawn (<code>*	bra.w frameout</code>), and once used touch collision instead of being solid</td><td><a href="Module_Map.html#row-TOGE.ASM"><code>TOGE.ASM:19</code></a>, <code>:28-33</code></td></tr>
+<tr><td>Lava Tag (<code>YOGAN</code>, Obj54)</td><td>drew <strong>4 corner markers</strong> in debug mode; the shipped mapping is empty</td><td><a href="Module_Map.html#row-YOGAN.ASM"><code>YOGAN.ASM:376-391</code></a>, <code>:409-431</code></td></tr></tbody></table></div>
+<p><a href="Cut_Gameplay.html#Smaller_object_changes">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>Obj6C.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:155-160</code></td><td>K3</td><td><code>atariridesub</code> with a <code>($20+22)/2</code> width: the platform was once a solid block. The shipped code uses <code>rideonchk</code>/<code>ridechk</code></td></tr>
+<tr><td><code>:40</code></td><td>K1</td><td><code>mulu #128</code> replaced by <code>lsl.w #7</code></td></tr>
+<tr><td><code>:48-49</code></td><td>K1</td><td>a fixed <code>128-1</code> period</td></tr>
+<tr><td><code>:65-66</code></td><td>K1</td><td>the old phase formula <code>sub.b userflag(a0),d0 / andi.w #$0ff,d0</code></td></tr>
+<tr><td><code>:46-47</code>, <code>:59-62</code></td><td>—</td><td>timing notes (<code>869</code> is a typo for 896 in the subtype→period row)</td></tr></tbody></table></div>
+<h2 id="ELE.ASM,_YUKAI.ASM_and_STAFF.ASM">ELE.ASM, YUKAI.ASM and STAFF.ASM</h2>
+<p>Obj6E, Obj70 and Obj8A. No dead code.</p>
+<p>STAFF’s mapping comments carry the staff pseudonyms (STAFF.ASM:61-323), for whoever documents the credits: <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code>. See also <a href="Mysteries_Solved.html#Case_24:_v_unused2" class="tainted-link"><span style="color:#c00000;">Case 24</span></a> for <code>YU2</code>.</p>
+<h2 id="BELTC.ASM">BELTC.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The conveyor hum</strong></p>
+<div class="mw-collapsible-content">
+<p>In a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block in <a href="Module_Map.html#row-BELTC.ASM"><code>BELTC.ASM</code></a> (<code>:148-159</code>), every SBZ spin-conveyor platform played sound <code>$BF</code> every eight frames. The LZ conveyor platforms did the same (<a href="Module_Map.html#row-KASSYA.ASM"><code>KASSYA.ASM:181-192</code></a>). Both are silent in the shipped game, and in the final sound list <code>$BF</code> is <code>sfx_Continue</code>.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> A renumbered sound</th></tr>
+<tr><td style="padding:0 1.2em .4em;">A continue jingle every eight frames would have been unbearable, so <code>$BF</code> was presumably a machine hum before the sound IDs were reassigned. The roll sound shows the same renumbering (<a href="Fossils.html#Tuning_history">Chapter 15</a>).</td></tr></tbody></table>
+<p><a href="Cut_Gameplay.html#The_conveyor_hum">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>Obj6F.</p>
+<dl class="wiki-dl"><dt><code>BELTC.ASM:148-159</code> · K2</dt><dd>Every platform played SFX <code>$bf</code> every 8 frames. The EQU <code>beltcsound $2c</code> is only used inside this block.</dd><dd>In the final sound list <code>$BF</code> is <code>sfx_Continue</code>. <em>Inference</em>: the ID was reassigned.</dd><dt><code>:293-320</code> · K3</dt><dd>The older ride logic, based on <code>rideonchk</code>/<code>ridechk</code>/<code>rideplayset</code>.</dd></dl>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:45-46</code></td><td>K1</td><td>a <code>frameoutflag</code> test</td></tr>
+<tr><td><code>:60</code>, <code>:147</code></td><td>K1</td><td>a cut <code>beltcride</code> routine</td></tr>
+<tr><td><code>:65</code></td><td>K1</td><td>subtype reset</td></tr>
+<tr><td><code>:144</code></td><td>K1</td><td><code>move.b #1,beltcsound(a0)</code></td></tr>
+<tr><td><code>:222-224</code>, <code>:233-236</code></td><td>K1</td><td>older animations (2-frame timer, 5 frames, and a looping variant)</td></tr>
+<tr><td><code>:247-288</code></td><td>—</td><td>all 6 path tables are commented <code>*zone6 stage 1</code>, using 1-based zone numbering (SBZ = 6)</td></tr></tbody></table></div>
+<h2 id="SHOOTER.ASM">SHOOTER.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The teleporter was a launcher</strong></p>
+<div class="mw-collapsible-content">
+<p><a href="Module_Map.html#row-SHOOTER.ASM"><code>SHOOTER.ASM</code></a> is the SBZ tube teleporter (Obj72), and its name gives away its past: it was a <strong>shooter</strong>. The commented-out ending of <code>shootermove2</code> (<code>:104-110</code>) fires Sonic straight up (<code>yspeed $800</code>, or <code>-$C00</code>) and lets go. A commented timer ending (<code>:166-170</code>) pushes him left at <code>-$200</code>. After <code>end</code> (<code>:304-392</code>) are three earlier attempts at the speed routine, and all eight route tables keep their old start coordinates as <code>*</code> comments (<code>:248-298</code>).</p>
+<p><a href="Cut_Gameplay.html#The_teleporter_was_a_launcher">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>Obj72.</p>
+<dl class="wiki-dl"><dt><code>SHOOTER.ASM:104-110</code>, <code>:112</code> · K1</dt><dd>The commented ending of <code>shootermove2</code> fires Sonic straight up (<code>yspeed $800</code>, or <code>-$c00</code> if <code>userflag≠0</code>) and releases him.</dd><dt><code>:166-170</code> · K1</dt><dd>A commented timer ending pushes him left at <code>-$200</code>.</dd><dt><code>:304-392</code> · K3</dt><dd>Three earlier attempts at <code>shooterspdset</code>, writing sub-pixel positions, with <code>nop</code> placeholders at <code>:356</code> and <code>:383</code>.</dd><dt><code>:248-298</code> · K1</dt><dd>All 8 route tables keep their old start points as <code>*</code> comments, all <code>$x90</code>-aligned: e.g. <code>*	dc.w	$0794,$0690</code> → <code>$0794,$018c+$0800</code>.</dd><dd><code>:272-276</code>: intermediate corner coordinates. <code>:271</code>, <code>:274</code>, <code>:289</code> carry delta and old-value notes.</dd></dl>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:53-54</code></td><td>K1</td><td>the initial speed set at init was removed</td></tr>
+<tr><td><code>:123-128</code></td><td>K1</td><td>the old “arrived?” test compared exact positions. It’s now a frame countdown (<code>movetimer</code>)</td></tr>
+<tr><td><code>:132</code></td><td>K1</td><td>the Y wrap moved to <code>?end</code></td></tr></tbody></table></div>
+<h2 id="IMO.ASM">IMO.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Caterkiller on a sine wave</strong></p>
+<div class="mw-collapsible-content">
+<p>After <a href="Module_Map.html#row-IMO.ASM"><code>IMO.ASM</code></a>’s <code>end</code> (<code>:556-569</code>) the Caterkiller <strong>bobbed on a sine wave</strong>: <code>yposi = yposi_m + sin>>6</code>. The same fragment writes the curve into RAM at <code>$FFA000</code>, which looks like a tuning dump read out through the ICE. The shipped Caterkiller is a segment chain following its head.</p>
+<p><a href="Cut_Gameplay.html#Caterkiller_on_a_sine_wave">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>Obj78.</p>
+<dl class="wiki-dl"><dt><code>IMO.ASM:556-569</code> · K3</dt><dd><code>sinset</code> on <code>direc</code>, <code>yposi = yposi_m + sin>>6</code>, and the curve written to RAM at <strong><code>$ffa000</code></strong>.</dd><dd>That address is inside the 256×256 chunk table. <em>Inference</em>: a scratch dump used to tune <code>imopattbl</code>.</dd><dd>Leftovers: the dead EQU <code>yposi_m equ $2a</code> (aliased with <code>imo_time</code>) and <code>*	move.w yposi(a0),yposi_m(a0)</code> (<code>:42</code>).</dd></dl>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:70</code></td><td>K1</td><td><code>bne.b ?worknai</code>. Missing body segments used to be skipped; now a missing slot deletes the head</td></tr>
+<tr><td><code>:166-231</code>, <code>:280-305</code></td><td>K1</td><td>many <code>*</code> lines: an earlier pixel-loop version of the body-segment follow code</td></tr>
+<tr><td><code>:323-328</code></td><td>K1</td><td>the cut <code>imoyararesub</code></td></tr></tbody></table></div>
+<h2 id="SAVE.ASM">SAVE.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Smaller object changes</strong></p>
+<div class="mw-collapsible-content">
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Object</th><th>What changed</th><th>Where</th></tr>
+<tr><td>Rotating junction (<code>MAWARU</code>)</td><td>turned every 2 frames, now every 8: <strong>four times slower</strong> than first written</td><td><a href="Module_Map.html#row-MAWARU.ASM"><code>MAWARU.ASM:133</code></a>, <code>move.b #08-1,pattim(a0) *#2-1</code></td></tr>
+<tr><td>Vanishing platform (<code>YUKAE</code>)</td><td>was a <strong>solid block</strong> (<a href="Symbol_Cross-Reference.html#row-SolidObject"><code>atariridesub</code></a>, width <code>($20+22)/2</code>) before it became a top-only platform</td><td>post-<code>end</code>, <a href="Module_Map.html#row-YUKAE.ASM"><code>YUKAE.ASM:155-160</code></a></td></tr>
+<tr><td>Lamppost (<code>SAVE</code>)</td><td>once counted lampposts up (<code>*	addq.b #1,plflag</code>), now stores its subtype</td><td><a href="Module_Map.html#row-SAVE.ASM"><code>SAVE.ASM:151</code></a></td></tr>
+<tr><td>Lamppost (<code>SAVE</code>)</td><td>restores the ring count and 1-up flags, then <strong>clears both at once</strong>: an assembled dead store the disassembly keeps</td><td><a href="Module_Map.html#row-SAVE.ASM"><code>SAVE.ASM:177-179</code></a></td></tr>
+<tr><td>Spikes (<code>TOGE</code>)</td><td>once deleted on spawn (<code>*	bra.w frameout</code>), and once used touch collision instead of being solid</td><td><a href="Module_Map.html#row-TOGE.ASM"><code>TOGE.ASM:19</code></a>, <code>:28-33</code></td></tr>
+<tr><td>Lava Tag (<code>YOGAN</code>, Obj54)</td><td>drew <strong>4 corner markers</strong> in debug mode; the shipped mapping is empty</td><td><a href="Module_Map.html#row-YOGAN.ASM"><code>YOGAN.ASM:376-391</code></a>, <code>:409-431</code></td></tr></tbody></table></div>
+<p><a href="Cut_Gameplay.html#Smaller_object_changes">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>The lamppost’s count-up and its dead store. <code>plring_f2</code> itself is <a href="Mysteries_Solved.html#Case_28:_v_lifecount" class="tainted-link"><span style="color:#c00000;">Case 28</span></a>.</p>
+<p>Obj79.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:24-37</code></td><td>K2</td><td>the private <code>savefoutchk</code>, replaced by the common <code>frameoutchk</code></td></tr>
+<tr><td><code>:131-135</code></td><td>K1</td><td>the spin stopped when <code>direc</code> wrapped; it now stops on the <code>save_timer</code> of 32 frames</td></tr>
+<tr><td><code>:151</code></td><td>K1</td><td><code>*	addq.b	#1,plflag</code>: lampposts once counted up, and now store their subtype</td></tr>
+<tr><td><code>:177-179</code></td><td>K4</td><td><code>plring</code>/<code>plring_f2</code> are restored and then cleared at once. The disasm keeps both; <code>plring_f2</code> is the disasm’s <code>v_lifecount</code></td></tr>
+<tr><td><code>:206-209</code></td><td>K1</td><td>the left scroll limit on respawn was once derived from the screen position</td></tr></tbody></table></div>
+<h2 id="BTEN.ASM" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">BTEN.ASM</span></h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>Case 15: hidden bonus, “wrong number of points”</strong></p>
+<div class="mw-collapsible-content">
+<p><strong>The original</strong> (<span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN has &#x27;btentbl:&#x27; on line 72 and &#x27;dc.w 0,10000/10,1000/10,10/10&#x27; on line 73 (two lines, not one line at :73)."><a href="Module_Map.html#row-BTEN.ASM"><code style="color:#c00000;">BTEN.ASM:73</code></a></span>):</p>
+<pre style="color:#c00000;background:#ffe5e5;border:1px solid #c00000;" title="Audit: real SONIC1/JPN splits this across BTEN.ASM:72 (&#x27;btentbl:&#x27;) and BTEN.ASM:73 (&#x27;dc.w 0,10000/10,1000/10,10/10&#x27;).">btentbl:	dc.w	0,10000/10,1000/10,10/10</pre>
+<p><a href="Symbol_Cross-Reference.html#row-AddPoints"><code>scoreup</code></a> takes points divided by ten, and the frame this entry pairs with is labelled <code>; 100</code> (<code>:121</code>). It should be <code>100/10</code>. A <strong>dropped zero</strong>: the 100-point bonus pays 10.</p>
+<p><a href="Mysteries_Solved.html#Case_15:_hidden_bonus%2C_%E2%80%9Cwrong_number_of_points%E2%80%9D" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<p>The dropped zero in <code>btentbl</code> (BTEN.ASM:73): <code>10/10</code> should have been <code>100/10</code>.</p>
+<p>Obj7D. <code>scoreup</code> takes points/10, and the sprite for frame 3 is labelled <code>; 100</code> (<code>:121</code>). The disasm only says “wrong number of points”.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:73</code></td><td>—</td><td><code>btentbl: dc.w 0,10000/10,1000/10,10/10</code></td></tr>
+<tr><td><code>:77-86</code></td><td>K1</td><td>a commented blink routine</td></tr>
+<tr><td><code>:40-41</code></td><td>K1</td><td>a commented <code>pltime_f</code> test</td></tr></tbody></table></div>
+<h2 id="BOSS1.ASM">BOSS1.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>Tuning history</strong></p>
+<div class="mw-collapsible-content">
+<p>Sonic Team kept old values beside new ones, either as trailing comments (<code>*old</code>) or as commented-out lines. Read together, they’re a record of the game being tuned:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Constant</th><th>Old</th><th>Shipped</th><th>Where</th></tr>
+<tr><td>Sonic top speed</td><td><code>$C00</code>, <code>$800</code></td><td><code>$600</code></td><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:14</code></a> (the <code>$C00</code>/<code>$018</code> pair may be the speed-shoe values, <a href="Module_Map.html#row-ITEM.ASM"><code>ITEM.ASM:11-17</code></a>)</td></tr>
+<tr><td>deceleration</td><td><code>$40</code></td><td><code>$80</code></td><td><code>:17</code></td></tr>
+<tr><td>jump / underwater jump</td><td><code>$700</code> / <code>$700</code></td><td><code>$680</code> / <code>$380</code></td><td><code>:19-20</code></td></tr>
+<tr><td>a measured jump arc</td><td>Y <code>$2F9-$36D</code> (apex 116 px), with a per-frame speed trace</td><td>—</td><td><code>:807-810</code></td></tr>
+<tr><td>slope factor (walk)</td><td><code>$38</code> → <code>$2A</code></td><td><code>$20</code></td><td><code>:921</code></td></tr>
+<tr><td>slope factor (roll)</td><td><code>$20>>7</code></td><td><code>$50>>8</code></td><td><code>:952</code></td></tr>
+<tr><td>standing collision height</td><td>18</td><td>19</td><td><code>:1683-1691</code></td></tr>
+<tr><td>roll sound</td><td><code>$A1</code></td><td><code>$BE</code></td><td><code>:796</code>. Sound IDs were renumbered: <code>$A1</code> is now the lamppost</td></tr>
+<tr><td>scattered rings</td><td>48</td><td>32</td><td><a href="Module_Map.html#row-RING.ASM"><code>RING.ASM:183</code></a></td></tr>
+<tr><td>extra lives at</td><td>50, 100, 200 rings</td><td>100, 200</td><td><a href="Module_Map.html#row-RING.ASM"><code>RING.ASM:148</code></a></td></tr>
+<tr><td>junction rotation step</td><td>every 2 frames</td><td>every 8</td><td><a href="Module_Map.html#row-MAWARU.ASM"><code>MAWARU.ASM:133</code></a></td></tr>
+<tr><td>seesaw launch speeds</td><td><code>$A10</code>, <code>$0DE</code>, <code>-$EE0</code></td><td><code>$AF0</code>, <code>$0CC</code>, <code>-$E00</code></td><td><a href="Module_Map.html#row-SISOO.ASM"><code>SISOO.ASM:196-200</code></a></td></tr>
+<tr><td>SLZ boss scroll limit</td><td><code>$1FC8</code></td><td><code>$2160</code></td><td><a href="Module_Map.html#row-BOSS4.ASM"><code>BOSS4.ASM:52</code></a></td></tr>
+<tr><td>GHZ boss position</td><td>X <code>$0200</code>, limit <code>$02C0</code></td><td><code>$2A00</code>, <code>$2AC0</code> (exactly <code>$2800</code> further)</td><td><a href="Module_Map.html#row-BOSS1.ASM"><code>BOSS1.ASM:180</code></a>, <code>:289</code></td></tr>
+<tr><td>block-shatter sound</td><td><code>$B9</code></td><td><code>$CB</code></td><td><a href="Module_Map.html#row-BOSS5.ASM"><code>BOSS5.ASM:802</code></a>, <a href="Module_Map.html#row-BOSS6.ASM"><code>BOSS6.ASM:484</code></a></td></tr>
+<tr><td>final boss HP</td><td>1 (<code>;TEST</code>)</td><td>8</td><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:146</code></a></td></tr>
+<tr><td>enemy points</td><td>a flat 100</td><td>the chain table</td><td><a href="Module_Map.html#row-COLI.ASM"><code>COLI.ASM:201</code></a></td></tr>
+<tr><td>Sonic’s hurtbox</td><td>fixed <code>$14</code>/<code>$28</code></td><td>from <a href="EQU_LIB_and_MACRO_LIB.html#row-sprvs" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">sprvs</code></span></a></td><td><a href="Module_Map.html#row-COLI.ASM"><code>COLI.ASM:30-32</code></a></td></tr>
+<tr><td>LZ slide speeds</td><td><code>$06</code>/<code>$07</code></td><td><code>$0A</code>/<code>$0B</code></td><td><a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:712-718</code></a></td></tr>
+<tr><td>fan reach (horizontal / vertical band)</td><td><code>20*8</code> / <code>2*8</code>–<code>4*8</code></td><td><code>30*8</code> / <code>12*8</code>–<code>14*8</code></td><td><a href="Module_Map.html#row-FUN.ASM"><code>FUN.ASM:50-57</code></a></td></tr>
+<tr><td>smash-wall speed threshold</td><td><code>$520</code></td><td><code>$480</code></td><td><a href="Module_Map.html#row-BRKABE.ASM"><code>BRKABE.ASM:50</code></a></td></tr>
+<tr><td>Newtron glide speed</td><td><code>$180</code></td><td><code>$200</code></td><td><a href="Module_Map.html#row-KAMERE.ASM"><code>KAMERE.ASM:95</code></a></td></tr>
+<tr><td>lava-wall trigger range</td><td><code>$E0</code></td><td><code>$C0</code></td><td><a href="Module_Map.html#row-YOGAN.ASM"><code>YOGAN.ASM:285</code></a></td></tr>
+<tr><td>MZ grass-fire spread</td><td>4 px/frame (<code>$40000</code>)</td><td>1 px/frame</td><td><a href="Module_Map.html#row-YUKA.ASM"><code>YUKA.ASM:308</code></a></td></tr>
+<tr><td>MZ2 lava-sink X position</td><td><code>$0B50+$20</code></td><td><code>$0B80+$20</code></td><td><a href="Module_Map.html#row-BOX.ASM"><code>BOX.ASM:213</code></a></td></tr></tbody></table></div>
+<p><a href="Fossils.html#Tuning_history">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<p>The GHZ boss was placed exactly <code>$2800</code> further left. The ship-and-pilot sprite is in <a href="Who_Wrote_What.html#The_old_man_in_the_airship">The old man in the airship</a>.</p>
+<p>Obj3D and Obj48.</p>
+<p><strong>The old coordinates.</strong> Commented alternatives <code>*	cmpi.w	#$0200,xposi_m(a0)</code> (BOSS1.ASM:180, 203) and <code>*	cmpi.w	#$02c0,scralim_right</code> (<code>:289</code>), plus a dead <code>move.w #$02a0,scralim_right</code> block (<code>:130-135</code>). They sit beside the shipped <code>$2a00</code>/<code>$2ac0</code>. All the old values are exactly <code>$2800</code> lower: <em>probably</em> a test placement near the start of a level.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:130-135</code>, <code>:180</code>, <code>:203</code>, <code>:289</code></td><td>K1</td><td>the old coordinates (above)</td></tr>
+<tr><td><code>:222-225</code></td><td>K1</td><td>a longer first swing when <code>xspeed == -$80</code></td></tr>
+<tr><td><code>:271-277</code></td><td>K1</td><td>the afterburner (<a href="#The_afterburner%2C_cut_from_every_Eggmobile_boss">above</a>)</td></tr>
+<tr><td><code>:295</code>, <code>:336</code>, <code>:355</code></td><td>K1</td><td><code>bpl.w frameout</code> replaced by a local <code>jmp</code> (<a href="#Habits_shared_by_the_boss_files">above</a>)</td></tr>
+<tr><td><code>:342-344</code></td><td>K1</td><td>an abandoned table-driven face selector: <code>;?oyaji_mstno: ;r_no1 00…0c ;dc.b 01,01,04,01,10,01</code></td></tr>
+<tr><td><code>:432</code></td><td>K1</td><td><code>move.b (a3)+,length(a1)</code>: the chain lengths came from a table, and are now grown by <code>btamamove</code></td></tr>
+<tr><td>BOSS1.ASM:596-597</td><td>K1</td><td>Eggman’s two head pieces in the ship frame: ship and pilot were a single sprite before the split into separate objects</td></tr></tbody></table></div>
+<p>Notes in <code>boss2pat</code>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Frame</th><th>Comment</th><th>Meaning</th></tr>
+<tr><td>2</td><td><code>;絆創膏</code> (<code>:695</code>)</td><td>“sticking plaster/band-aid”, the disasm’s <code>.cross</code></td></tr>
+<tr><td>3</td><td><code>シーソー爆弾のノズル</code></td><td>“seesaw-bomb nozzle”</td></tr>
+<tr><td>4</td><td><code>火の玉のノズル</code></td><td>“fireball nozzle”</td></tr>
+<tr><td>5</td><td><code>針</code></td><td>“needle”</td></tr>
+<tr><td>6, 7</td><td><code>脚のつけね</code> / <code>脚</code></td><td>“leg base” / “leg”</td></tr></tbody></table></div>
+<p><code>:205</code> says <code>;１番最初だけは、ゆっくりと左に向かう</code> = “only the very first time, it heads left slowly”.</p>
+<h2 id="BOSS2.ASM">BOSS2.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Labyrinth: a flame you never see, a face that never chars</strong></p>
+<div class="mw-collapsible-content">
+<p>Two code slips in <a href="Module_Map.html#row-BOSS2.ASM"><code>BOSS2.ASM</code></a> survive into the ROM.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> BOSS2’s unreachable flame and blind face</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><p><ul>
+<li>
+<strong>The flame.</strong> In <code>bossfire</code>, the “show the moving flame” block sits behind a <code>?pass</code> label that nothing branches to (<a href="Module_Map.html#row-BOSS2.ASM"><code>BOSS2.ASM:429-432</code></a>):</p>
+<pre>	bra.s	?jump
+?pass:
+	tst.w	xspeed(a1)	;横に移動しないときは、  when not moving sideways,
+	beq.b	?jump		;出さない。              don't show it.
+	move.b	#08,mstno(a0)</pre>
+<p>So the LZ ship never shows its moving flame. The disassembly keeps the bytes, unlabelled, after <code>BossLabyrinth_FlameMain</code>.
+</li>
+<li>
+<strong>The face.</strong> <code>bossoyaji</code> picks Eggman’s expression from the body’s state (<code>r_no1(a1)</code>), but tests <code>bomb_flag(a0)</code>, the <em>face</em> object’s own field (<a href="Module_Map.html#row-BOSS2.ASM"><code>BOSS2.ASM:385</code></a>). Only the body sets that flag, so the charred-Eggman face (<code>;黒こげエッグマン</code>, <code>:387</code>) can never appear on this boss. The disassembly has it as <code>tst.b objoff_3D(a0)</code>, unflagged.
+</li>
+</ul></p></td></tr></tbody></table>
+<p><a href="Cut_Gameplay.html#Labyrinth:_a_flame_you_never_see%2C_a_face_that_never_chars">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>Obj77.</p>
+<dl class="wiki-dl"><dt><code>BOSS2.ASM:429-432</code> · K4 · <code>?pass</code></dt><dd>In <code>bossfire</code>, the block after <code>bra.s ?jump</code> has the label <code>?pass</code>, referenced nowhere. It would show flame <code>mstno 8</code> while moving, so the LZ ship never shows its moving flame.</dd><dd>The disasm keeps the bytes unlabelled (<code>77 Boss - Labyrinth.asm</code>, after <code>BossLabyrinth_FlameMain</code>).</dd><dt><code>:385</code> · a probable a0/a1 slip</dt><dd>In <code>bossoyaji</code>, <code>tst.b bomb_flag(a0)</code> tests the Eggman object’s own field. Only the body (<code>a1</code>) ever sets it.</dd><dd>So the “charred Eggman” face (<code>黒こげエッグマン</code>, <code>:387</code>) can’t show on this boss (inference). The disasm’s <code>objoff_3D(a0)</code> is not flagged as a bug.</dd></dl>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:323-329</code></td><td>K1</td><td>the afterburner</td></tr>
+<tr><td><code>:365</code>, <code>:405</code></td><td>K1</td><td>the <code>bpl.w frameout</code> variants</td></tr></tbody></table></div>
+<h2 id="BOSS3.ASM">BOSS3.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 10: Who Wrote What</strong><br><strong>The bosses, as their authors described them</strong></p>
+<div class="mw-collapsible-content">
+<p>The boss comments are design notes as much as code comments. Read in order, they tell you what each fight was meant to be. (Full tables in <a href="Boss_Comments__Translated.html" class="tainted-link"><span style="color:#c00000;">Appendix O</span></a>.)</p>
+<p><strong>Green Hill (BOSS1).</strong> A seven-state airship: “slowly comes down from above, advances to its set position, waits, moves left and right, explodes, falls, flees”. On arrival it lowers a chain, link by link (<code>鎖を降ろす</code>). The ball is “the chain’s main body”, and the links only watch for the body’s death. Eggman laughs when Sonic gets hurt. The ship mapping still has Eggman’s head pieces commented out (<code>:596-597</code>): ship and pilot were one sprite before his face became its own object.</p>
+<p><strong>Labyrinth (BOSS2).</strong> The states are “wait ①, escape ①–⑥, wait ②”. This boss never attacks. It waits for Sonic to pass X <code>$1DA0</code>, then climbs to tuned waypoints, swaying on the way (<code>左右に揺れるはず</code>, “it <em>should</em> sway”). It rubber-bands, too: the climb slows when Sonic falls more than 9 cells behind, slows again past 14, and past 19 the comment says <code>止まってていいよ</code>, “you can stay stopped”.</p>
+<p><a href="Who_Wrote_What.html#The_bosses%2C_as_their_authors_described_them">Go to Chapter 10: Who Wrote What →</a></p>
+</div>
+</div>
+<p>The Marble boss’s self-doubting comments, and its thrown-away random bit.</p>
+<p>Obj73 and Obj74.</p>
+<dl class="wiki-dl"><dt><code>BOSS3.ASM:256</code> · K4</dt><dd><code>lsr.b #07,d1 ;get 00 or 01</code> is immediately overwritten by <code>move.w #$00ff,userflag(a1)</code>. The disasm keeps it uncommented (<code>73 Boss - Marble.asm:190</code>).</dd><dt><code>:205</code>, <code>:543</code> · comments</dt><dd>The author marked their own code as possibly unneeded: <code>;要らないかもしれない。</code> = “might not be needed” (<code>:205</code>), and <code>;恐らく要らない。</code> = “probably unneeded” (<code>:543</code>).</dd></dl>
+<p>Unused EQUs: <code>x_width</code>, <code>x_center</code> and <code>y_stop_lower</code> (<a href="#BOSS3">BOSS3 EQUs</a>).</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:375-381</code></td><td>K1</td><td>the afterburner</td></tr>
+<tr><td><code>:402</code>, <code>:450</code>, <code>:469</code>, <code>:508</code>, <code>:570</code></td><td>K1</td><td>the <code>bpl.w</code>/<code>bhi.w frameout</code> variants</td></tr></tbody></table></div>
+<h2 id="BOSS4.ASM">BOSS4.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Magic words: “SP”, “SW”, “GO”</strong></p>
+<div class="mw-collapsible-content">
+<p>The bosses talk to their parts by writing two ASCII characters into <a href="EQU_LIB_and_MACRO_LIB.html#row-userflag" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">userflag</code></span></a>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Word</th><th>Where</th><th>Meaning</th></tr>
+<tr><td><code>"SP"</code></td><td><a href="Module_Map.html#row-BOSS4.ASM"><code>BOSS4.ASM:639</code></a>, <code>:668</code>, <code>:842</code></td><td>split: a SLZ spikeball should burst into four mini-balls</td></tr>
+<tr><td><code>"SW"</code></td><td><a href="Module_Map.html#row-BOSS6.ASM"><code>BOSS6.ASM:158</code></a></td><td><code>;スイッチにスイッチ（？？）</code>, “switch to the switch (??)”: Eggman has jumped onto the SBZ2 switch</td></tr>
+<tr><td><code>"GO"</code></td><td>BOSS6</td><td><code>;落ちろ！！</code>, “fall!!”: tells the floor to crumble</td></tr></tbody></table></div>
+<p><code>"SW"</code> and <code>"GO"</code> assemble as expected, to <code>$5357</code> and <code>$474F</code>.</p>
+<p><a href="Cut_Gameplay.html#Magic_words:_%E2%80%9CSP%E2%80%9D%2C_%E2%80%9CSW%E2%80%9D%2C_%E2%80%9CGO%E2%80%9D">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>The <code>"SP"</code> word, and why it assembles to <code>$0020</code>.</p>
+<p>Obj7A and Obj7B.</p>
+<dl class="wiki-dl"><dt><code>:639</code>, <code>:668</code>, <code>:842</code> · the <code>"SP"</code> word</dt><dd><code>move.w #"SP",userflag(a0)</code> tags a spikeball that should split into 4 mini balls. The REV01 ROM has <strong><code>$0020</code></strong> there (dis listing <code>195CC: 317C 0020 0028</code>).</dd><dd>The same construct <code>"SW"</code>/<code>"GO"</code> in BOSS6 assembles to <code>$5357</code>/<code>$474F</code>, as expected. It’s unknown why <code>"SP"</code> gives <code>$20</code>: it could be assembler parsing, or the tree’s BOSS4 differing from the build.</dd><dd><code>:790</code>: <code>move.w #$0000,userflag(a0) ;分裂しない</code> = “won’t split”.</dd><dt><code>:623-628</code> · K1 · old values</dt><dd>Commented old launch speeds sit beside the shipped ones: <code>;a10</code>, <code>;0de</code>, <code>;-$e00</code>, <code>;-$096</code>.</dd><dd>The block is SISOO’s seesaw launch code, copied in. Its comments match SISOO’s own (<code>SISOO.ASM:196-200</code>: <code>*a10</code>, <code>*0de</code>, <code>*-$096</code>, and <code>-$e00</code> there is the live value), and BOSS4 retuned the copy to <code>-$960</code>, <code>-$f4</code>, <code>-$a20</code>, <code>-$080</code>. So these are the values the copy started from, not BOSS4 values that were ever tested on their own (inference).</dd><dt><code>:52</code> · old value</dt><dd><code>end_scr_limit equ $2160 ;1fc8</code>, the old scroll limit (<a href="#BOSS4">BOSS4 EQUs</a>). The unused EQUs are <code>rise_V</code>, <code>fall_V</code> and <code>xs0</code>–<code>xs5</code>.</dd></dl>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:184</code>, <code>:479</code>, <code>:767</code></td><td>K1</td><td>commented branches that make fall-through deliberate</td></tr>
+<tr><td><code>:392-398</code></td><td>K1</td><td>the afterburner</td></tr>
+<tr><td><code>:471-472</code></td><td>K1</td><td>the flame once showed only while moving. The new rule hides it while attacking or exploding</td></tr></tbody></table></div>
+<p>Comments:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Comment</th><th>Meaning</th></tr>
+<tr><td><code>:305</code></td><td><code>;ここでジャンプは非常に困る</code></td><td>“jumping from here would be very bad”</td></tr>
+<tr><td><code>:702</code></td><td><code>;ここでジャンプはぜってーまじー</code> (slang)</td><td>“jumping from here is totally not OK”</td></tr></tbody></table></div>
+<h2 id="BOSS5.ASM">BOSS5.ASM</h2>
+<p>Obj75 and Obj76. For <code>break_work</code> (<code>:770</code>, <code>:802</code>, <code>:809</code>) see <a href="#break_work_in_BOSS5_and_BOSS6">above</a>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:459-465</code></td><td>K1</td><td>the afterburner</td></tr>
+<tr><td><code>:542</code></td><td>K1</td><td>a fall-through</td></tr>
+<tr><td><code>:569</code></td><td>K1</td><td>a <code>bpl.w frameout</code> variant</td></tr>
+<tr><td><code>:791</code></td><td>K1</td><td>a priority copy</td></tr>
+<tr><td><code>:809</code></td><td>K1</td><td>old shatter speeds</td></tr>
+<tr><td><code>:371</code></td><td>K4</td><td><code>tst.w b5blkadr(a0)</code> right before <code>add.w</code> (its flags are discarded)</td></tr>
+<tr><td><code>:770</code></td><td>K4</td><td><code>d2</code> unused</td></tr>
+<tr><td><code>:802</code></td><td>K1</td><td>the old sound <code>$b9</code></td></tr></tbody></table></div>
+<p>Comments: <code>:223</code> <code>;うまくいかなかったら消す</code> = “delete this if it doesn’t work out”. <code>:221</code> <code>;いないっぴょーん</code> = “not there~” (playful).</p>
+<h2 id="BOSS6.ASM">BOSS6.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Magic words: “SP”, “SW”, “GO”</strong></p>
+<div class="mw-collapsible-content">
+<p>The bosses talk to their parts by writing two ASCII characters into <a href="EQU_LIB_and_MACRO_LIB.html#row-userflag" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">userflag</code></span></a>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Word</th><th>Where</th><th>Meaning</th></tr>
+<tr><td><code>"SP"</code></td><td><a href="Module_Map.html#row-BOSS4.ASM"><code>BOSS4.ASM:639</code></a>, <code>:668</code>, <code>:842</code></td><td>split: a SLZ spikeball should burst into four mini-balls</td></tr>
+<tr><td><code>"SW"</code></td><td><a href="Module_Map.html#row-BOSS6.ASM"><code>BOSS6.ASM:158</code></a></td><td><code>;スイッチにスイッチ（？？）</code>, “switch to the switch (??)”: Eggman has jumped onto the SBZ2 switch</td></tr>
+<tr><td><code>"GO"</code></td><td>BOSS6</td><td><code>;落ちろ！！</code>, “fall!!”: tells the floor to crumble</td></tr></tbody></table></div>
+<p><code>"SW"</code> and <code>"GO"</code> assemble as expected, to <code>$5357</code> and <code>$474F</code>.</p>
+<p><a href="Cut_Gameplay.html#Magic_words:_%E2%80%9CSP%E2%80%9D%2C_%E2%80%9CSW%E2%80%9D%2C_%E2%80%9CGO%E2%80%9D">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>Obj82 and Obj83. For <code>break_work</code> (<code>:454</code>, <code>:484</code>) see <a href="#break_work_in_BOSS5_and_BOSS6">above</a>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:101-104</code></td><td>K1</td><td>the copy of the facing bits was removed. <code>:246</code> explains why: <code>;いっとくが、全部のパターンは左向きだ</code> = “let me say it: every pattern faces left”</td></tr>
+<tr><td><code>:122</code>, <code>:392</code></td><td>K1</td><td>fall-throughs</td></tr>
+<tr><td><code>:409-410</code></td><td>K1</td><td>collision-size tweaks</td></tr>
+<tr><td><code>:454</code></td><td>K4</td><td>as in BOSS5</td></tr>
+<tr><td><code>:484</code></td><td>K1</td><td>as in BOSS5</td></tr>
+<tr><td><code>:348</code></td><td>K4</td><td>jump-table entry 3, <code>b6blk_exit</code>, is never dispatched: <code>b6blk_break</code> falls into it, and <code>r_no0</code> never reaches 6</td></tr>
+<tr><td><code>:158</code></td><td>—</td><td><code>move.w #"SW",userflag(a0) ;スイッチにスイッチ（？？）</code> = “switch to the switch (??)”. The ROM has <code>$5357</code></td></tr></tbody></table></div>
+<h2 id="BOSS7.ASM">BOSS7.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 9: Signed, Dated, and Slightly Sleep-Deprived</strong><br><strong>Signed and dated</strong></p>
+<div class="mw-collapsible-content">
+<p>Most of the tree’s dates are file timestamps (see <a href="The_Calendar.html">Chapter 7</a>). A handful were typed into the source by hand, and those are the good ones.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Where</th><th>Text</th><th>Meaning</th></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:995</code></a></td><td><code>clr.w mspeed(a0)  *3/12 naka</code></td><td>Yuji Naka, 12 March 1991: slipping off a steep slope now zeroes ground speed</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1271</code></a></td><td><code>*	move.w	#0,falltimer(a0)	*3/12 naka</code></td><td>the same day: landing no longer clears the slope-slip control lock</td></tr>
+<tr><td><a href="Module_Map.html#row-RIDECHK.ASM"><code>RIDECHK.ASM:238</code></a></td><td><code>*	addq.w	#4,d1		*4/18 naka</code></td><td>18 April 1991: the platform ride-on width is no longer padded by 4 px</td></tr>
+<tr><td><a href="Module_Map.html#row-DIRCOL.ASM"><code>DIRCOL.ASM:174</code></a></td><td><code>*n4/28	move.w	d0,d1</code></td><td>“n”, 28 April: the floor check now returns <em>both</em> sensor distances (below)</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:345-462</code></a></td><td>seven lines ending <code>;5/1 wed</code></td><td>1 May 1991, a Wednesday: the <a href="The_RAM_Map.html#row-zone_flag"><code>zone_flag</code></a> advance moved from the fly-away state to the give-up state, and Eggman’s platform collision turns off once he’s airborne</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:165</code></a></td><td><code>*91/05/15 y.naka</code></td><td>15 May 1991: the drowning-bubble wobble table doubled and its stray <code>$04</code> fixed. This is the REV01 change the disassembly gates on <code>Revision=0</code></td></tr>
+<tr><td><code>ZONE5ACT.LIB:1805</code></td><td><code>;dai2_3	９１／５／１４　中</code></td><td>14 May 1991, signed 中, presumably <em>Naka</em>. It heads the SYZ3 floating block at <code>$1F38,$0549</code> (object <code>$56</code>, subtype <code>$37</code>), which is in the disassembly’s REV01 <code>objpos/syz3 (JP1).bin</code> and absent from REV00’s. A dated REV01 layout fix. Its <code>dc.b</code> line (<code>:1807</code>) and its sibling <code>dai2_3</code> entry at <code>:1762</code> are the only space-indented lines in all six ACT files: a different editor, or a different person</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1981</code></a>, <code>:2357</code></td><td><code>*1312551355152213551355135513551655135513666135551655513555135555  by M.Yumie</code></td><td>a 64-digit string signed “M.Yumie”, above the animation table (and repeated in the old table after <code>end</code>). Not code. Meaning unknown</td></tr>
+<tr><td><a href="Module_Map.html#row-STAFF.ASM"><code>STAFF.ASM:61-323</code></a></td><td>mapping labels <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code></td><td>the credits’ staff pseudonyms, used as cell names in the sprite tool</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:7-8</code></a>, <code>:511-512</code></td><td><code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code> / <code>EEEEEE</code></td><td>“To get to the ending, search for this (six E’s)”: a grep bookmark on the <code>move.b #endingmd,gmmode</code> line</td></tr></tbody></table></div>
+<p><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#Signed_and_dated">Go to Chapter 9: Signed, Dated, and Slightly Sleep-Deprived →</a></p>
+</div>
+</div>
+<p>The six-E bookmark and the <code>;5/1 wed</code> edits.</p>
+<p>Obj85.</p>
+<p><strong>Dev markers.</strong></p>
+<ul><li><code>エンディングにいくのはここをサーチして下さい(Eが６こ) EEEEEE</code> = “To get to the ending, search for this (six E’s)” (BOSS7.ASM:7-8). The matching <code>;		EEEEEE</code> sits on the <code>move.b #endingmd,gmmode</code> line (<code>:511-512</code>).</li><li>A test HP: <code>*	move.b	#01,colicnt(a0)	;TEST</code> (<code>:146</code>).</li><li>Edits dated <strong><code>;5/1 wed</code></strong> (<code>:345</code>, <code>:366</code>, <code>:434-445</code>, <code>:462</code>). 1 May 1991 was a Wednesday.</li></ul>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:97</code></td><td>K1</td><td><code>;move.w #$25a0,scralim_right ;スクロールを止める</code> = “stop the scroll”</td></tr>
+<tr><td><code>:146</code></td><td>K1</td><td>the TEST HP</td></tr>
+<tr><td><code>:462</code></td><td>K1</td><td>the <code>zone_flag</code> advance moved from fly0 to giveup (<code>;5/1 wed</code>)</td></tr>
+<tr><td><code>:499</code></td><td>K1</td><td>a cut “Sonic looks up” at the end: <code>*	move.b	#07,mstno+actwk00	;上を見る</code> = “look up”</td></tr>
+<tr><td><code>:539</code></td><td>K1</td><td>a fall-through</td></tr>
+<tr><td><code>:684-689</code></td><td>K1</td><td>two cut damaged-Eggmobile frames, <code>bo_demo_smp2/3</code></td></tr>
+<tr><td><code>:118</code></td><td>K4?</td><td><code>bset.b #af_screen,actflg(a0)</code> sits inside the child-spawn loop and targets <code>a0</code> (the body) rather than <code>a1</code>. The disasm has the same (<code>bset #7,obRender(a0)</code>). Probably an a0/a1 slip (inference)</td></tr></tbody></table></div>
+<p>Comments:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Comment</th><th>Meaning</th></tr>
+<tr><td><code>:330</code></td><td><code>ＯＨ　ＭＹ　ＧＯＤ！！</code></td><td>the give-up state</td></tr>
+<tr><td><code>:448</code>, <code>:467</code></td><td><code>鳥になって・・・</code></td><td>“becoming a bird…” (the fly-away states)</td></tr>
+<tr><td><code>:424</code></td><td><code>;なんと戦闘までするか！</code></td><td>“what, it even fights!”: Eggman is given 1 HP after boarding the ship</td></tr>
+<tr><td><code>:671-673</code></td><td><code>ぶち壊れライト</code>, <code>ぼろぼろエンジン</code>, <code>エンジンのケツ</code></td><td>the broken-Eggmobile pieces: “busted light”, “battered engine”, “engine’s backside”</td></tr></tbody></table></div>
+<h2 id="B7ETC.ASM">B7ETC.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Final Zone: the plasma that had a timetable</strong></p>
+<div class="mw-collapsible-content">
+<p>The FZ plasma launcher (<a href="Module_Map.html#row-B7ETC.ASM"><code>B7ETC.ASM</code></a>, the disassembly’s <a href="Symbol_Cross-Reference.html#row-BossPlasma"><code>BossPlasma</code></a>) once fired at <strong>fixed positions</strong>. A commented table, <code>?positbl</code>, headed <code>;12 箇所</code> (“12 places”), lists four patterns A–D of four X positions each (<a href="Module_Map.html#row-B7ETC.ASM"><code>B7ETC.ASM:509-514</code></a>). It was replaced by a random spread, <code>muls #-79,d1</code> (<code>:491</code>), with an even older <code>lsl.w #6</code> / <code>neg.w</code> beside it (<code>:492-493</code>).</p>
+<table class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> Index arithmetic for a table that’s gone</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><pre>		add.w	index(a0),d0	;
+		andi.w	#$1e,d0		;４飛び   steps of 4
+;		lea	?positbl(pc),a2
+		adda.w	d0,a2
+		addq.w	#04,index(a0)</pre>
+<p><a href="Module_Map.html#row-B7ETC.ASM"><code>B7ETC.ASM:463-468</code></a>. The <code>lea</code> that loaded the table is commented out, but the arithmetic that indexed it still runs, and <code>a2</code> is never read again. The disassembly keeps these lines unexplained (<code>86 FZ Plasma Ball Launcher.asm:73-76</code>). The launcher’s contact damage, <code>;		move.b	#$80+11,colino(a0)</code>, was also cut (<code>:416</code>).</p></td></tr></tbody></table>
+<p><a href="Cut_Gameplay.html#Final_Zone:_the_plasma_that_had_a_timetable">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>The fixed-position table and its leftover index arithmetic (also <a href="Mysteries_Solved.html#Case_14:_the_FZ_plasma_launcher%E2%80%99s_unused_arithmetic" class="tainted-link"><span style="color:#c00000;">Case 14</span></a>).</p>
+<p>Obj84 and Obj86.</p>
+<dl class="wiki-dl"><dt><code>B7ETC.ASM:509-514</code> · K1 · <code>?positbl</code></dt><dd>A commented table, <code>?positbl: ;12 箇所</code> = “12 places”: patterns A–D × 4 X positions. It was loaded by <code>;		lea	?positbl(pc),a2</code> (<code>:466</code>).</dd><dt><code>:463-468</code> · K4</dt><dd>The index arithmetic that fed it is still assembled: <code>add.w index(a0),d0 / andi.w #$1e,d0 / adda.w d0,a2 / addq.w #4,index(a0)</code>. <code>a2</code> is never read again.</dd><dd>The disasm keeps these lines unexplained (<code>86 FZ Plasma Ball Launcher.asm:73-76</code>).</dd><dt><code>:491</code>, <code>:492-493</code> · K1</dt><dd>Replaced by a random spread (<code>muls #-79,d1</code>, <code>:491</code>). The old <code>lsl.w #6</code>/<code>neg.w</code> is at <code>:492-493</code>.</dd></dl>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:91</code></td><td>K1</td><td><code>xposi_m</code> for the pistons</td></tr>
+<tr><td><code>:116</code>, <code>:436</code></td><td>K1</td><td>fall-throughs</td></tr>
+<tr><td><code>:416</code></td><td>K1</td><td>the lamp’s contact damage, <code>;		move.b	#$80+11,colino(a0)</code>, cut</td></tr></tbody></table></div>
+<p><code>start_scroll</code> and <code>erase_scroll</code> are unused EQUs (<a href="#BOSS7_and_B7ETC">BOSS7 EQUs</a>).</p>
+<h2 id="MASIN.ASM">MASIN.ASM</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The prison capsule was a boss</strong></p>
+<div class="mw-collapsible-content">
+<p>After <a href="Module_Map.html#row-MASIN.ASM"><code>MASIN.ASM</code></a>’s <code>end</code> (<code>:283-312</code>) is <code>masincenter</code>, a <strong>hittable centre part</strong> for the prison capsule. Its height tracked its hit counter (<code>colicnt − 8</code> added to its base Y, so it shifted a pixel per hit), and being hit played <code>$AC</code>, the boss-hit sound. On the eighth hit it unlocked the right edge of the screen (<code>scralim_right = $1FBF</code>) and set <a href="The_RAM_Map.html#row-bossflag"><code>bossflag</code></a>.</p>
+<p>In the shipped code, <code>masincenter</code> is just an alias of <code>masinbomb</code>. But the init code still gives subtype 2 a collision type and eight hit points:</p>
+<pre>	cmpi.w	#2*4,d0			;userflagが２か？？   is userflag 2??
+	bne.b	?end
+	move.b	#$6,colino(a0)		;userflagが２の場合。 when userflag is 2
+	move.b	#8,colicnt(a0)</pre>
+<p><a href="Cut_Gameplay.html#The_prison_capsule_was_a_boss">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>The hittable centre, and why <code>Pri_Main</code> sets a collision type (also <a href="Mysteries_Solved.html#Case_12:_Pri_Main%E2%80%99s_collision_setup_on_subtype_2" class="tainted-link"><span style="color:#c00000;">Case 12</span></a>).</p>
+<p>Obj3E, the prison capsule.</p>
+<dl class="wiki-dl"><dt><code>:283-320</code> · K3 · <code>masincenter</code>, <code>masincenter2</code></dt><dd><code>masincenter</code> (<code>MASIN.ASM:283-312</code>) is a hittable centre part. Its Y is <code>yposi_m + colicnt - 8</code>, and <code>colicnt</code> counts down from 8, so it rises a pixel per hit. It plays <code>$ac</code> (the boss-hit sound), and on death sets <code>scralim_right</code> to <code>$1fbf</code> and <code>bossflag</code>.</dd><dd><code>masincenter2</code> (<code>:313-320</code>) played the switch animation while <code>bossflag</code> was clear.</dd><dt><code>MASIN.ASM:112-115</code> · the aliased labels</dt><dd>In the shipped code, <code>masincenter</code> and <code>masincenter2</code> are bare labels (<code>:112-113</code>) aliased to <code>masinbomb</code>.</dd><dt><code>MASIN.ASM:60-63</code> · K4</dt><dd>Init still gives subtype 2 <code>colino $6</code> and <code>colicnt 8</code>: the leftover HP and collision.</dd><dd>The disasm has that collision setup with no explanation (<code>3E Prison Capsule.asm</code>, <code>Pri_Main</code> <code>.not02</code>, and three identical <code>Pri_Explosion</code> index entries).</dd></dl>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Kind</th><th>What</th></tr>
+<tr><td><code>:203-205</code></td><td>K1</td><td>the clear used to wait on <code>pattim</code> and set <code>clearflag</code>; now it calls <code>goleset</code> at once</td></tr>
+<tr><td><code>:240</code></td><td>K1</td><td><code>*	dc.b	$00,$07,$20,$6d,$d0</code>: the machine body once had the M06 piece (tile <code>$6d</code>) at x−48</td></tr></tbody></table></div>
+<p>Comments:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Comment</th><th>Meaning</th></tr>
+<tr><td><code>:77</code>, <code>:96</code></td><td><code>;恐らく、いい加減な値が入っている。</code></td><td>“probably holds some sloppy value”, about reusing <code>r_no1</code> as the ride flag</td></tr>
+<tr><td><code>:167</code></td><td><code>;（ウサギは１羽２羽です。念のため。）</code></td><td>“(rabbits are counted ‘ichi-wa, ni-wa’ [the bird counter], just in case)”, a counter-word joke on the comment “one every 8 ints”</td></tr></tbody></table></div>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

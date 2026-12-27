@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Table Image — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link active">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/The_Table_Image.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading tainted-page-title">The Table Image</h1>
+      <div class="page-meta"><span class="badge-tainted">1 false claim · 1 header</span></div>
+    </div>
+    <p><em>Appendix F</em><br><em>TBL.ASM, byte by byte</em></p>
+<p><code>TBL.ASM</code> builds the table image at <code>$62900</code>: collision, the special-stage layouts, the animated level art, the level layouts and the giant-ring art. This page maps every label in it, then walks the six include files one by one, then checks <code>TBL.EQU</code> against the ROM.</p>
+<p>Line numbers are original-tree lines (the UTF-8 copies keep them). Under a file’s heading, <code>:n</code> is a line of that file, and <code>SCDTBL:4</code> is short for <code>SCDTBL.LIB:4</code>.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>TBL and ACTTBL: two images that rebuild byte for byte</strong></p>
+<div class="mw-collapsible-content">
+<p><code>TBL.ASM</code> (<code>org $62900</code>) holds collision, the special-stage layouts, the animated level art, the level layouts and the giant-ring art. <code>ACTTBL.ASM</code> (<code>$6B000</code>) holds all object placement. Both are built as images of their own (<a href="Five_Images__One_Cartridge.html">Chapter 6</a>).</p>
+<p>Assembled from the source with a small data assembler, <strong>both reproduce REV01 byte for byte</strong>, provided every label is aligned to an even address. That’s how x68k behaves, and it’s what the disassembly’s <code>even</code> directives stand in for.</p>
+<table class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The alignment rule</th></tr>
+<tr><td style="padding:0 1.2em .4em;">The throwaway assembler handled <code>dc.b/w/l</code>, <code>equ</code>, <code>include</code>, <code>comment @…@</code> and labels. <code>TBL</code> came out as 34,340 bytes at <code>$62900-$6AF23</code> and <code>ACTTBL</code> as 25,428 bytes at <code>$6B000-$71353</code>, with 0 mismatches against REV01, but only once labels were word-aligned. Example: <a href="#row-rotmaptbl5"><code>rotmaptbl5</code></a> (<code>SPRSCR.LIB:341</code>) follows an odd-length table and lands on <code>$667A4</code>, and the ROM has a <code>00</code> pad byte in front of it.</td></tr></tbody></table>
+<p><a href="The_Dictionary.html#TBL_and_ACTTBL:_two_images_that_rebuild_byte_for_byte">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>What the data files add, in brief. This page has the per-label detail.</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#The_reassembly">The reassembly</a></li><li style="margin-left:0.0em"><a href="#TBL.ASM:_the_map">TBL.ASM: the map</a></li><li style="margin-left:0.0em"><a href="#SCDTBL.LIB:_angles_and_collision_arrays">SCDTBL.LIB: angles and collision arrays</a></li><li style="margin-left:1.1em"><a href="#The_older_angle_map">The older angle map</a></li><li style="margin-left:1.1em"><a href="#The_1-bpp_master_and_its_converter">The 1-bpp master and its converter</a></li><li style="margin-left:1.1em"><a href="#The_active_arrays">The active arrays</a></li><li style="margin-left:0.0em"><a href="#ZONESCD.LIB:_block_%E2%86%92_collision_index">ZONESCD.LIB: block → collision index</a></li><li style="margin-left:0.0em"><a href="#SPRSCR.LIB:_special-stage_layouts">SPRSCR.LIB: special-stage layouts</a></li><li style="margin-left:1.1em"><a href="#The_cut_layouts">The cut layouts</a></li><li style="margin-left:1.1em"><a href="#The_36%C3%9736_layout_as_text">The 36×36 layout as text</a></li><li style="margin-left:1.1em"><a href="#The_64%C3%9764_test_field_as_text">The 64×64 test field as text</a></li><li style="margin-left:0.0em"><a href="#EFECTTBL.LIB:_animated_level_art">EFECTTBL.LIB: animated level art</a></li><li style="margin-left:0.0em"><a href="#MAPTBL.LIB:_level_layouts" class="tainted-toc">MAPTBL.LIB: level layouts</a></li><li style="margin-left:1.1em"><a href="#Dimensions">Dimensions</a></li><li style="margin-left:1.1em"><a href="#Commented-out_layout_data">Commented-out layout data</a></li><li style="margin-left:1.1em"><a href="#The_ending%E2%80%99s_missing_third_row">The ending’s missing third row</a></li><li style="margin-left:1.1em"><a href="#Fingerprints">Fingerprints</a></li><li style="margin-left:0.0em"><a href="#RINGCG.LIB:_giant_ring_art">RINGCG.LIB: giant ring art</a></li><li style="margin-left:0.0em"><a href="#TBL.EQU">TBL.EQU</a></li></ul></nav>
+<h2 id="The_reassembly">The reassembly</h2>
+<p>A small 2500AD-syntax data assembler was written for the job: a throwaway script that handles <code>dc.b/w/l</code>, <code>equ</code>, <code>include</code>, <code>comment @…@</code> and labels. It was run on both table images.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Image</th><th><code>org</code></th><th>Bytes</th><th>Range</th><th>Mismatches against REV01</th></tr>
+<tr><td><code>TBL.ASM</code></td><td><code>$62900</code></td><td>34,340</td><td><code>$62900-$6AF23</code></td><td>0</td></tr>
+<tr><td><code>ACTTBL.ASM</code></td><td><code>$6B000</code></td><td>25,428</td><td><code>$6B000-$71353</code></td><td>0</td></tr></tbody></table></div>
+<p>Both reproduce the REV01 build <strong>byte for byte</strong>, but only if <strong>every label is aligned to an even address</strong>. So that is how x68k behaves.</p>
+<p>Example: <code>rotmaptbl5</code> (<code>SPRSCR.LIB:341</code>) follows an odd-length table and lands on <code>$667A4</code>. The ROM has a <code>00</code> pad byte in front of it. The disassembly reproduces these pads with <code>even</code>.</p>
+<h2 id="TBL.ASM:_the_map">TBL.ASM: the map</h2>
+<p><code>TBL.ASM</code> is 9 lines: <code>org $62900</code>, then an <code>include</code> each for SCDTBL, ZONESCD, SPRSCR, EFECTTBL, MAPTBL and RINGCG.</p>
+<p>It’s built by AL.BAT’s <code>:tbl</code> target (<code>AL.BAT:43-50</code>):</p>
+<pre>x68k -q tbl
+l68 -c tbl -s
+cf -eb tbl.sym tbl.equ</pre>
+<p>Then <code>data\data.asm</code> (not in the tree) is assembled and the main program re-linked (<a href="The_Workbench.html#AL.BAT:_a_1989_batch_file_runs_the_show">AL.BAT</a>).</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Label</th><th>Address</th><th>Size</th><th>Disassembly label / file</th><th>Content</th></tr>
+<tr id="row-scddirtbl"><td><code>SCDTBL:4</code></td><td><code>scddirtbl</code><sup><a href="Foot_Collision.html#ref-scddirtbl">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-scddirtbl">19</a></sup></td><td><code>$62900</code></td><td><code>$100</code></td><td><code>AngleMap</code> / <code>collide/Angle Map.bin</code></td><td>angle per collision tile</td></tr>
+<tr id="row-scdtbl"><td><code>SCDTBL:78</code></td><td><code>scdtbl</code><sup><a href="The_Workbench.html#ref-scdtbl">4</a></sup><sup><a href="Foot_Collision.html#ref-scdtbl">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-scdtbl">19</a></sup></td><td><code>$62A00</code></td><td>(alias)</td><td><code>CollArray1</code></td><td>label of the commented bitmap; now aliases <code>scdtblwk</code></td></tr>
+<tr id="row-scdtblwk"><td><code>SCDTBL:598</code></td><td><code>scdtblwk</code><sup><a href="The_Workbench.html#ref-scdtblwk">4</a></sup><sup><a href="Foot_Collision.html#ref-scdtblwk">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-CollArray1">19</a></sup></td><td><code>$62A00</code></td><td><code>$1000</code></td><td><code>CollArray1</code> / <code>Collision Array (Normal).bin</code></td><td>heights</td></tr>
+<tr id="row-scdtblwk2"><td><code>SCDTBL:872</code></td><td><code>scdtblwk2</code><sup><a href="Foot_Collision.html#ref-scdtblwk2">17</a></sup></td><td><code>$63A00</code></td><td><code>$1000</code></td><td><code>CollArray2</code> / <code>Collision Array (Rotated).bin</code></td><td>widths</td></tr>
+<tr id="row-zone1scd"><td><code>ZONESCD:4</code></td><td><code>zone1scd</code><sup><a href="Foot_Collision.html#ref-zone1scd">17</a></sup></td><td><code>$64A00</code></td><td><code>$19A</code></td><td><code>Col_GHZ</code> / <code>collide/GHZ.bin</code></td><td>block → collision tile</td></tr>
+<tr><td><code>ZONESCD:52</code></td><td><code>zone2scd</code></td><td><code>$64B9A</code></td><td><code>$C8</code></td><td><code>Col_LZ</code></td><td></td></tr>
+<tr><td><code>ZONESCD:76</code></td><td><code>zone3scd</code></td><td><code>$64C62</code></td><td><code>$190</code></td><td><code>Col_MZ</code></td><td></td></tr>
+<tr><td><code>ZONESCD:122</code></td><td><code>zone4scd</code></td><td><code>$64DF2</code></td><td><code>$1F4</code></td><td><code>Col_SLZ</code></td><td></td></tr>
+<tr><td><code>ZONESCD:179</code></td><td><code>zone5scd</code></td><td><code>$64FE6</code></td><td><code>$1F4</code></td><td><code>Col_SYZ</code></td><td></td></tr>
+<tr id="row-zone6scd"><td><code>ZONESCD:236</code></td><td><code>zone6scd</code><sup><a href="Foot_Collision.html#ref-zone6scd">17</a></sup></td><td><code>$651DA</code></td><td><code>$258</code></td><td><code>Col_SBZ</code></td><td></td></tr>
+<tr id="row-rotmaptbl0"><td><code>SPRSCR:4</code></td><td><code>rotmaptbl0</code><sup><a href="Never_Linked.html#ref-rotmaptbl0">11</a></sup></td><td><code>$65432</code></td><td><code>$27A</code></td><td><code>SS_1</code> / <code>sslayout/*.eni</code></td><td>Enigma-compressed SS layout</td></tr>
+<tr><td><code>SPRSCR:49</code></td><td><code>rotmaptbl1</code></td><td><code>$656AC</code></td><td><code>$412</code></td><td><code>SS_2</code></td><td></td></tr>
+<tr><td><code>SPRSCR:119</code></td><td><code>rotmaptbl2</code></td><td><code>$65ABE</code></td><td><code>$35C</code></td><td><code>SS_3</code></td><td></td></tr>
+<tr><td><code>SPRSCR:178</code></td><td><code>rotmaptbl3</code></td><td><code>$65E1A</code></td><td><code>$4DA</code></td><td><code>SS_4</code></td><td></td></tr>
+<tr><td><code>SPRSCR:261</code></td><td><code>rotmaptbl4</code></td><td><code>$662F4</code></td><td><code>$4B0</code></td><td><code>SS_5</code> (REV01 = <code>5 (JP1)</code>)</td><td></td></tr>
+<tr id="row-rotmaptbl5"><td><code>SPRSCR:341</code></td><td><code>rotmaptbl5</code><sup><a href="Never_Linked.html#ref-rotmaptbl5">11</a></sup><sup><a href="The_Dictionary.html#ref-rotmaptbl5">18</a></sup></td><td><code>$667A4</code></td><td><code>$2F2</code></td><td><code>SS_6</code> (REV01 = <code>6 (JP1)</code>)</td><td></td></tr>
+<tr><td><code>EFECTTBL:4</code></td><td><code>takicg</code></td><td><code>$66A96</code></td><td><code>$200</code></td><td><code>Art_GhzWater</code></td><td>taki = waterfall</td></tr>
+<tr><td><code>EFECTTBL:40</code></td><td><code>himawaricg</code></td><td><code>$66C96</code></td><td><code>$400</code></td><td><code>Art_GhzFlower1</code></td><td>himawari = sunflower</td></tr>
+<tr><td><code>EFECTTBL:106</code></td><td><code>hanacg</code></td><td><code>$67096</code></td><td><code>$480</code></td><td><code>Art_GhzFlower2</code></td><td>hana = flower</td></tr>
+<tr><td><code>EFECTTBL:180</code></td><td><code>yogancg1</code></td><td><code>$67516</code></td><td><code>$300</code></td><td><code>Art_MzLava1</code></td><td>yogan = lava (surface)</td></tr>
+<tr><td><code>EFECTTBL:232</code></td><td><code>yogancg2</code></td><td><code>$67816</code></td><td><code>$600</code></td><td><code>Art_MzLava2</code></td><td>lava</td></tr>
+<tr><td><code>EFECTTBL:546</code></td><td><code>efirecg</code></td><td><code>$67E16</code></td><td><code>$300</code></td><td><code>Art_MzTorch</code></td><td>“e-fire” (BG torch)</td></tr>
+<tr><td><code>EFECTTBL:596</code></td><td><code>bomcg</code></td><td><code>$68116</code></td><td><code>$A80</code></td><td><code>Art_SbzSmoke</code></td><td>“bom” (SBZ BG smoke)</td></tr>
+<tr id="row-zonemaptbl"><td><code>MAPTBL:5</code></td><td><code>zonemaptbl</code><sup><a href="Cut_Engine_Features.html#ref-Level_Index" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-zonemaptbl">19</a></sup></td><td><code>$68B96</code></td><td><code>$C0</code></td><td><code>Level_Index</code></td><td>layout index</td></tr>
+<tr><td><code>MAPTBL</code></td><td><code>zone1_1a</code> … <code>zone7_4z</code></td><td><code>$68C3E…</code></td><td></td><td><code>Level_*</code> / <code>levels/*.bin</code>, <code>byte_6xxxx</code></td><td>layouts</td></tr>
+<tr><td><code>RINGCG:3</code></td><td><code>bigringcg</code></td><td><code>$6A2E4</code></td><td><code>$C40</code></td><td><code>Art_BigRing</code> / <code>artunc/Giant Ring.bin</code></td><td>giant ring art</td></tr></tbody></table></div>
+<p>The six <code>zoneNscd</code> are in internal zone order: <strong>GHZ, LZ, MZ, SLZ, SYZ, SBZ</strong> (zone4 = SLZ, zone5 = SYZ). That matches <code>id_*</code> in <code>Constants.asm</code>.</p>
+<p>The block after <code>bigringcg</code>, up to <code>$6B000</code>, is not part of <code>TBL.S28</code>. The disassembly has it as <code>align $100</code>, “$DC bytes of padding for rev01”.</p>
+<h2 id="SCDTBL.LIB:_angles_and_collision_arrays">SCDTBL.LIB: angles and collision arrays</h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 17: Foot Collision</strong><br><strong>2. The collision arrays used to be generated at boot</strong></p>
+<div class="mw-collapsible-content">
+<p><a href="Symbol_Cross-Reference.html#row-scdcnv"><code>scdcnv</code></a> is <a href="Symbol_Cross-Reference.html#row-scdcnv"><code>ConvertCollisionArray</code></a>, which ships as <code>rts</code> followed by the converter. The original shows how it got that way (<a href="Module_Map.html#row-FCOL.ASM"><code>FCOL.ASM:691-715</code></a>):</p>
+<pre>scdcnv:
+*	nop
+	rts
+	lea	scdtbl,a1
+	lea	scdtblwk,a2
+	...
+*	rts
+scdcnv2:</pre>
+<p>The <code>*	nop</code> is the line the <code>rts</code> replaced, and the <code>*	rts</code> at the end of stage 1 is an older stopping point. <code>scdcnv2</code> (stage 2, “count solid pixels per column”) is a label of its own in the original. The disassembly folds it into <code>.convertArray</code>.</p>
+<p><a href="Foot_Collision.html#2._The_collision_arrays_used_to_be_generated_at_boot">Go to Chapter 17: Foot Collision →</a></p>
+</div>
+</div>
+<p>The converter, the old RAM homes and the byte-for-byte check (4096/4096 bytes in each array).</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>What</th><th>Note</th></tr>
+<tr><td><code>:2</code></td><td><code>.public</code></td><td><code>scdtbl</code> stays public, so <code>FCOL.ASM:694</code>/<code>:719</code> still assemble against it</td></tr>
+<tr><td><code>:4-39</code></td><td>active angle map <code>scddirtbl</code></td><td><code>dc.b</code>, 8 per line, lower-case, each line commented with its index (<code>;$00</code>, <code>;$08</code> …): hand-maintained</td></tr>
+<tr><td><code>:41-76</code></td><td>older angle map (<code>comment @</code>)</td><td>same layout; 76 of 256 entries differ; not in the ROM</td></tr>
+<tr><td><code>:78</code></td><td><code>scdtbl</code> label</td><td>now resolves to the same address as <code>scdtblwk</code></td></tr>
+<tr><td><code>:79-596</code></td><td>old 1-bpp collision master (<code>comment @</code>)</td><td>preceded by <code>* scroll colition data table</code></td></tr>
+<tr><td><code>:594-595</code></td><td>old RAM EQUs, inside the comment</td><td><code>scdtblwk equ $ff8000 *ram80+$000&#32;;$2000</code>, <code>scdtblwk2 equ $ffa000 *rama0+$000&#32;;$2000</code></td></tr>
+<tr><td><code>:597</code></td><td><code>*	end</code></td><td></td></tr>
+<tr><td><code>:598</code></td><td><code>scdtblwk:</code></td><td>the height array</td></tr>
+<tr><td><code>:872</code></td><td><code>scdtblwk2:</code></td><td>the rotated (width) array</td></tr></tbody></table></div>
+<h3 id="The_older_angle_map">The older angle map</h3>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 17: Foot Collision</strong><br><strong>3. An older angle map</strong></p>
+<div class="mw-collapsible-content">
+<p><code>SCDTBL.LIB:41-76</code> keeps a second, commented-out <a href="#row-scddirtbl"><code>scddirtbl</code></a> beside the live one. 76 of its 256 entries differ. The old map leaves blocks <code>$02-$07</code>, <code>$0C</code>, <code>$E2-$F6</code> and <code>$FB-$FE</code> at angle <code>$00</code>, and has <code>$FF</code> (the “flat, use the quadrant” marker) at <code>$40-$44</code>, <code>$56</code> and <code>$5C-$5F</code>. The live map gives those blocks real slopes, so the old map predates those block shapes. The shipped angle map is byte-identical to the disassembly’s <a href="#row-scddirtbl"><code>collide/Angle Map.bin</code></a>.</p>
+<p><a href="Foot_Collision.html#3._An_older_angle_map">Go to Chapter 17: Foot Collision →</a></p>
+</div>
+</div>
+<p>In the old table, tiles <code>$02-$07</code>, <code>$0C</code> and <strong><code>$E2-$FE</code> are 0</strong> (no angle), and <code>$40-$44</code>, <code>$56</code> and <code>$5C-$5F</code> are <code>$FF</code>.</p>
+<p>So the tile set later grew past <code>$E1</code>, and several tiles were re-angled.</p>
+<h3 id="The_1-bpp_master_and_its_converter">The 1-bpp master and its converter</h3>
+<p>The master <code>scdtbl</code> is 256 tiles × 16 <code>dc.w</code>. Each word is one column, bit 0 = the bottom pixel.</p>
+<dl class="wiki-dl"><dt><code>FCOL.ASM:690</code></dt><dd><code>;　ｓｃｄを９０度回転させたデータの作成</code>, “make the scd data rotated by 90°”, heads <code>scdcnv</code>.</dd><dt><code>FCOL.ASM:691-714</code> · <code>scdcnv</code></dt><dd>Rotates each tile into <code>scdtblwk</code>.</dd><dt><code>FCOL.ASM:715</code> onward · <code>scdcnv2</code> / <code>scdcnv2sub</code></dt><dd>Count the set bits per word. Words with bit 15 set count downward, as negative. <code>$FFFF</code> → <code>$10</code>.</dd></dl>
+<p>Run through that algorithm, this data gives <code>CollArray1</code> and <code>CollArray2</code> exactly.</p>
+<h3 id="The_active_arrays">The active arrays</h3>
+<p><code>scdtblwk:</code> and <code>scdtblwk2:</code> (<code>:598</code>, <code>:872</code>) are <code>dc.w</code> of byte pairs in UPPER-case hex (<code>$FEFE,$FEFE…</code>). They run 16 words a line, with a blank line every 16 lines: a hex dump of the converter’s output.</p>
+<h2 id="ZONESCD.LIB:_block_→_collision_index">ZONESCD.LIB: block → collision index</h2>
+<p>The header is SCDTBL-style: <code>.public zone1scd…zone6scd</code>, then a comment line.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> ZONESCD.LIB:3</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><p><code>;ブロックナンバーに対するｓｃｄナンバーテーブル</code></p>
+<p>“Table of scd [collision] numbers per block number.”</p></td></tr></tbody></table>
+<p>Each zone starts <code>;blockcol	;$300: block coltion</code>. That’s an older label, <code>blockcol</code>, sized for <code>$300</code> = 768 blocks. Compare <code>blockwk&#32;;$1800: block map work (768 block max)</code> (<code>EQU.LIB:416</code>).</p>
+<p>The data runs 10 bytes per line, with a <strong>decimal</strong> index every 100 (<code>;000</code>, <code>;100</code> …). That matches neither the hex dumps nor the 16-wide MAPTBL style. It was probably hand-typed from a block list (inference).</p>
+<p>zone6 (SBZ) has an UPPER-case run, indices ~454-536 (<code>ZONESCD:287-296</code>), inside lower-case data: entries added later, by a different method.</p>
+<p>There is no commented-out data.</p>
+<h2 id="SPRSCR.LIB:_special-stage_layouts">SPRSCR.LIB: special-stage layouts</h2>
+<p><code>rotmaptbl0..5</code> (“rot(ating) map table”) are <code>dc.b $0b,$0f / dc.w / dc.w / dc.b …</code>: the Enigma header (inline-bit count, flag mask, incremental word, literal word), then the bitstream. They run 16 bytes a line in lower-case hex: a mechanical dump of compressed files.</p>
+<p>SPRSCR.ASM (the special stage) uses them. Its RAM names share the “rot/scr” vocabulary:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Disassembly</th></tr>
+<tr><td><code>scractwk</code></td><td><code>v_ssblocktypes</code></td></tr>
+<tr><td><code>scrcntwk</code></td><td><code>v_ssitembuffer</code></td></tr>
+<tr><td><code>rotdir</code><sup><a href="Never_Linked.html#ref-rotdir">11</a></sup></td><td><code>v_ssangle</code></td></tr>
+<tr><td><code>rotspd</code><sup><a href="Never_Linked.html#ref-rotspd">11</a></sup></td><td><code>v_ssrotate</code></td></tr></tbody></table></div>
+<h3 id="The_cut_layouts">The cut layouts</h3>
+<p>Both sit in one <code>comment @</code> block, <code>:394-637</code>.</p>
+<dl class="wiki-dl"><dt><code>:395-503</code> · <code>*	.public	rotmaptbl</code> / <code>rotmaptbl:</code></dt><dd><strong>36×36 bytes, uncompressed, decimal</strong>, as two 18-value lines per row.</dd><dd>Values 1-22, in a numbering unlike the final one. The final layouts use <code>$25+</code> for bumpers, GOAL, 1UP, emeralds and so on.</dd><dd><code>5,6,7,8</code>, and <code>9,10,11,12</code> / <code>13,14,15,16</code>, appear as runs (colour-cycled wall pieces? inference). <code>17</code> forms 3×3 and 5×5 squares.</dd><dt><code>:505-636</code> · <code>.public rotmaptbl</code> / <code>rotmaptbl:</code></dt><dd><strong>64×64</strong> bytes of <code>0/1</code>, with a 1-0-1 border: a test field.</dd><dd>Its <code>.public</code> is not starred, so this one was once live.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 13: Cut Engine Features</strong><br><strong>The special stage</strong></p>
+<div class="mw-collapsible-content">
+<p><code>SPRSCR.LIB:394-637</code> keeps <strong>two cut special-stage layouts</strong> in a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block:</p>
+<ul><li>an early <strong>36×36</strong> layout written in <strong>decimal</strong>, with a block numbering of its own. The shipped layouts are 64×64 grids, with mazes up to 58 cells across;</li><li>a <strong>64×64</strong> field of 0s and 1s: a test pattern the size of a shipped layout.</li></ul>
+<figure class="wiki-figure"><a href="https://files.hiddenpalace.org/1/1b/Sonic_Source_Code_Notes_ss_early_layout.svg" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/1/1b/Sonic_Source_Code_Notes_ss_early_layout.svg" alt="A 36 by 36 grid with coloured runs of walls, two 2 by 2 red blocks and a red square ring" loading="lazy"></a><figcaption><strong>The early 36×36 layout, as a schematic.</strong> Its numbers don't match the final block set, so it's drawn one colour per value, not with guessed art. The runs that step 5-6-7-8 (and 9–12, 13–16) are shaded within one hue. What each value meant isn't recorded. <code>SPRSCR.LIB:396-503</code>.</figcaption></figure>
+<p><a href="Cut_Engine_Features.html#The_special_stage" class="tainted-link"><span style="color:#c00000;">Go to Chapter 13: Cut Engine Features →</span></a></p>
+</div>
+</div>
+<p>Below: both layouts as pictures (click to zoom), then as text.</p>
+<figure class="wiki-figure"><a href="https://files.hiddenpalace.org/1/1b/Sonic_Source_Code_Notes_ss_early_layout.svg" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/1/1b/Sonic_Source_Code_Notes_ss_early_layout.svg" alt="The early 36 by 36 layout as a coloured schematic, one colour per value" loading="lazy"></a><figcaption><strong>The early 36×36 layout</strong>, one colour per value. Its numbering predates the final block set, so no block art is guessed.</figcaption></figure>
+<figure class="wiki-figure"><a href="https://files.hiddenpalace.org/0/0a/Sonic_Source_Code_Notes_ss_test_field.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/0/0a/Sonic_Source_Code_Notes_ss_test_field.png" alt="The 64 by 64 test field drawn with the shipped blue wall block" loading="lazy"></a><figcaption><strong>The 64×64 test field</strong>, drawn with the shipped special-stage block art at angle 0. Value 1 is shown as the shipped blue wall block.</figcaption></figure>
+<h3 id="The_36×36_layout_as_text">The 36×36 layout as text</h3>
+<p><code>SPRSCR.LIB:396-503</code>. The decimal values are shown in base 36: <code>.</code> = 0, <code>A</code> = 10 … <code>M</code> = 22.</p>
+<pre>.........5678.......................
+........8....5678...................
+........7........5.........7856.....
+........6HH..HH..6........6....7....
+5678....5HH..HH..7........5....8....
+J...5678.........8....5678.....5....
+J.................5678.........6....
+J...HHH.......................7.....
+1...HHH...1111................8.....
+1...HHH..4....1111............5.....
+1........4........1...........6.....
+1........4........1............78...
+.L1M1....4.........1111..........5..
+.....4I4I........................6..
+....D............................7..
+....E............................8..
+....F..............2222.........2...
+....G...HHHHH...222....2........2...
+...D....H...H..........2........2...
+...E....H.4.H..........2....2222....
+...F....H...H...........2222...K....
+...G....HHHHH..................K....
+....DEFG.......................K....
+........3......9...............K....
+........3......A....BC9A.......K....
+........3.......BC9A....B......K....
+........3...............C......K....
+.......3................9ABC...K....
+.......3................3...9ABC....
+.......3...............3............
+.......3....333........3............
+........3333...3.......3............
+...............3.......3............
+...............3....333.............
+................3333................
+....................................</pre>
+<p>Values used (0 is the empty cell):</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Value</th><th>Shown as</th><th>Cells</th></tr>
+<tr><td>1</td><td><code>1</code></td><td>20</td></tr>
+<tr><td>2</td><td><code>2</code></td><td>21</td></tr>
+<tr><td>3</td><td><code>3</code></td><td>30</td></tr>
+<tr><td>4</td><td><code>4</code></td><td>7</td></tr>
+<tr><td>5, 6, 7, 8</td><td><code>5</code> <code>6</code> <code>7</code> <code>8</code></td><td>13 each</td></tr>
+<tr><td>9, 10, 11, 12</td><td><code>9</code> <code>A</code> <code>B</code> <code>C</code></td><td>5 each</td></tr>
+<tr><td>13, 14, 15, 16</td><td><code>D</code> <code>E</code> <code>F</code> <code>G</code></td><td>3 each</td></tr>
+<tr><td>17</td><td><code>H</code></td><td>33</td></tr>
+<tr><td>18</td><td><code>I</code></td><td>2</td></tr>
+<tr><td>19</td><td><code>J</code></td><td>3</td></tr>
+<tr><td>20</td><td><code>K</code></td><td>8</td></tr>
+<tr><td>21</td><td><code>L</code></td><td>1</td></tr>
+<tr><td>22</td><td><code>M</code></td><td>1</td></tr></tbody></table></div>
+<h3 id="The_64×64_test_field_as_text">The 64×64 test field as text</h3>
+<p><code>SPRSCR.LIB:507-636</code>. <code>#</code> = 1.</p>
+<pre>.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#
+#.......#.......#.....#........#........#...................#...
+........#.......#.....#........#........#......#.#..........#..#
+#.....###..#.#........###.#...##.#.#.....###...#....#.......#...
+......#............#......#..............#.....#....#..#.###...#
+#...###....#.#............##...#......#.......#....##...........
+.........#.#.#.#.#.#..##...#...##..####......#.................#
+#........#............##...#....#.....##....##.....#.#.#.#......
+...##....#....#....####....##......#..............#............#
+#...#..##.....#..............#.....#...###.......#..........###.
+....#.#......................##.###.......#..#.##.......#......#
+####..#.......###.....###.................#.##.#.....#..##......
+.......###.#.#...##..#..##....#..#...#.#.......#....#....#.....#
+#........#...........#...#.##....#.............#...#......#.....
+.........#.#......#...........#......#.#.......###.#.##...#...##
+#.............##..#..............#......####..........##..#.....
+....###...........#......#.#.##..##.......#.#..............#...#
+#...#..##.#...#...#.###..#........##......#..#...#..........###.
+....#.....#...........#............#.###.....#...#.####........#
+#..#......##..#....................#......#...###.......#.......
+...........#..........#.##.##.##...#..#.................#.##...#
+#.....#.......#................#...#..#..##.............#.......
+......#....#.............#.#......................####..#..#...#
+#.###.#....##.#.#.###.........##......#...##.........#......##..
+......##..........#.#....#.#....####...#......#.#.#..#.......###
+#......#..........#.#............#.....#..............#.........
+.......#............###......................##........#.......#
+#.....##.#.#.#.#.........#...#......##.##...#...........#.......
+.....#.........#.......#.#.###.#........#..#........#.......####
+#..###.........##....##..#.....##.##....#..#.....#......#.......
+..........#.#....#.................#.....##......####..........#
+#................#.................#....................#...#...
+......##..#.#....##.#.#.#.#.#......#................#......##..#
+####...#..............#......##.........................####....
+...#...#..#.#.........#...........##........#....##.#..........#
+#..##..#...........#..#..#.......##....###..#..###..............
+...................#.....#.......#....#.....#..#....#.##....####
+#......##.#........#.....#.##..#.#.#..#..#..#..#.......#........
+......#...#.....##.#.#.###...#.....#..#........#.........#.....#
+#..###.....##.##.......#.....#......##...#..####..#......###....
+.....#........#......................................##....#..##
+#.......#.....#..........................#...........##..#..#...
+.#......#...........#....................###......#......#.....#
+#...#.#.##...###....#..#..........................#......#......
+....#....#..#..#...#...##....##....##......##.#...#.#.#.##..#..#
+#...#.......#...#..#.....#..#..#..#..#..#.....#.....#.......#...
+.....#............#......#..#..#..#..#..#..#..#.....#.......#..#
+#.##.####........#......##..#..#..#..#..#......##..##......#....
+........#..###...#......#.##....##....##...#....#........##....#
+#.......#..#.........#..#.......................#......##.......
+...........#....##...#..##................##....###.##.#.......#
+##..##.....#.##......##...#...........#####..........#.......##.
+.....#..####...............#..........#..............#.....##..#
+#....#.....................#..........#...................#.....
+..#..#...........###......##.....####.#...#......#.###...#.....#
+#....###........#........#................#..#..#....#..........
+..#.........####........#.....#..#........#...###....#.........#
+#......................#............###..#............##........
+...#......###.......###.......#..#..#...........#..............#
+#..###...#..#..........#.............#...#..#..##..#........#...
+...#....#...#...........###...#..#....#.....###....##.......####
+#.......#..........#......#...#..........#...........#..........
+......#.#..........#......#...#..........#...........#.........#
+#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.</pre>
+<h2 id="EFECTTBL.LIB:_animated_level_art">EFECTTBL.LIB: animated level art</h2>
+<p>The tiles are <code>dc.w</code> data, 8 words a line, with a blank line between tiles. The hex is lower-case, so this is a different converter from the upper-case dumps.</p>
+<p><code>takicg</code> opens with a tile-order note (<code>EFECTTBL:5-6</code>), the 2-row cell arrangement of the waterfall frames:</p>
+<pre>;	00 01 04 05	08 09 0c 0d
+;	02 03 06 07	0a 0b 0e 0f</pre>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 13: Cut Engine Features</strong><br><strong>Scrolling, deformation and level art</strong></p>
+<div class="mw-collapsible-content">
+<ul><li><strong>LZ’s ripple once covered the whole screen.</strong> The old <a href="Symbol_Cross-Reference.html#row-Deform_LZ"><code>Deform_LZ</code></a> (<a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:518-538</code></a>, in a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block) applies the wobble table to every line with no water-line test. The shipped ripple starts at <a href="The_RAM_Map.html#row-waterposi"><code>waterposi</code></a>.</li><li><strong>The camera had no dead zone.</strong> <a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:954</code></a> and <code>:962-964</code> keep the original horizontal follow: subtract 160 (<code>$A0</code>) and scroll by whatever’s left, keeping Sonic dead centre. The shipped camera lets him drift between 144 and 160 pixels, and a trailing comment (<code>*$20</code>) shows that window was once twice as wide.</li><li><strong>MZ had a “UFO” animation.</strong> <a href="Module_Map.html#row-EFECT.ASM"><code>EFECT.ASM:148-163</code></a> (in a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block) cycled 48 tiles of <code>ufocg</code> (<code>EFECTTBL.LIB:447-545</code>, not in the ROM) in five frames, driven by <a href="The_RAM_Map.html#row-bakyuracnt"><code>bakyuracnt</code></a>. Its timer is the one the shipped MZ torch uses, the disassembly’s <a href="The_RAM_Map.html#row-v_lani2_time"><code>v_lani2_time</code></a>. A second, different 48-tile lava block (<code>EFECTTBL.LIB:335-445</code>) didn’t ship either.</li></ul>
+<p><a href="Cut_Engine_Features.html#Scrolling%2C_deformation_and_level_art" class="tainted-link"><span style="color:#c00000;">Go to Chapter 13: Cut Engine Features →</span></a></p>
+</div>
+</div>
+<p>The MZ “UFO” animation that used <code>ufocg</code>.</p>
+<p>Cut data, both in <code>comment @</code> blocks and neither in the ROM:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>What</th><th>Note</th></tr>
+<tr><td><code>:335-445</code></td><td><strong>another 48 tiles (<code>$600</code>) of lava</strong>, directly after <code>yogancg2</code>’s 48 tiles</td><td>same palette range (<code>$4-$7</code>), different pixels: an alternative or older lava animation (inference)</td></tr>
+<tr><td><code>:447-545</code></td><td><strong><code>ufocg:</code></strong>, 48 tiles (<code>$600</code>)</td><td>colours <code>$1,$8-$F</code>: UFO graphics placed among the MZ animated art (inference: the UFOs of the MZ background, removed before release)</td></tr></tbody></table></div>
+<h2 id="MAPTBL.LIB:_level_layouts" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">MAPTBL.LIB: level layouts</span></h2>
+<p><code>zonemaptbl</code> (<code>:5-38</code>) is 7 zones × 4 acts × three words, <code>a</code>, <code>b</code> and <code>z</code>: <code>dc.w zone1_1a-zonemaptbl,…</code>.</p>
+<p>Each layout is <code>dc.b W-1,H-1 ;h & v</code>, with <strong>decimal</strong> sizes. Then come 16 bytes a line, one 256×256 chunk ID per byte, with a blank line between layout rows.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 13: Cut Engine Features</strong><br><strong>Plane “z”: a third scroll layer</strong></p>
+<div class="mw-collapsible-content">
+<p>The Mega Drive has two scroll planes. Sonic Team planned for a third.</p>
+<p>In the original, scroll positions come in four sets: <code>scra</code>, <code>scrb</code>, <code>scrc</code> and <strong><code>scrz</code></strong>, for the foreground, BG1, BG2 and <strong>BG3</strong>. <code>scrz</code> is the disassembly’s <code>bg3</code>. Layer z had its own everything:</p>
+<ul><li><strong>Its own layouts.</strong> <code>MAPTBL.LIB</code> defines every act’s layout as a triple, <code>zoneN_Ma</code>, <code>zoneN_Mb</code>, <code>zoneN_Mz</code>. A third layout buffer, <a href="The_RAM_Map.html#row--mapwkz"><code>*mapwkz equ rama0+$800 ;128*8 gamen</code></a>, is commented out of <code>EQU.LIB:381</code>, and <a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:2324-2326</code></a> keeps the commented-out code that loaded it.</li><li><strong>Its own object lists.</strong> <code>ACTTBL.ASM</code> pairs every act’s list <code>asettblNM</code> with an <code>asettblNz</code>. The loader for them, <code>actsetz</code> (<a href="Module_Map.html#row-ACTSET.ASM"><code>ACTSET.ASM:169-182</code></a>, in a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block), spawns objects from layer z’s scroll position (<code>scrz_h_posit + $200</code>) rather than the camera’s.</li><li><strong>Its own render mode.</strong> An object’s “scroll ride mode” (render-flag bits 2–3) can be screen, FG, BG, or <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN EQU.LIB:147 is &#x27;af_scrz equ 12 * scroll ride mode   3_scrollz&#x27; (* comment, not &#x27;;3_scrollz&#x27;)."><a href="EQU_LIB_and_MACRO_LIB.html#row-af_scrz" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">af_scrz equ 12 ;3_scrollz</code></span></a></span> (<code>EQU.LIB:147</code>): an object that scrolls with plane z.</li><li><strong>Its own raster split.</strong> After <a href="Module_Map.html#row-INT.ASM"><code>INT.ASM</code></a>’s first <code>end</code> is <code>h_int2</code> (<code>:422-443</code>), an HBlank handler that <strong>moves plane B to <code>$A000</code> and swaps the sprite table at a chosen scan line</strong>. Above the line you see one background; below it, another, with its own sprites.</li><li><strong>A test tool.</strong> <code>zscrtestmv</code> (“z-scroll test move”, <a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:1156</code></a>) moves the split line up and down with the D-pad.</li></ul>
+<p><a href="Cut_Engine_Features.html#Plane_%E2%80%9Cz%E2%80%9D:_a_third_scroll_layer" class="tainted-link"><span style="color:#c00000;">Go to Chapter 13: Cut Engine Features →</span></a></p>
+</div>
+</div>
+<p>What the <code>z</code> layouts were for.</p>
+<h3 id="Dimensions">Dimensions</h3>
+<p>W×H, from the headers:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Act</th><th><code>a</code> (FG)</th><th><code>b</code> (BG)</th><th><code>z</code></th></tr>
+<tr><td>GHZ1/2/3</td><td>48×5 / 33×6 / 48×6</td><td>shared 32×1 (also the ending’s BG)</td><td>1×1 dummies</td></tr>
+<tr><td>LZ1/2/3/4 (SBZ3)</td><td>32×8 / 19×8 / 35×8 / 23×8</td><td>shared 32×8</td><td>dummies</td></tr>
+<tr><td>MZ1/2/3</td><td>26×6 / 27×6 / 28×8</td><td>20×6 / 24×6 / 23×7</td><td>MZ1: <strong>= <code>zone3_1a</code></strong> (label on the same line, <code>:337-338</code>); MZ2/3 dummies</td></tr>
+<tr><td>SLZ1/2/3</td><td>34×8 / 34×7 / 35×8</td><td>shared 24×5</td><td>one shared dummy (<code>:613-618</code>)</td></tr>
+<tr><td>SYZ1/2/3</td><td>37×5 / 43×6 / 49×7</td><td>shared 28×2</td><td>dummies</td></tr>
+<tr><td>SBZ1/2/FZ</td><td>36×8 / 40×8 / = SBZ2</td><td>30×2 / 60×6 / = SBZ2 BG</td><td>SBZ1 <code>z</code> = its BG (<code>:785-786</code>), SBZ2 <code>z</code> = its BG (<code>:834</code>); FZ dummy</td></tr>
+<tr><td>ending</td><td>15×3 (header)</td><td>= GHZ BG</td><td>dummy</td></tr></tbody></table></div>
+<p>This matches the disassembly’s <code>Level_Index</code>. Its third word is MZ1’s FG, the SBZ BGs, or else a 4-byte zero block.</p>
+<h3 id="Commented-out_layout_data">Commented-out layout data</h3>
+<p>None of the <code>*</code>-commented data is in REV01. Only the SYZ rows are in REV00.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>What</th><th>Note</th></tr>
+<tr><td><code>:64-68</code></td><td><code>*zone1_1b:</code> 32×1, chunks <code>$3d,$3f,$40,$42,$43,…</code></td><td>GHZ1 once had its own BG row</td></tr>
+<tr><td><code>:102-106</code></td><td><code>*zone1_2b:</code> 32×1, <code>$40,$43,$3d,$41,…</code></td><td>GHZ2’s own BG</td></tr>
+<tr><td><code>:150-154</code></td><td>two more 32-wide rows under the shared GHZ BG</td><td>alternative BG rows (the header says 1 row)</td></tr>
+<tr><td><code>:257</code>, <code>:298</code>, <code>:331</code></td><td><code>*zone2_2b:</code>, <code>*zone2_3b:</code>, <code>*zone2_4b:</code> (labels only)</td><td>LZ acts once had separate BG labels; now all on <code>:195-198</code></td></tr>
+<tr><td><code>:656-659</code></td><td>2 rows (<code>$3F,$3D,$3E…</code> / <code>$3B,$41,$3C…</code>) under the SYZ BG</td><td><strong>= REV00 <code>levels/syzbg.bin</code></strong>; REV01 replaced them with the regular <code>$3f,$3e</code> / <code>$41,$3b</code> rows (<code>:651-654</code>, = <code>syzbg (JP1).bin</code>)</td></tr>
+<tr><td><code>:693</code>, <code>:737</code></td><td><code>*zone5_2b:</code>, <code>*zone5_3b:</code> (labels)</td><td>SYZ acts once had separate BG labels</td></tr>
+<tr><td><code>:885</code></td><td>3rd row of the ending FG (<code>$2e,$2f,$2a,…</code>)</td><td>the header (<code>:881</code>) still says 3 rows; row 2 (<code>:884</code>) differs only in its first two chunks (<code>$28,$29</code>)</td></tr>
+<tr><td><code>:887-900</code></td><td><code>*zone7_1b:</code> header <code>02-1,01-1</code> + four 32-byte rows (the GHZ BG rows from <code>:64-68</code>/<code>:102-106</code>/<code>:150-154</code>)</td><td>the ending once had its own BG; now <code>zone7_1b</code> = GHZ BG (<code>:143</code>)</td></tr></tbody></table></div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>REV00 kept as comments</strong></p>
+<div class="mw-collapsible-content">
+<p>The tree is REV01 (<a href="Byte_for_Byte.html">Chapter 2</a>). But when the team made the REV01 changes in May 1991, they often commented out the REV00 line rather than deleting it. Every one of these matches an <code>if Revision=0</code> block in the disassembly:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>REV00 content</th></tr>
+<tr><td><a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM:36</code></a></td><td>the header <code>GM 00001009-00</code> and checksum <code>$264A</code></td></tr>
+<tr><td><a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:328-333</code></a></td><td>the four <code>…_vdp</code> scroll copies REV01 removed from <a href="Symbol_Cross-Reference.html#row-scroll"><code>DeformLayers</code></a> (two of them are plane z’s: <a href="Cut_Engine_Features.html#Plane_%E2%80%9Cz%E2%80%9D:_a_third_scroll_layer" class="tainted-link"><span style="color:#c00000;">Chapter 13</span></a>)</td></tr>
+<tr><td><a href="Module_Map.html#row-ETC.ASM"><code>ETC.ASM:272-305</code></a> (<a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a>), <code>:6</code></td><td><code>CalcSqrt</code>, REV00 only. <code>PLAYER</code>, <code>ADVA</code> and <code>ENDDEMO</code> still <code>.extern sqr</code></td></tr>
+<tr><td><a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:778</code></a></td><td>the demo input read marked <code>(old)</code> (<a href="The_Demo_Recorder.html" class="tainted-link"><span style="color:#c00000;">Chapter 16</span></a>)</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:159</code></a>, <code>:169</code></td><td>the drowning wobble row with its stray <code>$04</code></td></tr>
+<tr><td><a href="Module_Map.html#row-DEVTBL.ASM"><code>DEVTBL.ASM:210</code></a>, <code>:362-364</code>, <code>:464</code></td><td>PLC entries <code>Nem_LzSonic</code> (<code>mogakicg</code>, “struggling”), <code>Nem_Warp</code> (<code>backtocg</code>), <code>Nem_EndEggman</code> (<code>lboss</code>, “last boss”)</td></tr>
+<tr><td><a href="Module_Map.html#row-EDIT.ASM"><code>EDIT.ASM:351-365</code></a></td><td>the REV00 ending debug list: a bumper and 11 animals (<code>dc.w 02 *13</code>)</td></tr>
+<tr><td><a href="Module_Map.html#row-ADVA.ASM"><code>ADVA.ASM:581-603</code></a> (after <code>end</code>)</td><td>the level-select text in REV00 order</td></tr>
+<tr><td><code>MAPTBL.LIB:656-659</code></td><td>the REV00 SYZ background layout</td></tr>
+<tr><td><code>ZONE2ACT.LIB:1446</code>, <code>:1524</code></td><td>LZ3’s REV00-only <a href="Symbol_Cross-Reference.html#row-tekyu"><code>tekyu</code></a> and <a href="Symbol_Cross-Reference.html#row-uni"><code>uni</code></a> placements</td></tr></tbody></table></div>
+<p><a href="Fossils.html#REV00_kept_as_comments">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<h3 id="The_ending’s_missing_third_row">The ending’s missing third row</h3>
+<p>The ending header is <code>15-1,03-1</code> (<code>:881</code>), but row 3 (<code>:885</code>) is <code>*</code>-commented out.</p>
+<p>The game reads the third row from the following bytes: the <code>zone7_1z</code> dummy and the start of <code>bigringcg</code>, all zeros. So it’s harmless.</p>
+<p>The disassembly’s <code>levels/ending.bin</code> has the header <code>0E 02</code>, with only 2 rows of data.</p>
+<h3 id="Fingerprints">Fingerprints</h3>
+<p><code>:1</code> is the editor-macro line, a recorded keyboard macro that turns hex-dump lines into <code>dc.b</code> lines.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>Debug and test hooks</strong></p>
+<div class="mw-collapsible-content">
+<p>The tree is full of switches the developers flipped while they worked. All of these are commented out or after an <code>end</code>:</p>
+<ul><li><strong>Pad 2 moves the LZ water level</strong>: Left and Right on controller 2 lower and raise it (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:401-412</code></a>).</li><li><strong>Ten seconds of invulnerability</strong> after a hit, marked <code>;*** no dummy ***</code> (<a href="Module_Map.html#row-COLI.ASM"><code>COLI.ASM:269</code></a>). It shipped as two.</li><li><strong>Infinite invincibility</strong> (<code>*	bra.b	?end</code> skipping the countdown, <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:141</code></a>), and a <strong>shield at level start</strong> (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:160</code></a>, <code>*	move.b	#baria_act,actwk06</code>).</li><li><strong>Hold A to switch off slope physics</strong> (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:910</code></a>).</li><li><strong>Revive after death</strong>: B or C revives Sonic, A goes back to the title (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1654-1668</code></a>).</li><li><strong>Special-stage rotation on A/B, stopped by Start</strong> (<a href="Module_Map.html#row-SPACT.ASM"><code>SPACT.ASM:130-144</code></a>).</li><li><strong>A pause-mode background stepper</strong>: while paused, Up/Down moves a background layer by one pixel and advances a single frame (<a href="Module_Map.html#row-IO.ASM"><code>IO.ASM:267-282</code></a>).</li><li><strong>On-screen hex readouts</strong> of X, Y, speeds, angle and status, built from <code>act04</code> digit sprites, including a scrolling history (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1489-1571</code></a>, <a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:1173-1265</code></a>, <code>:1395-1426</code>).</li><li><strong>Alternative debug-HUD sources</strong> for <code>HudDebug</code>: Sonic’s speeds, the BG scroll, the boundaries and the free <a href="The_RAM_Map.html#row-debugwork"><code>debugwork</code></a> long (<a href="Module_Map.html#row-SCORE.ASM"><code>SCORE.ASM:307-320</code></a>).</li><li><strong>A frame viewer</strong>: an animation that steps through all 82 of Sonic’s frames, listed <code>01</code> to <code>82</code> (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:2123-2128</code></a>). <a href="Symbol_Cross-Reference.html#row-play02"><code>play02</code></a> (Obj10) is a free-moving pose tool on top (<a href="Never_Linked.html#PHOTO.ASM:_a_photo_studio_in_a_game_mode">Chapter 11</a>).</li><li><strong>Object-capacity tests</strong> that fill 40–80 slots with <code>act06</code> in grids and rings (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:1266-1330</code></a>), and the CPU-load meter (<a href="Mysteries_Solved.html" class="tainted-link"><span style="color:#c00000;">Chapter 14</span></a>).</li><li><strong>Exception test cases</strong> that trigger every 68000 exception, after <code>MDICE.ASM</code>’s <code>end</code> (<code>:274-293</code>).</li><li><strong>One still assembled</strong>: <a href="Module_Map.html#row-GOLE.ASM"><code>GOLE.ASM:126</code></a> clears invincibility at the goal with <code>clr.b plpower_m ************TEST</code>, and the tag shipped with it.</li></ul>
+<p><a href="Fossils.html#Debug_and_test_hooks">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<p>The macro decoded, keystroke by keystroke.</p>
+<p>FG layouts are UPPER-case hex. Every chunk byte with bit 7 set, the loop flag, is typed in lower case, plus a few lower-case retouches:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Chunk</th><th>Zone</th><th>Note</th></tr>
+<tr><td><code>$b5</code></td><td>GHZ</td><td></td></tr>
+<tr><td><code>$b4</code></td><td>SLZ</td><td></td></tr>
+<tr><td><code>$aA</code></td><td>SLZ</td><td>a half-retyped <code>$2A</code></td></tr></tbody></table></div>
+<p><code>FCOL.ASM:395-399</code> strips the loop flag. If Sonic’s <code>af_loop</code> bit is set, it uses chunk+1, the other path. So the layouts were exported by a tool, and the loop flags added by hand.</p>
+<h2 id="RINGCG.LIB:_giant_ring_art">RINGCG.LIB: giant ring art</h2>
+<p><code>bigringcg</code> (<code>:3-211</code>) is <code>$C40</code> bytes (98 tiles) of <code>dc.w</code>, UPPER-case, 8 words a line. It equals <code>artunc/Giant Ring.bin</code>. Nothing is commented out.</p>
+<h2 id="TBL.EQU">TBL.EQU</h2>
+<p><code>cf -eb &lt;name>.sym &lt;name>.equ</code> (<code>AL.BAT:49</code>, <code>:68</code>) produces <code>TBL.EQU</code> and <code>ACTTBL.EQU</code> from the separately linked tables. Each lists every <code>.public</code> symbol, sorted alphabetically, as <code>name equ $0xxxxx</code>.</p>
+<p>They give the main program the addresses for its <code>.extern</code>s, via the untracked <code>data\data.asm</code> that AL.BAT assembles right after (inference). The users are <code>FCOL.ASM:7</code>, <code>GAME.ASM:12</code>, <code>ENDING.ASM:13</code>, <code>EFECT.ASM</code>, <code>SPRSCR.ASM</code>, <code>SCROLL.ASM</code>, <code>ACTSET.ASM</code>, <code>KASSYA.ASM</code> and <code>BELTC.ASM</code>.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 6: Five Images, One Cartridge</strong><br><strong>The program knows the data by name</strong></p>
+<div class="mw-collapsible-content">
+<p>The data image isn’t in the tree, but the program was linked against it. <code>h:data</code> is in the link (<code>AL.LNK</code>), and <code>AC.EVT</code> lists <strong>168 data symbols</strong>: <code>logocg $1E700</code> (= <a href="Symbol_Cross-Reference.html#row-Nem_SegaLogo"><code>Nem_SegaLogo</code></a>), <a href="Symbol_Cross-Reference.html#row-zone1map"><code>zone1map</code></a>, <a href="Symbol_Cross-Reference.html#row-playcg"><code>playcg</code></a> (Sonic’s art), and so on. Yet <code>AC.S28</code> stops at <code>$1E271</code>. The data bytes came from <code>data\data.s28</code>, loaded separately (<code>S.CMD</code>: <code>ld data\data</code>).</p>
+<p>Three sound-bank symbols are in <code>AC.EVT</code> too:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Address</th><th>Disassembly</th></tr>
+<tr><td><a href="EQU_LIB_and_MACRO_LIB.html#row-sound" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">sound</code></span></a></td><td><code>$71B4C</code></td><td><a href="EQU_LIB_and_MACRO_LIB.html#row-sound" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">UpdateMusic</code></span></a></td></tr>
+<tr><td><a href="EQU_LIB_and_MACRO_LIB.html#row-pcm_top" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">pcm_top</code></span></a></td><td><code>$72E7C</code></td><td><a href="EQU_LIB_and_MACRO_LIB.html#row-pcm_top" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">DACDriver</code></span></a></td></tr>
+<tr><td><a href="EQU_LIB_and_MACRO_LIB.html#row-pcm_end" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">pcm_end</code></span></a></td><td><code>$745DC</code></td><td>—</td></tr></tbody></table></div>
+<p><a href="Five_Images__One_Cartridge.html#The_program_knows_the_data_by_name">Go to Chapter 6: Five Images, One Cartridge →</a></p>
+</div>
+</div>
+<p>All 26 symbols, the 25 below plus <code>asettbl</code> in <code>ACTTBL.EQU</code> (<a href="Object_Placement.html#ACTTBL.EQU" class="tainted-link"><span style="color:#c00000;">Object Placement</span></a>), were checked against a re-assembly of the source and against the REV01 symbol map. All match.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Symbol</th><th><code>.EQU</code> value</th><th>Assembled</th><th>Disassembly</th></tr>
+<tr id="row-AngleMap"><td><code>scddirtbl</code></td><td><code>$062900</code></td><td><code>$62900</code></td><td><code>AngleMap</code><sup><a href="Reading_the_Symbol_Files.html#ref-AngleMap">19</a></sup></td></tr>
+<tr id="row-CollArray1"><td><code>scdtbl</code></td><td><code>$062a00</code></td><td><code>$62A00</code></td><td><code>CollArray1</code><sup><a href="Foot_Collision.html#ref-CollArray1">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-CollArray1">19</a></sup></td></tr>
+<tr><td><code>scdtblwk</code></td><td><code>$062a00</code></td><td><code>$62A00</code></td><td><code>CollArray1</code><sup><a href="Foot_Collision.html#ref-CollArray1">17</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-CollArray1">19</a></sup></td></tr>
+<tr><td><code>scdtblwk2</code></td><td><code>$063a00</code></td><td><code>$63A00</code></td><td><code>CollArray2</code></td></tr>
+<tr id="row-Col_GHZ"><td><code>zone1scd</code></td><td><code>$064a00</code></td><td>same</td><td><code>Col_GHZ</code><sup><a href="Foot_Collision.html#ref-Col_GHZ">17</a></sup></td></tr>
+<tr><td><code>zone2scd</code></td><td><code>$064b9a</code></td><td>same</td><td><code>Col_LZ</code></td></tr>
+<tr><td><code>zone3scd</code></td><td><code>$064c62</code></td><td>same</td><td><code>Col_MZ</code></td></tr>
+<tr><td><code>zone4scd</code></td><td><code>$064df2</code></td><td>same</td><td><code>Col_SLZ</code></td></tr>
+<tr><td><code>zone5scd</code></td><td><code>$064fe6</code></td><td>same</td><td><code>Col_SYZ</code></td></tr>
+<tr><td><code>zone6scd</code></td><td><code>$0651da</code></td><td>same</td><td><code>Col_SBZ</code></td></tr>
+<tr id="row-SS_1"><td><code>rotmaptbl0</code></td><td><code>$065432</code></td><td>same</td><td><code>SS_1</code><sup><a href="Never_Linked.html#ref-SS_1">11</a></sup></td></tr>
+<tr><td><code>rotmaptbl1</code></td><td><code>$0656ac</code></td><td>same</td><td><code>SS_2</code></td></tr>
+<tr><td><code>rotmaptbl2</code></td><td><code>$065abe</code></td><td>same</td><td><code>SS_3</code></td></tr>
+<tr><td><code>rotmaptbl3</code></td><td><code>$065e1a</code></td><td>same</td><td><code>SS_4</code></td></tr>
+<tr><td><code>rotmaptbl4</code></td><td><code>$0662f4</code></td><td>same</td><td><code>SS_5</code></td></tr>
+<tr id="row-SS_6"><td><code>rotmaptbl5</code></td><td><code>$0667a4</code></td><td>same</td><td><code>SS_6</code><sup><a href="Never_Linked.html#ref-SS_6">11</a></sup></td></tr>
+<tr><td><code>takicg</code></td><td><code>$066a96</code></td><td>same</td><td><code>Art_GhzWater</code></td></tr>
+<tr><td><code>himawaricg</code></td><td><code>$066c96</code></td><td>same</td><td><code>Art_GhzFlower1</code></td></tr>
+<tr><td><code>hanacg</code></td><td><code>$067096</code></td><td>same</td><td><code>Art_GhzFlower2</code></td></tr>
+<tr><td><code>yogancg1</code></td><td><code>$067516</code></td><td>same</td><td><code>Art_MzLava1</code></td></tr>
+<tr><td><code>yogancg2</code></td><td><code>$067816</code></td><td>same</td><td><code>Art_MzLava2</code></td></tr>
+<tr><td><code>efirecg</code></td><td><code>$067e16</code></td><td>same</td><td><code>Art_MzTorch</code></td></tr>
+<tr><td><code>bomcg</code></td><td><code>$068116</code></td><td>same</td><td><code>Art_SbzSmoke</code></td></tr>
+<tr id="row-Level_Index"><td><code>zonemaptbl</code></td><td><code>$068b96</code></td><td><code>$68B96</code></td><td><code>Level_Index</code><sup><a href="Cut_Engine_Features.html#ref-Level_Index" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-Level_Index">19</a></sup></td></tr>
+<tr><td><code>bigringcg</code></td><td><code>$06a2e4</code></td><td><code>$6A2E4</code></td><td><code>Art_BigRing</code></td></tr></tbody></table></div>
+<p>Not exported (no <code>.public</code>): the per-act layout and object-list labels, <code>kassya*</code>, <code>beltc*</code>, <code>ufocg</code>, and the commented <code>rotmaptbl</code>s.</p>
+<p><code>scdtbl</code> is exported although its data is commented out. It now equals <code>scdtblwk</code>.</p>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

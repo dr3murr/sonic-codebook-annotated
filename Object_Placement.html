@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object Placement — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link active">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Object_Placement.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading tainted-page-title">Object Placement</h1>
+      <div class="page-meta"><span class="badge-tainted">1 false claim · 2 headers</span></div>
+    </div>
+    <p><em>Appendix G</em><br><em>ACTTBL.ASM, line by line</em></p>
+<p><code>ACTTBL.ASM</code> builds the object-placement image at <code>$6B000</code>: the index of every act’s object list, the lists themselves (in <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code>), and the platform paths. This page walks <code>ACTTBL.ASM</code> by line range, then the ZONE files, then every commented-out entry.</p>
+<p>Line numbers are original-tree lines. Under a file’s heading, <code>:n</code> is a line of that file, and <code>ZONE2ACT:6</code> is short for <code>ZONE2ACT.LIB:6</code>. Object names are in <a href="Object_IDs.html" class="tainted-link"><span style="color:#c00000;">Object IDs</span></a>.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>TBL and ACTTBL: two images that rebuild byte for byte</strong></p>
+<div class="mw-collapsible-content">
+<p><code>TBL.ASM</code> (<code>org $62900</code>) holds collision, the special-stage layouts, the animated level art, the level layouts and the giant-ring art. <code>ACTTBL.ASM</code> (<code>$6B000</code>) holds all object placement. Both are built as images of their own (<a href="Five_Images__One_Cartridge.html">Chapter 6</a>).</p>
+<p>Assembled from the source with a small data assembler, <strong>both reproduce REV01 byte for byte</strong>, provided every label is aligned to an even address. That’s how x68k behaves, and it’s what the disassembly’s <code>even</code> directives stand in for.</p>
+<table class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The alignment rule</th></tr>
+<tr><td style="padding:0 1.2em .4em;">The throwaway assembler handled <code>dc.b/w/l</code>, <code>equ</code>, <code>include</code>, <code>comment @…@</code> and labels. <code>TBL</code> came out as 34,340 bytes at <code>$62900-$6AF23</code> and <code>ACTTBL</code> as 25,428 bytes at <code>$6B000-$71353</code>, with 0 mismatches against REV01, but only once labels were word-aligned. Example: <a href="The_Table_Image.html#row-rotmaptbl5" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">rotmaptbl5</code></span></a> (<code>SPRSCR.LIB:341</code>) follows an odd-length table and lands on <code>$667A4</code>, and the ROM has a <code>00</code> pad byte in front of it.</td></tr></tbody></table>
+<p><a href="The_Dictionary.html#TBL_and_ACTTBL:_two_images_that_rebuild_byte_for_byte">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>The image rebuilds byte for byte: 25,428 bytes, <code>$6B000-$71353</code> (<a href="The_Table_Image.html#The_reassembly" class="tainted-link"><span style="color:#c00000;">the reassembly</span></a>).</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#ACTTBL.ASM" class="tainted-toc">ACTTBL.ASM</a></li><li style="margin-left:1.1em"><a href="#The_index" class="tainted-toc">The index</a></li><li style="margin-left:1.1em"><a href="#The_format_comment">The format comment</a></li><li style="margin-left:1.1em"><a href="#Flags_and_flips">Flags and flips</a></li><li style="margin-left:1.1em"><a href="#Ring-group_subtypes">Ring-group subtypes</a></li><li style="margin-left:0.0em"><a href="#The_ZONE_files">The ZONE files</a></li><li style="margin-left:1.1em"><a href="#The_lists">The lists</a></li><li style="margin-left:1.1em"><a href="#Hand-written%2C_not_tool_output">Hand-written, not tool output</a></li><li style="margin-left:1.1em"><a href="#The_dated_entry">The dated entry</a></li><li style="margin-left:1.1em"><a href="#Comment_vocabulary">Comment vocabulary</a></li><li style="margin-left:1.1em"><a href="#Ten_monitors_that_are_barriers">Ten monitors that are barriers</a></li><li style="margin-left:0.0em"><a href="#Platform_paths">Platform paths</a></li><li style="margin-left:0.0em"><a href="#The_ending_list">The ending list</a></li><li style="margin-left:0.0em"><a href="#Commented-out_entries">Commented-out entries</a></li><li style="margin-left:1.1em"><a href="#Changes_with_no_trace">Changes with no trace</a></li><li style="margin-left:0.0em"><a href="#ACTTBL.EQU">ACTTBL.EQU</a></li></ul></nav>
+<h2 id="ACTTBL.ASM" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">ACTTBL.ASM</span></h2>
+<p>337 lines. Built by AL.BAT’s <code>:acttbl</code> target (<code>AL.BAT:62-69</code>), and exported with <code>cf -eb acttbl.sym acttbl.equ</code>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Content</th><th>Disassembly</th></tr>
+<tr><td><code>:3</code></td><td><code>include actequ.lib</code></td><td></td></tr>
+<tr><td><code>:6-34</code></td><td><code>asettbl</code> (label <code>:6</code>, rows <code>:7-34</code>): 7 zones × 4 acts × 2 words</td><td><code>ObjPos_Index</code><sup><a href="Five_Images__One_Cartridge.html#ref-ObjPos_Index">6</a></sup><sup><a href="Cut_Engine_Features.html#ref-ObjPos_Index" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-ObjPos_Index">19</a></sup></td></tr>
+<tr><td><code>:35-42</code></td><td><code>kassya10…kassya31</code></td><td><code>ObjPosLZPlatform_Index</code></td></tr>
+<tr><td><code>:43-50</code></td><td><code>beltc10…beltc15</code> (+ <code>beltc10/11</code> again)</td><td><code>ObjPosSBZPlatform_Index</code></td></tr>
+<tr><td><code>:53-56</code></td><td>the entry-format comment (out of date)</td><td></td></tr>
+<tr><td><code>:57</code></td><td><code>asetsize equ 6</code></td><td></td></tr>
+<tr><td><code>:59-64</code></td><td>the flag and flip constants</td><td></td></tr>
+<tr><td><code>:66-81</code></td><td>the 16 ring-group subtypes</td><td>the ring position table</td></tr>
+<tr><td><code>:84-89</code></td><td><code>include zone1act.lib … zone6act.lib</code></td><td></td></tr>
+<tr><td><code>:91-319</code></td><td><code>asettbl70</code>, the ending’s list</td><td><code>ObjPos_End</code></td></tr>
+<tr><td><code>:321-323</code></td><td>end mark</td><td></td></tr>
+<tr id="row-ObjPos_Null"><td><code>:326-332</code></td><td><code>asettbl10z…asettbl70z</code>, all on one empty list</td><td><code>ObjPos_Null</code><sup><a href="Cut_Engine_Features.html#ref-ObjPos_Null" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td></tr>
+<tr><td><code>:334-336</code></td><td>that empty list: <code>dc.w $ffff,$0000</code> + <code>dc.b $00,$00</code></td><td><code>ObjPos_Null</code><sup><a href="Cut_Engine_Features.html#ref-ObjPos_Null" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td></tr></tbody></table></div>
+<h3 id="The_index" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">The index</span></h3>
+<dl class="wiki-dl"><dt><code>:6-34</code> · <code>asettbl</code></dt><dd>Each row is <code>asettblNM-asettbl, asettblNz-asettbl</code>. The second word always points at <code>ObjPos_Null</code>.</dd><dd>Act-4 slots reuse act 1 (GHZ/MZ/SLZ/SYZ/SBZ). The LZ act-4 slot is <code>asettbl23</code> (SBZ3).</dd><dd>FZ is <code>asettbl62</code>. The ending uses <code>asettbl70</code> four times.</dd><dt><code>:35-42</code> · <code>kassya10…kassya31</code></dt><dd>The LZ act-4 row reuses <code>kassya10/11</code>.</dd><dt><code>:326-332</code> · <code>asettbl10z…asettbl70z</code></dt><dd><code>asettbl60z</code> and <code>asettbl70z</code> are written without colons.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 13: Cut Engine Features</strong><br><strong>Plane “z”: a third scroll layer</strong></p>
+<div class="mw-collapsible-content">
+<p>The Mega Drive has two scroll planes. Sonic Team planned for a third.</p>
+<p>In the original, scroll positions come in four sets: <code>scra</code>, <code>scrb</code>, <code>scrc</code> and <strong><code>scrz</code></strong>, for the foreground, BG1, BG2 and <strong>BG3</strong>. <code>scrz</code> is the disassembly’s <code>bg3</code>. Layer z had its own everything:</p>
+<ul><li><strong>Its own layouts.</strong> <code>MAPTBL.LIB</code> defines every act’s layout as a triple, <code>zoneN_Ma</code>, <code>zoneN_Mb</code>, <code>zoneN_Mz</code>. A third layout buffer, <a href="The_RAM_Map.html#row--mapwkz"><code>*mapwkz equ rama0+$800 ;128*8 gamen</code></a>, is commented out of <code>EQU.LIB:381</code>, and <a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:2324-2326</code></a> keeps the commented-out code that loaded it.</li><li><strong>Its own object lists.</strong> <code>ACTTBL.ASM</code> pairs every act’s list <code>asettblNM</code> with an <code>asettblNz</code>. The loader for them, <code>actsetz</code> (<a href="Module_Map.html#row-ACTSET.ASM"><code>ACTSET.ASM:169-182</code></a>, in a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block), spawns objects from layer z’s scroll position (<code>scrz_h_posit + $200</code>) rather than the camera’s.</li><li><strong>Its own render mode.</strong> An object’s “scroll ride mode” (render-flag bits 2–3) can be screen, FG, BG, or <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN EQU.LIB:147 is &#x27;af_scrz equ 12 * scroll ride mode   3_scrollz&#x27; (* comment, not &#x27;;3_scrollz&#x27;)."><a href="EQU_LIB_and_MACRO_LIB.html#row-af_scrz" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">af_scrz equ 12 ;3_scrollz</code></span></a></span> (<code>EQU.LIB:147</code>): an object that scrolls with plane z.</li><li><strong>Its own raster split.</strong> After <a href="Module_Map.html#row-INT.ASM"><code>INT.ASM</code></a>’s first <code>end</code> is <code>h_int2</code> (<code>:422-443</code>), an HBlank handler that <strong>moves plane B to <code>$A000</code> and swaps the sprite table at a chosen scan line</strong>. Above the line you see one background; below it, another, with its own sprites.</li><li><strong>A test tool.</strong> <code>zscrtestmv</code> (“z-scroll test move”, <a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:1156</code></a>) moves the split line up and down with the D-pad.</li></ul>
+<p><a href="Cut_Engine_Features.html#Plane_%E2%80%9Cz%E2%80%9D:_a_third_scroll_layer" class="tainted-link"><span style="color:#c00000;">Go to Chapter 13: Cut Engine Features →</span></a></p>
+</div>
+</div>
+<p>What the <code>asettblNz</code> lists were for.</p>
+<h3 id="The_format_comment">The format comment</h3>
+<p><code>:53-56</code>, out of date:</p>
+<pre>*	dc.w	xposi,yposi			$3fff,$07ff
+*	dc.b	actno+setflag,userflag+hanten	$7f+$80,$3f+$c0
+* setflag	$00 = nomal	$80 = flag check
+* hanten	$00 = nomal	$40 = lr revers	$80 = ud revers	$c0 = allrevers</pre>
+<p><em>Hanten</em> (反転) is “flip”. The comment puts the flip bits in the subtype byte (<code>userflag+hanten</code>, <code>$40/$80/$c0</code>) and Y ≤ <code>$07ff</code>.</p>
+<p>The data actually puts them in the Y word, with the constants below (<code>:61-64</code>).</p>
+<h3 id="Flags_and_flips">Flags and flips</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Name</th><th>Value</th><th>Comment</th><th>Meaning</th></tr>
+<tr><td><code>:57</code></td><td><code>asetsize</code></td><td>6</td><td></td><td></td></tr>
+<tr><td><code>:59</code></td><td><code>nflag</code></td><td><code>$00</code></td><td>“no flag”</td><td></td></tr>
+<tr><td><code>:60</code></td><td><code>sflag</code></td><td><code>$80</code></td><td>“set flag”</td><td>the respawn-tracking bit of the ID byte</td></tr>
+<tr id="row-norv"><td><code>:61</code></td><td><code>norv</code><sup><a href="The_Dictionary.html#ref-norv">18</a></sup></td><td><code>$0000</code></td><td></td><td>no flip, in the Y word</td></tr>
+<tr><td><code>:62</code></td><td><code>lrrv</code><sup><a href="The_Dictionary.html#ref-norv">18</a></sup></td><td><code>$4000</code></td><td></td><td>left-right flip, in the Y word</td></tr>
+<tr><td><code>:63</code></td><td><code>udrv</code><sup><a href="The_Dictionary.html#ref-norv">18</a></sup></td><td><code>$8000</code></td><td></td><td>up-down flip, in the Y word</td></tr>
+<tr><td><code>:64</code></td><td><code>alrv</code><sup><a href="The_Dictionary.html#ref-norv">18</a></sup></td><td><code>$c000</code></td><td></td><td>both flips, in the Y word</td></tr></tbody></table></div>
+<h3 id="Ring-group_subtypes">Ring-group subtypes</h3>
+<p>The names spell out the spacing: <code>ring_dx_dy</code> is the step from one ring to the next, and <code>m</code> means minus. The low nybble is the count−1, so <code>ring_18_00+2</code> is 3 rings, <code>$18</code> apart.</p>
+<p>This is the disassembly’s ring position table, named.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Name</th><th>Value</th><th>Step dx/dy</th><th>Meaning</th></tr>
+<tr><td><code>:66</code></td><td><code>ring_10_00</code></td><td><code>$00</code></td><td><code>$10</code> / 0</td><td>horizontal</td></tr>
+<tr><td><code>:67</code></td><td><code>ring_18_00</code></td><td><code>$10</code></td><td><code>$18</code> / 0</td><td>horizontal</td></tr>
+<tr><td><code>:68</code></td><td><code>ring_20_00</code></td><td><code>$20</code></td><td><code>$20</code> / 0</td><td>horizontal</td></tr>
+<tr><td><code>:69</code></td><td><code>ring_00_10</code></td><td><code>$30</code></td><td>0 / <code>$10</code></td><td>vertical</td></tr>
+<tr><td><code>:70</code></td><td><code>ring_00_18</code></td><td><code>$40</code></td><td>0 / <code>$18</code></td><td>vertical</td></tr>
+<tr><td><code>:71</code></td><td><code>ring_00_20</code></td><td><code>$50</code></td><td>0 / <code>$20</code></td><td>vertical</td></tr>
+<tr><td><code>:72</code></td><td><code>ring_10_10</code></td><td><code>$60</code></td><td><code>$10</code> / <code>$10</code></td><td>diagonal</td></tr>
+<tr><td><code>:73</code></td><td><code>ring_18_18</code></td><td><code>$70</code></td><td><code>$18</code> / <code>$18</code></td><td>diagonal</td></tr>
+<tr><td><code>:74</code></td><td><code>ring_20_20</code></td><td><code>$80</code></td><td><code>$20</code> / <code>$20</code></td><td>diagonal</td></tr>
+<tr><td><code>:75</code></td><td><code>ring_m10_10</code></td><td><code>$90</code></td><td>−<code>$10</code> / <code>$10</code></td><td>diagonal, the other way</td></tr>
+<tr><td><code>:76</code></td><td><code>ring_m18_18</code></td><td><code>$a0</code></td><td>−<code>$18</code> / <code>$18</code></td><td>diagonal, the other way</td></tr>
+<tr><td><code>:77</code></td><td><code>ring_m20_20</code></td><td><code>$b0</code></td><td>−<code>$20</code> / <code>$20</code></td><td>diagonal, the other way</td></tr>
+<tr><td><code>:78</code></td><td><code>ring_10_08</code></td><td><code>$c0</code></td><td><code>$10</code> / <code>$08</code></td><td>shallow diagonal</td></tr>
+<tr><td><code>:79</code></td><td><code>ring_18_10</code></td><td><code>$d0</code></td><td><code>$18</code> / <code>$10</code></td><td>shallow diagonal</td></tr>
+<tr><td><code>:80</code></td><td><code>ring_m10_08</code></td><td><code>$e0</code></td><td>−<code>$10</code> / <code>$08</code></td><td>shallow diagonal, the other way</td></tr>
+<tr><td><code>:81</code></td><td><code>ring_m18_10</code></td><td><code>$f0</code></td><td>−<code>$18</code> / <code>$10</code></td><td>shallow diagonal, the other way</td></tr></tbody></table></div>
+<h2 id="The_ZONE_files">The ZONE files</h2>
+<p>Each entry is a <code>;name</code> comment line, then <code>dc.w x,y+flip</code> / <code>dc.b id+flag,sub</code>:</p>
+<pre>;hashi pole
+	dc.w	$0430,$0378+lrrv
+	dc.b	bgspr_act+nflag,$03</pre>
+<p>Each list ends with <code>;end mark & next start mark</code> / <code>dc.w $ffff,$0000</code> / <code>dc.b $00,$00</code>.</p>
+<p>The ZONE1ACT file <em>starts</em> with such a mark (<code>ZONE1ACT:3-5</code>). That supplies the 6-byte separator in front of <code>ObjPos_GHZ1</code>.</p>
+<p>Per-act headers read <code>;	zone N action set table</code>. SBZ3 is the odd one:</p>
+<dl class="wiki-dl"><dt><code>ZONE2ACT:1783</code> · <code>;	zone 6 stage 3 action set table</code></dt><dd>It heads <code>asettbl23</code>, in LZ’s act-4 slot. The FZ list (<code>asettbl62</code>) is plainly “zone 6”.</dd></dl>
+<h3 id="The_lists">The lists</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Label</th><th>File:line</th><th>Disassembly</th><th>Active entries</th></tr>
+<tr><td><code>asettbl10/11/12</code></td><td><code>ZONE1ACT:12/671/1426</code></td><td><code>ObjPos_GHZ1/2/3</code></td><td>214 / 244 / 286</td></tr>
+<tr><td><code>asettbl20/21/22/23</code></td><td><code>ZONE2ACT:6/594/1029/1786</code></td><td><code>ObjPos_LZ1/2/3</code>, <code>ObjPos_SBZ3</code></td><td>189 / 138 / 245 / 195</td></tr>
+<tr><td><code>kassya10,11</code> / <code>20,21</code> / <code>30,31</code></td><td><code>ZONE2ACT:2387…2456</code></td><td><code>ObjPos_LZ1pf1…LZ3pf2</code></td><td>8,8 / 8,8 / 12,9 waypoints</td></tr>
+<tr><td><code>asettbl30/31/32</code></td><td><code>ZONE3ACT:4/448/1057</code></td><td><code>ObjPos_MZ1/2/3</code></td><td>145 / 198 / 232</td></tr>
+<tr><td><code>asettbl40/41/42</code></td><td><code>ZONE4ACT:5/691/1267</code></td><td><code>ObjPos_SLZ1/2/3</code></td><td>223 / 187 / 250</td></tr>
+<tr><td><code>asettbl50/51/52</code></td><td><code>ZONE5ACT:7/599/1300</code></td><td><code>ObjPos_SYZ1/2/3</code></td><td>193 / 230 / 257</td></tr>
+<tr><td><code>asettbl60/61/62</code></td><td><code>ZONE6ACT:7/953/1863</code></td><td><code>ObjPos_SBZ1/2</code>, <code>ObjPos_FZ</code></td><td>308 / 292 / 2</td></tr>
+<tr><td><code>beltc10…15</code></td><td><code>ZONE6ACT:1895…1945</code></td><td><code>ObjPos_SBZ1pf1…pf6</code></td><td>8 each</td></tr>
+<tr><td><code>asettbl70</code></td><td><code>ACTTBL:91</code></td><td><code>ObjPos_End</code></td><td>57</td></tr></tbody></table></div>
+<p>Every active list equals the REV01 objpos file (<code>* (JP1).bin</code> where one exists), entry for entry.</p>
+<h3 id="Hand-written,_not_tool_output">Hand-written, not tool output</h3>
+<p>The evidence is below. The conclusion is inference.</p>
+<dl class="wiki-dl"><dt>Copy-paste slips in the name comments</dt><dd>There’s one name comment per entry, slips included.</dd><dd><code>;toge tate</code> (“vertical spikes”) heads 192 spike entries of every subtype, including sideways <code>$1x/$5x</code>.</dd><dd><code>;scoli</code> heads 10 <code>item_act</code> entries. <code>;us 0</code> goes with subtype <code>$0d</code>.</dd><dt>A typo</dt><dd><code>ZONE1ACT.LIB:2218</code>, <code>$0296=norv</code>: the GHZ3 Buzz Bomber (<code>hachi_act</code>) at x=<code>$2230</code> sits at y = 0 (<code>objpos/ghz3*.bin</code>: <code>2230 0000 a2 00</code>). Told in full below.</dd><dt>Arithmetic in coordinates</dt><dd><code>$2000+$3c</code>, <code>$203c+$64</code> and <code>$203c+$c8</code>, for the three SLZ-boss seesaws <code>;sisoo	ボス用 1/2/3</code>, “for the boss” (<code>ZONE4ACT:2007-2017</code>).</dd><dt>Decimal subtypes</dt><dd><code>shima_act+nflag,01</code> (<code>ZONE1ACT:1332</code>/<code>:1347</code>).</dd><dt>A missing <code>;</code></dt><dd>It turned <code>pata</code> into a label (<code>ZONE6ACT:705</code>). Harmless: a label makes no bytes.</dd><dt>Space-indented lines</dt><dd><code>ZONE5ACT:1762</code>/<code>:1807</code>, the REV01 lines.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>A retail bug from a typo</strong></p>
+<div class="mw-collapsible-content">
+<p><code>ZONE1ACT.LIB:2218</code> reads:</p>
+<pre>	dc.w	$2230,$0296=norv</pre>
+<p>That <code>=</code> should be <code>+</code>. x68k doesn’t choke on it: <code>=</code> is a comparison operator, so <code>$0296=norv</code> is “is <code>$0296</code> equal to 0?”, which is false, which is 0. The GHZ3 Buzz Bomber at X <code>$2230</code> is placed at <strong>Y = 0</strong> in both retail revisions. The disassembly’s <code>objpos/ghz3.bin</code> has the entry as <code>2230 0000 A2 00</code>, and the re-assembly reproduces the ROM byte only with that reading.</p>
+<p><a href="The_Dictionary.html#A_retail_bug_from_a_typo">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<h3 id="The_dated_entry">The dated entry</h3>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 9: Signed, Dated, and Slightly Sleep-Deprived</strong><br><strong>Signed and dated</strong></p>
+<div class="mw-collapsible-content">
+<p>Most of the tree’s dates are file timestamps (see <a href="The_Calendar.html">Chapter 7</a>). A handful were typed into the source by hand, and those are the good ones.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Where</th><th>Text</th><th>Meaning</th></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:995</code></a></td><td><code>clr.w mspeed(a0)  *3/12 naka</code></td><td>Yuji Naka, 12 March 1991: slipping off a steep slope now zeroes ground speed</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1271</code></a></td><td><code>*	move.w	#0,falltimer(a0)	*3/12 naka</code></td><td>the same day: landing no longer clears the slope-slip control lock</td></tr>
+<tr><td><a href="Module_Map.html#row-RIDECHK.ASM"><code>RIDECHK.ASM:238</code></a></td><td><code>*	addq.w	#4,d1		*4/18 naka</code></td><td>18 April 1991: the platform ride-on width is no longer padded by 4 px</td></tr>
+<tr><td><a href="Module_Map.html#row-DIRCOL.ASM"><code>DIRCOL.ASM:174</code></a></td><td><code>*n4/28	move.w	d0,d1</code></td><td>“n”, 28 April: the floor check now returns <em>both</em> sensor distances (below)</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:345-462</code></a></td><td>seven lines ending <code>;5/1 wed</code></td><td>1 May 1991, a Wednesday: the <a href="The_RAM_Map.html#row-zone_flag"><code>zone_flag</code></a> advance moved from the fly-away state to the give-up state, and Eggman’s platform collision turns off once he’s airborne</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:165</code></a></td><td><code>*91/05/15 y.naka</code></td><td>15 May 1991: the drowning-bubble wobble table doubled and its stray <code>$04</code> fixed. This is the REV01 change the disassembly gates on <code>Revision=0</code></td></tr>
+<tr><td><code>ZONE5ACT.LIB:1805</code></td><td><code>;dai2_3	９１／５／１４　中</code></td><td>14 May 1991, signed 中, presumably <em>Naka</em>. It heads the SYZ3 floating block at <code>$1F38,$0549</code> (object <code>$56</code>, subtype <code>$37</code>), which is in the disassembly’s REV01 <code>objpos/syz3 (JP1).bin</code> and absent from REV00’s. A dated REV01 layout fix. Its <code>dc.b</code> line (<code>:1807</code>) and its sibling <code>dai2_3</code> entry at <code>:1762</code> are the only space-indented lines in all six ACT files: a different editor, or a different person</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1981</code></a>, <code>:2357</code></td><td><code>*1312551355152213551355135513551655135513666135551655513555135555  by M.Yumie</code></td><td>a 64-digit string signed “M.Yumie”, above the animation table (and repeated in the old table after <code>end</code>). Not code. Meaning unknown</td></tr>
+<tr><td><a href="Module_Map.html#row-STAFF.ASM"><code>STAFF.ASM:61-323</code></a></td><td>mapping labels <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code></td><td>the credits’ staff pseudonyms, used as cell names in the sprite tool</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:7-8</code></a>, <code>:511-512</code></td><td><code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code> / <code>EEEEEE</code></td><td>“To get to the ending, search for this (six E’s)”: a grep bookmark on the <code>move.b #endingmd,gmmode</code> line</td></tr></tbody></table></div>
+<p><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#Signed_and_dated">Go to Chapter 9: Signed, Dated, and Slightly Sleep-Deprived →</a></p>
+</div>
+</div>
+<p><code>ZONE5ACT.LIB:1805</code>, <code>;dai2_3 ９１／５／１４　中</code>: the one dated edit in the data files.</p>
+<p>It heads <code>$1f38,$0549 dai2_act,$37</code>, exactly the one object REV01 adds to SYZ3 over REV00 (<code>objpos/syz3.bin</code> vs <code>syz3 (JP1).bin</code>). <code>中</code> is probably a person’s initial (inference).</p>
+<p>REV00’s header reads <code>(C)SEGA 1991.APR</code> (<code>MAIN.ASM:29</code>), consistent with REV01 work in May.</p>
+<h3 id="Comment_vocabulary">Comment vocabulary</h3>
+<p>Comments that differ from the <code>*_act</code> name:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Comment</th><th>Uses</th><th>Object</th></tr>
+<tr><td><code>;hashi pole</code></td><td>22×</td><td><code>bgspr_act</code> subtype 3</td></tr>
+<tr><td><code>;kage</code></td><td>74×</td><td><code>kageb_act</code></td></tr>
+<tr><td><code>;toge hashi</code></td><td>4×</td><td><code>thashi_act</code></td></tr>
+<tr><td><code>;yogan</code></td><td>4×</td><td><code>myogan_act</code></td></tr>
+<tr><td><code>;switch</code></td><td>4×</td><td><code>switch2_act</code></td></tr>
+<tr><td><code>;masin switch</code></td><td>5×</td><td><code>masin_act,$01</code></td></tr>
+<tr><td><code>;fetama0</code></td><td></td><td></td></tr>
+<tr><td><code>;dai2_3</code></td><td></td><td></td></tr></tbody></table></div>
+<h3 id="Ten_monitors_that_are_barriers">Ten monitors that are barriers</h3>
+<p><code>ZONE6ACT.LIB:1093-1371</code> has ten SBZ2 entries commented <code>;scoli</code> but coded <code>item_act+sflag,$11..$17</code>.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Ten monitors that should be walls</strong></p>
+<div class="mw-collapsible-content">
+<p><code>ZONE6ACT.LIB:1093-1371</code> has ten SBZ2 entries commented <code>;scoli</code> (the invisible solid barrier) but coded <code>item_act+sflag,$11..$17</code>. Those subtypes are exactly <a href="Symbol_Cross-Reference.html#row-scoli"><code>scoli</code></a>’s size codes, <code>$11</code>, <code>$13</code>, <code>$15</code> and <code>$17</code>, and far beyond <code>Ani_Monitor</code>’s ten entries. They’re in the retail placement, too: <code>objpos/sbz2.bin</code> has <code>04f0 03d0 a6 15</code> and friends.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Untested</th></tr>
+<tr><td style="padding:0 1.2em .4em;">Barrier size codes typed onto a monitor ID look like a copy-and-edit slip. What these ten objects actually do in-game hasn’t been checked.</td></tr></tbody></table>
+<table style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;"><ul><li>Sonic once curled only near the jump apex, bounced off walls with restitution ½ (the <code>SonAni_Warp</code> animations), un-rolled with Down, had a victory jump and a revivable death.</li><li>Monitors were once random. The Eggman monitor was a “dud”. <a href="The_RAM_Map.html#row-v_unused1"><code>v_unused1</code></a> is the aqualung.</li><li>Splats is complete in comments; its wall check became Yadrin’s. Obj19 was a rideable, pushable boulder on Sonic’s own physics. The “unused GHZ log” is the spike bridge’s art.</li><li>The prison capsule was an eight-hit boss, the teleporter a launcher, and the FZ plasma had a timetable whose index arithmetic still runs.</li></ul></td></tr></tbody></table>
+<p><a href="Cut_Gameplay.html#Ten_monitors_that_should_be_walls">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<h2 id="Platform_paths">Platform paths</h2>
+<p>The <code>kassya*</code> (LZ) and <code>beltc*</code> (SBZ) tables are <code>dc.w count-1</code>, then <code>dc.w $base+ddd,$base+ddd,$sub</code>.</p>
+<p>The in-chunk offset is in <strong>decimal</strong>: <code>$1000+120,$0200+026,$00</code> (<code>ZONE2ACT:2389</code>). The positions were read off as chunk + pixel.</p>
+<p>Each table is preceded by <code>*</code>-commented copies of the controller object entries (<code>ZONE2ACT:2380-2386</code>; <code>ZONE6ACT:1876-1893</code>):</p>
+<pre>;kassya
+*	dc.w	$1070,$0280+norv
+*	dc.b	kassya_act+nflag,$80</pre>
+<p>All 12 copies also exist as active entries in the act lists, e.g. <code>ZONE2ACT:293</code>, <code>:368</code>, <code>:952</code>, <code>:967</code>, <code>:1329</code>, <code>:1440</code> and <code>ZONE6ACT:364</code>, <code>:388</code>, <code>:421</code>, <code>:391</code>, <code>:826</code>, <code>:862</code>. They are cross-reference notes, not cut objects.</p>
+<h2 id="The_ending_list">The ending list</h2>
+<p><code>asettbl70</code> (<code>ACTTBL:91-319</code>) holds 57 animals, all <code>usagi_act</code>. Each is commented with a two-letter animal code and an index.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Code</th><th>Animal</th></tr>
+<tr><td><code>fl</code></td><td>flicky</td></tr>
+<tr><td><code>us</code></td><td>usagi (rabbit)</td></tr>
+<tr><td><code>pe</code></td><td>penguin</td></tr>
+<tr><td><code>az</code></td><td>azarashi (seal)</td></tr>
+<tr><td><code>bu</code></td><td>buta (pig)</td></tr>
+<tr><td><code>ni</code></td><td>niwatori (chicken)</td></tr>
+<tr><td><code>ri</code> / <code>re</code></td><td>risu (squirrel)</td></tr></tbody></table></div>
+<p>Subtype <code>$0A+n</code> selects the disassembly’s <code>Anml_EndVram</code> entry n:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Subtypes</th><th>Animal</th></tr>
+<tr><td><code>$0A-$0C</code></td><td>Flicky</td></tr>
+<tr><td><code>$0D-$0E</code></td><td>Rabbit</td></tr>
+<tr><td><code>$0F-$10</code></td><td>Penguin</td></tr>
+<tr><td><code>$11</code></td><td>Seal</td></tr>
+<tr><td><code>$12</code></td><td>Pig</td></tr>
+<tr><td><code>$13</code></td><td>Chicken</td></tr>
+<tr><td><code>$14</code></td><td>Squirrel</td></tr></tbody></table></div>
+<p>The comment numbers are slightly off: <code>az 8</code> is used for <code>$11</code> (index 7), <code>bu 7</code> for <code>$12</code> (index 8), and <code>us 0</code> for <code>$0d</code>.</p>
+<h2 id="Commented-out_entries">Commented-out entries</h2>
+<p><code>;</code>-commented lines (<code>;	dc.w …</code>) are cut objects. <code>*</code>-commented ones are the platform-path notes above. This is all of them. “In REV00?” compares with REV00’s objpos files (for LZ3, <code>lz3.bin</code>).</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Placements that were cut</strong></p>
+<div class="mw-collapsible-content">
+<p>The object-placement files keep a few entries commented out, absent from both retail revisions:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Zone</th><th>What</th><th>Where</th></tr>
+<tr><td>SBZ1</td><td>a <strong>Giant Ring after the goal</strong></td><td><code>ZONE6ACT.LIB:935-937</code></td></tr>
+<tr><td>SBZ2</td><td>a <strong>Giant Ring and five hidden bonuses</strong> around the signpost (the signpost itself stays)</td><td><code>ZONE6ACT.LIB:1829-1849</code></td></tr>
+<tr><td>GHZ2</td><td>two platforms</td><td><code>ZONE1ACT.LIB:1330-1347</code></td></tr>
+<tr><td>LZ1</td><td>a spike</td><td><code>ZONE2ACT.LIB:307</code></td></tr></tbody></table></div>
+<p><a href="Cut_Gameplay.html#Placements_that_were_cut">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File:lines</th><th>Act</th><th>Entry</th><th>In REV00?</th><th>In REV01?</th></tr>
+<tr><td><code>ZONE1ACT:1330-1332</code></td><td>GHZ2</td><td><code>shima_act,01</code> (platform) at <code>$1a40,$0218</code></td><td>no</td><td>no</td></tr>
+<tr><td><code>ZONE1ACT:1345-1347</code></td><td>GHZ2</td><td><code>shima_act,03</code> at <code>$1b30,$01e8</code></td><td>no</td><td>no</td></tr>
+<tr><td><code>ZONE2ACT:307-309</code></td><td>LZ1</td><td><code>;toge tate</code> <code>toge_act,$40</code> at <code>$1098,$0210+udrv</code></td><td>no</td><td>no</td></tr>
+<tr><td><code>ZONE2ACT:1445-1447</code></td><td>LZ3</td><td><code>;tekyu</code> <code>tekyu_act,$26</code> (spiked ball) at <code>$1320,$0410</code></td><td><strong>yes</strong></td><td>no</td></tr>
+<tr><td><code>ZONE2ACT:1523-1525</code></td><td>LZ3</td><td><code>;uni</code> <code>uni_act+sflag,$00</code> (Orbinaut) at <code>$1520,$04e0</code></td><td><strong>yes</strong></td><td>no</td></tr>
+<tr><td><code>ZONE6ACT:935-937</code></td><td>SBZ1</td><td><code>;bigring</code> at <code>$22b8,$02e0</code> (after the act’s last <code>bten</code> points)</td><td>no</td><td>no</td></tr>
+<tr><td><code>ZONE6ACT:1829-1849</code></td><td>SBZ2</td><td>five <code>;bten</code> (<code>$1ec0…$1f20</code>, y <code>$540-$578</code>) and <code>;bigring</code> at <code>$1f40,$0550</code>, around the still-active <code>gole</code> at <code>$1ee0,$05a4</code></td><td>no</td><td>no</td></tr></tbody></table></div>
+<h3 id="Changes_with_no_trace">Changes with no trace</h3>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>REV00 kept as comments</strong></p>
+<div class="mw-collapsible-content">
+<p>The tree is REV01 (<a href="Byte_for_Byte.html">Chapter 2</a>). But when the team made the REV01 changes in May 1991, they often commented out the REV00 line rather than deleting it. Every one of these matches an <code>if Revision=0</code> block in the disassembly:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>REV00 content</th></tr>
+<tr><td><a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM:36</code></a></td><td>the header <code>GM 00001009-00</code> and checksum <code>$264A</code></td></tr>
+<tr><td><a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:328-333</code></a></td><td>the four <code>…_vdp</code> scroll copies REV01 removed from <a href="Symbol_Cross-Reference.html#row-scroll"><code>DeformLayers</code></a> (two of them are plane z’s: <a href="Cut_Engine_Features.html#Plane_%E2%80%9Cz%E2%80%9D:_a_third_scroll_layer" class="tainted-link"><span style="color:#c00000;">Chapter 13</span></a>)</td></tr>
+<tr><td><a href="Module_Map.html#row-ETC.ASM"><code>ETC.ASM:272-305</code></a> (<a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a>), <code>:6</code></td><td><code>CalcSqrt</code>, REV00 only. <code>PLAYER</code>, <code>ADVA</code> and <code>ENDDEMO</code> still <code>.extern sqr</code></td></tr>
+<tr><td><a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:778</code></a></td><td>the demo input read marked <code>(old)</code> (<a href="The_Demo_Recorder.html" class="tainted-link"><span style="color:#c00000;">Chapter 16</span></a>)</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:159</code></a>, <code>:169</code></td><td>the drowning wobble row with its stray <code>$04</code></td></tr>
+<tr><td><a href="Module_Map.html#row-DEVTBL.ASM"><code>DEVTBL.ASM:210</code></a>, <code>:362-364</code>, <code>:464</code></td><td>PLC entries <code>Nem_LzSonic</code> (<code>mogakicg</code>, “struggling”), <code>Nem_Warp</code> (<code>backtocg</code>), <code>Nem_EndEggman</code> (<code>lboss</code>, “last boss”)</td></tr>
+<tr><td><a href="Module_Map.html#row-EDIT.ASM"><code>EDIT.ASM:351-365</code></a></td><td>the REV00 ending debug list: a bumper and 11 animals (<code>dc.w 02 *13</code>)</td></tr>
+<tr><td><a href="Module_Map.html#row-ADVA.ASM"><code>ADVA.ASM:581-603</code></a> (after <code>end</code>)</td><td>the level-select text in REV00 order</td></tr>
+<tr><td><code>MAPTBL.LIB:656-659</code></td><td>the REV00 SYZ background layout</td></tr>
+<tr><td><code>ZONE2ACT.LIB:1446</code>, <code>:1524</code></td><td>LZ3’s REV00-only <a href="Symbol_Cross-Reference.html#row-tekyu"><code>tekyu</code></a> and <a href="Symbol_Cross-Reference.html#row-uni"><code>uni</code></a> placements</td></tr></tbody></table></div>
+<p><a href="Fossils.html#REV00_kept_as_comments">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<p>These REV00→REV01 changes were edited or deleted in place:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Where</th><th>REV00</th><th>REV01</th></tr>
+<tr><td>LZ3</td><td><code>1580 0550 ac 0c</code> (Jaws)</td><td>gone</td></tr>
+<tr><td>LZ3</td><td><code>1bc0 0030 61 30</code>, <code>1be0 0030 61 30</code> (<code>dai3</code>)</td><td>gone</td></tr>
+<tr><td>LZ3 (<code>ZONE2ACT:1607-1609</code>)</td><td>spike <code>1720 0270+udrv toge $30</code></td><td>moved to a different list position</td></tr>
+<tr><td>GHZ3 (<code>ZONE1ACT:1900</code>)</td><td>spring y <code>$036f</code></td><td><code>$036e</code></td></tr>
+<tr><td>MZ1 (<code>ZONE3ACT:357-359</code>)</td><td><code>scoli</code> subtype <code>$00</code></td><td><code>$11</code></td></tr>
+<tr><td>SBZ1 (e.g. <code>ZONE6ACT:72-74</code>)</td><td>twelve <code>scoli</code> entries <code>$71</code></td><td><code>$70</code>, and y+8</td></tr></tbody></table></div>
+<p>REV01 additions: the SYZ3 <code>dai2,$37</code> dated 91/5/14 (<a href="#The_dated_entry">above</a>), and an LZ1 ring at <code>$0e90,$0054</code> (<code>ZONE2ACT:211-213</code>).</p>
+<h2 id="ACTTBL.EQU">ACTTBL.EQU</h2>
+<p><code>cf -eb acttbl.sym acttbl.equ</code> (<code>AL.BAT:68</code>) exports one symbol, checked against a re-assembly and the REV01 symbol map:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Symbol</th><th><code>.EQU</code> value</th><th>Assembled</th><th>Disassembly</th></tr>
+<tr id="row-ObjPos_Index"><td><code>asettbl</code></td><td><code>$06b000</code></td><td><code>$6B000</code></td><td><code>ObjPos_Index</code><sup><a href="Five_Images__One_Cartridge.html#ref-ObjPos_Index">6</a></sup><sup><a href="Cut_Engine_Features.html#ref-ObjPos_Index" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-ObjPos_Index">19</a></sup></td></tr></tbody></table></div>
+<p>Not exported: the per-act object-list labels, <code>kassya*</code> and <code>beltc*</code>. <code>TBL.EQU</code>, and how both files reach the program, are in <a href="The_Table_Image.html#TBL.EQU" class="tainted-link"><span style="color:#c00000;">The Table Image</span></a>.</p>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

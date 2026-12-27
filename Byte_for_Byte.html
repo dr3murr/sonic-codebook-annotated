@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte for Byte — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html" class="active">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Byte_for_Byte.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading">Byte for Byte</h1>
+      <div class="page-meta"><span class="badge-clean">0 verified false claims</span></div>
+    </div>
+    <p><em>Chapter 2</em><br><em>Provenance</em></p>
+<p>Old source trees turn up with a question attached: <em>is this the game, or just something close to it?</em> A tree from the right era might be a prototype, a regional build, or the state of somebody’s hard disk a fortnight before master.</p>
+<p>This one answers the question itself, because it kept its homework. Sitting in the top directory are the build outputs from the last time anybody pressed the button.</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#The_tree_kept_its_own_build">The tree kept its own build</a></li><li style="margin-left:0.0em"><a href="#The_header_remembers_REV00">The header remembers REV00</a></li><li style="margin-left:0.0em"><a href="#A_checksum_typed_by_hand">A checksum typed by hand</a></li><li style="margin-left:0.0em"><a href="#The_disassembly">The disassembly</a></li></ul></nav>
+<h2 id="The_tree_kept_its_own_build">The tree kept its own build</h2>
+<p>Three files are Motorola S-records, the plain-text format EPROM programmers and in-circuit emulators ate in 1991:</p>
+<ul><li><code>AC.S28</code>, the main program;</li><li><code>TBL.S28</code>, the tables image;</li><li><code>ACTTBL.S28</code>, the object-placement image.</li></ul>
+<p>Load them into an empty 512 KB image and compare with the two retail ROMs:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Output</th><th>Covers</th><th>Bytes</th><th>vs REV00</th><th>vs REV01</th></tr>
+<tr><td><code>AC.S28</code></td><td><code>$000000-$01E271</code></td><td>123,506</td><td>108,704 differ</td><td><strong>identical</strong></td></tr>
+<tr><td><code>TBL.S28</code></td><td><code>$062900-$06AF23</code></td><td>34,340</td><td>15,137 differ</td><td><strong>identical</strong></td></tr>
+<tr><td><code>ACTTBL.S28</code></td><td><code>$06B000-$071353</code></td><td>25,428</td><td>15,541 differ</td><td><strong>identical</strong></td></tr></tbody></table></div>
+<p>Every record checksum in all three files is valid. The only three bytes that differ from the local <code>rom/sonic_rev01.bin</code> are at <code>$1F0-$1F2</code>, where our dump has spaces and the source has <code>'JUE'</code>. The dump on disk is region-blanked. Put <code>JUE</code> back and its MD5 is <code>09dadb5071eb35050067a32462e39c5f</code>, which is exactly the hash the disassembly’s <code>chkbitperfect.lua</code> expects for REV01.</p>
+<p>So the tree’s own output, built on <strong>15 May 1991 at 14:50</strong>, <em>is</em> the retail REV01 program, byte for byte. This isn’t source “from the same era”. It’s REV01’s source.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Two roads to the same answer</th></tr>
+<tr><td style="padding:0 1.2em .4em;">The demo-recorder investigation reached REV01 first, from a single symbol. <code>AC.EVT</code> puts the unused demo data <a href="Symbol_Cross-Reference.html#row-swbufdat"><code id="ref-swbufdat">swbufdat</code></a> at <code>$40C2</code>. The Cutting Room Floor places that data at <code>$40C0</code> in REV00 and <code>$40C2</code> in REV01. The S-record comparison above settles it for the whole program. (<a href="The_Demo_Recorder.html" class="tainted-link"><span style="color:#c00000;">Chapter 16</span></a> has the recorder.)</td></tr></tbody></table>
+<h2 id="The_header_remembers_REV00">The header remembers REV00</h2>
+<p>The ROM header lives at the top of <a href="Module_Map.html#row-MAIN.ASM"><code id="ref-MAIN.ASM">MAIN.ASM</code></a>, and the REV00 version of one line is still there, commented out:</p>
+<pre>	dc.b	'SEGA MEGA DRIVE '	;100
+	dc.b	'(C)SEGA 1991.APR'	;110
+	...
+*	dc.b	'GM 00001009-00',$26,$4a	;180 good number &amp; check sum
+	dc.b	'GM 00004049-01',$af,$c7	;180 good number &amp; check sum
+	dc.b	'J               '		;190 controller
+	dc.l	$00000000,$0007ffff,$00ff0000,$00ffffff		;1a0
+	blkb	$40,' '				;1b0 - 1ef memo
+	dc.b	'JUE             '	;1f0</pre>
+<p><a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM:36-37</code></a>. Two things changed between revisions: the product code (<code>GM 00001009-00</code> → <code>GM 00004049-01</code>) and the checksum (<code>$264A</code> → <code>$AFC7</code>). Both sit on one <code>dc.b</code> line. The comment calls the checksum the “good number”. The date field says <code>1991.APR</code> in both revisions, so nobody updated it for either.</p>
+<h2 id="A_checksum_typed_by_hand">A checksum typed by hand</h2>
+<p>The checksum isn’t computed by the build. Somebody <strong>typed it into the source</strong>.</p>
+<p>That sounds odd until you look at how the ROM was put together. The boot code (<code>startinit</code>, <a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM:57-68</code></a>) sums every word from <code>$200</code> to the end address in the header, which is the whole 512 KB, and branches to <code>cs_error</code> if the sum doesn’t match the header word. But the 512 KB image is assembled from separately built pieces (<a href="Five_Images__One_Cartridge.html">Chapter 6</a>), and the program image is only one of them. Nothing in the build ever saw the finished cartridge, so the sum could only be known once a complete image existed.</p>
+<p>So the release workflow went like this:</p>
+<ol><li>Build everything.</li><li>Sum the full image.</li><li>Type the result into <a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM</code></a>.</li><li>Relink.</li></ol>
+<p>The file timestamps catch the last lap in the act:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th></tr>
+<tr><td><code>TBL.S28</code>, <a href="Symbol_Cross-Reference.html#row-TBL.EQU"><code id="ref-TBL.EQU">TBL.EQU</code></a></td><td>1991-05-14 06:14</td></tr>
+<tr><td><code>ACTTBL.S28</code>, <a href="Symbol_Cross-Reference.html#row-ACTTBL.EQU"><code id="ref-ACTTBL.EQU">ACTTBL.EQU</code></a></td><td>1991-05-15 14:08</td></tr>
+<tr><td><a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM</code></a></td><td>1991-05-15 <strong>14:45:52</strong></td></tr>
+<tr><td><code>AC.S28</code></td><td>1991-05-15 <strong>14:50:04</strong></td></tr>
+<tr><td><code>AC.EVT</code></td><td>1991-05-15 14:50:38</td></tr></tbody></table></div>
+<p>The checksum edit and the final link are four minutes apart, and the symbol file follows 34 seconds later.</p>
+<table class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The boot checksum loop</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><pre>startinit:			;power_on initial
+	movea.l	#cs_startadr,a0
+	movea.l	#cs_endadr,a1
+	move.l	(a1),d0
+	moveq	#0,d1
+?loop0:
+	add.w	(a0)+,d1
+	cmp.l	a0,d0
+	bcc.b	?loop0
+	movea.l	#cs_dataadr,a1
+	cmp.w	(a1),d1
+	bne.w	cs_error
+*	nop
+*	nop</pre>
+<p>The equates are at <a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM:10-12</code></a>: <code>cs_startadr equ $200</code> (just past the header), <code>cs_endadr equ $1a4</code> (the header’s ROM-end longword, <code>$0007FFFF</code>) and <code>cs_dataadr equ $18e</code> (the checksum word). So the loop walks the whole cartridge. The two commented-out <code>nop</code>s straight after <code>bne.w cs_error</code> are exactly the size of a <code>bne.w</code>.</p></td></tr></tbody></table>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> The two <code>nop</code>s</th></tr>
+<tr><td style="padding:0 1.2em .4em;">A dev build could overwrite the checksum branch with two <code>nop</code>s without moving any code. That’s the likely reason they’re sitting there, but nothing in the tree says so.</td></tr></tbody></table>
+<h2 id="The_disassembly">The disassembly</h2>
+<p>The disassembly in this book is the Sonic Retro AS disassembly, February 2026 snapshot (<code>s1disasm-AS_2026-02</code>). Every disassembly path, line number and comment quoted here is from that copy. One comparison in <a href="Cut_Engine_Features.html#The_split_that_Sonic_2_shipped" class="tainted-link"><span style="color:#c00000;">Chapter 13</span></a> also cites the Sonic Retro <em>Sonic 2</em> disassembly, always by its file name, <code>s2.asm</code>. Everywhere else, “the disassembly” means Sonic 1’s. It builds a <strong>bit-perfect REV01</strong> (<code>Revision = 1</code>, MD5 <code>09dadb50…</code>), and every address in the book comes from that build’s AS symbol map (<code>-g MAP</code>). An original symbol and a disassembly label are matched only when they sit at the same REV01 address.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;"><ul><li>The tree’s own S-records equal the REV01 ROM over every byte they cover. This is REV01’s source.</li><li>REV00’s header line survives as a comment, with its product code and checksum.</li><li>The checksum was typed in by hand at 14:45 on 15 May 1991, and the final link ran at 14:50.</li><li>Addresses in this book are REV01, from a bit-perfect build of the disassembly.</li></ul></td></tr></tbody></table>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

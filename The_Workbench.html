@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Workbench — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html" class="active">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/The_Workbench.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading">The Workbench</h1>
+      <div class="page-meta"><span class="badge-clean">0 verified false claims</span></div>
+    </div>
+    <p><em>Chapter 4</em><br><em>Toolchain</em></p>
+<p>The disassembly tells you what the game does. The tree also tells you how it was <strong>made</strong>, down to the command lines. Seven batch files, a link file and nine debugger scripts are enough to rebuild a developer’s day in 1991: edit on a PC, assemble to a RAM disk, link, and push the result into an in-circuit emulator plugged into a Mega Drive.</p>
+<figure class="wiki-figure"><a href="https://files.hiddenpalace.org/a/aa/Sonic_Source_Code_Notes_build_pipeline.svg" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/a/aa/Sonic_Source_Code_Notes_build_pipeline.svg" alt="Build pipeline: ASM files through x68k to the h: RAM disk, linked by l68 into ac.s28; the table image linked separately and exported as TBL.EQU back into the program link; data and sound images joined in the ICE" loading="lazy"></a><figcaption><strong>A build, end to end</strong>, from <code>AL.BAT</code>, <code>AL.LNK</code>, <code>RC.BAT</code>, <code>P.BAT</code> and <code>S.CMD</code>. Three lanes produce five S-records, and only the program lane and the table lane are in the tree. The red arrow is the trick that ties them together: the table image exports its addresses as <code>EQU</code>s, and the program links against them.</figcaption></figure>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#The_programs">The programs</a></li><li style="margin-left:0.0em"><a href="#AL.BAT:_a_1989_batch_file_runs_the_show">AL.BAT: a 1989 batch file runs the show</a></li><li style="margin-left:0.0em"><a href="#h:_is_a_RAM_disk">h: is a RAM disk</a></li><li style="margin-left:0.0em"><a href="#Separate_images%2C_joined_by_EQU_files">Separate images, joined by EQU files</a></li><li style="margin-left:0.0em"><a href="#Shipping_a_build">Shipping a build</a></li><li style="margin-left:0.0em"><a href="#The_assembler_dialect">The assembler dialect</a></li><li style="margin-left:0.0em"><a href="#The_development_machine">The development machine</a></li><li style="margin-left:0.0em"><a href="#The_crib_sheet">The crib sheet</a></li></ul></nav>
+<h2 id="The_programs">The programs</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Program</th><th>Used as</th><th>Role</th></tr>
+<tr><td><code>x68k</code></td><td><code>x68k -q main h:main</code></td><td>2500AD’s 68000 cross-assembler for MS-DOS. <code>-q</code> = quiet. Source from the current directory, object to <code>h:</code></td></tr>
+<tr><td><code>l68</code></td><td><code>l68 al</code>, <code>l68 -q al</code>, <code>l68 -c tbl -s</code></td><td>the matching linker. <code>al</code> is the response file <code>AL.LNK</code>. <code>-c … -s</code> links one module to an S-record plus a symbol file</td></tr>
+<tr><td><code>cf</code></td><td><code>cf -zb h:ac.sym h:ac.evt</code>, <code>cf -eb tbl.sym tbl.equ</code></td><td>symbol-file converter. <code>-zb</code> writes the ICE’s symbol table (<code>.evt</code>). <code>-eb</code> writes an assembler <code>EQU</code> file</td></tr>
+<tr><td><code>erx68k</code></td><td><code>erx68k bh</code></td><td>the ICE host program. Runs <code>&lt;name>.CMD</code> (<a href="The_ICE_Age.html" class="tainted-link"><span style="color:#c00000;">Chapter 5</span></a>)</td></tr>
+<tr><td><code>batkey</code></td><td><code>A.BAT</code></td><td>keypress-to-ERRORLEVEL utility, used only in a test</td></tr></tbody></table></div>
+<table style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> Not that X68000</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><code>x68k</code> is 2500AD Software’s MS-DOS 68000 cross-assembler. It has nothing to do with Sharp’s X68000 computer, which is the easy misreading of the name. This matches Clownacy’s independent conclusion that the game was assembled with 2500AD tools.</td></tr></tbody></table>
+<h2 id="AL.BAT:_a_1989_batch_file_runs_the_show">AL.BAT: a 1989 batch file runs the show</h2>
+<p><code>AL.BAT</code> introduces itself as a general “assemble-link batch program <strong>Ver1.0 (1989.7.14)</strong>”. It’s a tool from an earlier project and older than Sonic. Its one Japanese line sits above the module list:</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> AL.BAT:82</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><p><code>rem 以下にＡＳＭファイルを追加してください。</code></p>
+<p>“Please add ASM files below.”</p></td></tr></tbody></table>
+<p>So the full-rebuild list was maintained by hand, by whoever added a module. The modes:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Invocation</th><th>What it does</th></tr>
+<tr><td><code>al main game …</code></td><td>assemble the named modules to <code>h:</code>, link everything (<code>l68 -q al</code>), make <code>ac.evt</code>, start the ICE with <code>BH.CMD</code></td></tr>
+<tr><td><code>al all</code></td><td>assemble all 112 modules (the list in <code>AL.BAT</code>), then <code>goto data</code> (<code>AL.BAT:196</code>)</td></tr>
+<tr><td><code>al data</code></td><td>assemble <code>data\data</code> and link, start the ICE with <code>SH.CMD</code></td></tr>
+<tr><td><code>al tbl</code> / <code>al acttbl</code></td><td>build the table image on its own (<code>l68 -c tbl -s</code>), export its symbols as <a href="Symbol_Cross-Reference.html#row-TBL.EQU"><code id="ref-TBL.EQU">TBL.EQU</code></a>/<a href="Symbol_Cross-Reference.html#row-ACTTBL.EQU"><code id="ref-ACTTBL.EQU">ACTTBL.EQU</code></a>, relink the program, start the ICE with <code>BT.CMD</code></td></tr>
+<tr><td><code>al - name</code></td><td>build any module on its own and export an <code>EQU</code> file</td></tr>
+<tr><td><code>al l</code></td><td>link only, start the ICE with <code>BH.CMD</code></td></tr>
+<tr><td><code>al d</code></td><td><code>dir *.asm</code></td></tr></tbody></table></div>
+<p>Note the shape of a normal day: <code>al game player</code> reassembles two files and drops you straight into the debugger.</p>
+<h2 id="h:_is_a_RAM_disk">h: is a RAM disk</h2>
+<p>Objects, the linked <code>ac.*</code> files and the symbol file all go to <code>h:</code>. The very first thing <code>AL.BAT</code> does is:</p>
+<pre>if exist h:main.obj goto start
+copy obj\*.obj h:</pre>
+<p>In other words, if the drive has come up empty, restore it. That’s what a RAM disk does after a reboot. <code>RC.BAT</code> (<code>copy h:*.obj obj</code>, <code>copy h:ac.*</code>) saves it back, and <code>SH.CMD</code> ends with <code>exec rc</code>, so a debugging session started from it saves its results automatically. The <code>AC.S28</code>/<code>AC.EVT</code> in the tree are such saved copies.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Why a RAM disk?</th></tr>
+<tr><td style="padding:0 1.2em .4em;">Fifty thousand lines of assembly over 112 modules, on a 1990 hard disk. Keeping every object file in RAM makes the assemble-link-debug loop fast.</td></tr></tbody></table>
+<h2 id="Separate_images,_joined_by_EQU_files">Separate images, joined by EQU files</h2>
+<p><code>TBL.ASM</code> (<code>org $62900</code>) and <code>ACTTBL.ASM</code> (<code>org $6B000</code>) aren’t linked into the program. Each is linked as its own S-record, and its public symbols are exported with <code>cf -eb</code> into <a href="Symbol_Cross-Reference.html#row-TBL.EQU"><code>TBL.EQU</code></a>/<a href="Symbol_Cross-Reference.html#row-ACTTBL.EQU"><code>ACTTBL.EQU</code></a>. Those files hold absolute <code>equ</code> lines that the program picks up through <code>.extern</code>.</p>
+<p>That one fact explains two things you can see in the disassembly:</p>
+<ul><li>why <a href="Symbol_Cross-Reference.html#row-TBL.EQU"><code>TBL.EQU</code></a> lists <a href="The_Table_Image.html#row-scdtbl" class="tainted-link"><span style="color:#c00000;"><code id="ref-scdtbl" style="color:#c00000;">scdtbl</code></span></a> and <a href="The_Table_Image.html#row-scdtblwk" class="tainted-link"><span style="color:#c00000;"><code id="ref-scdtblwk" style="color:#c00000;">scdtblwk</code></span></a> at the same address (<a href="Foot_Collision.html">Chapter 17</a>);</li><li>why the disassembly has “padding” between the program, the data and the tables (<a href="Five_Images__One_Cartridge.html">Chapter 6</a>).</li></ul>
+<p><strong><code>AL.LNK</code></strong> is <code>l68</code>’s response file: each object (<code>h:main</code> … <code>h:devtbl</code>, then <code>h:data</code>) followed by <code>_</code> lines, then the output name <code>h:ac</code> and <code>s</code>.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Reading AL.LNK</th></tr>
+<tr><td style="padding:0 1.2em .4em;">The layout looks like answers to the linker’s interactive prompts, with <code>s</code> choosing S-record output. There’s no <code>l68</code> documentation in the tree to confirm it.</td></tr></tbody></table>
+<h2 id="Shipping_a_build">Shipping a build</h2>
+<p>Four batch files move finished builds around:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Date</th><th>Commands</th><th>Reading</th></tr>
+<tr><td><code>P.BAT</code></td><td>1991-01-06</td><td><code>copy h:ac.s28 prn</code> / <a href="Symbol_Cross-Reference.html#row-pause"><code id="ref-pause">pause</code></a> / <code>copy tbl.s28 prn</code> / … <code>data\data0-6.s28</code> … <code>sound\hegbnk.s28</code></td><td>sends every S-record to <code>prn</code>, pausing between files</td></tr>
+<tr><td><code>RC.BAT</code></td><td>1990-10-16</td><td><code>copy h:*.obj obj</code>, <code>copy h:ac.*</code></td><td>save the RAM disk</td></tr>
+<tr><td><code>YY.BAT</code></td><td>1991-04-22</td><td>copy <code>data0-6.s28</code>, <code>tbl.s28</code>, <code>acttbl.s28</code>, <code>actequ.lib</code>, <code>h:ac.*</code> to <code>c:</code></td><td>hand-off of a full build, still in 7 data pieces</td></tr>
+<tr><td><code>Y.BAT</code></td><td>1991-04-25</td><td>copy <code>actequ.lib</code>, <code>data\data.s28</code> (one file), <code>h:ac.*</code> to <code>c:</code>; <code>tbl</code>, <code>acttbl</code>, <code>hegbnk</code> to <code>d:</code></td><td>the same, after the data merge</td></tr>
+<tr><td><code>YYY.BAT</code></td><td>1991-04-29</td><td><code>copy h:ac.* c:</code>, <code>copy acttbl.s28 d:</code></td><td>program and placement only</td></tr></tbody></table></div>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> One chip per pause</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><code>P.BAT</code> plausibly fed an EPROM programmer on the parallel port, one chip per <a href="Symbol_Cross-Reference.html#row-pause"><code>pause</code></a>. Its date is four days before the January 1991 CES, for which <code>SONIC.DOC</code> scheduled a “CES ROM” (<a href="The_Calendar.html">Chapter 7</a>).</td></tr></tbody></table>
+<p><code>ACTEQU.LIB</code>, the object-ID equates, travels with both full hand-offs. Whoever received the build also needed the object IDs, which fits an object-placement editor on another machine (inference).</p>
+<h2 id="The_assembler_dialect">The assembler dialect</h2>
+<p>If you’ve only read the AS disassembly, the original’s syntax takes a few minutes to get used to:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Feature</th><th>Example</th><th>Note</th></tr>
+<tr><td>Comment line</td><td><code>*</code> in column 1</td><td>most commented-out code uses it</td></tr>
+<tr><td>Comment</td><td><code>;</code> anywhere</td><td></td></tr>
+<tr><td>Block comment</td><td><code>comment @</code> … <code>@</code></td><td>any delimiter character works. Here it’s nearly always <code>@</code></td></tr>
+<tr><td>Local label</td><td><code>?loop</code>, <code>?jump2</code>, <code>?end</code></td><td>scoped between ordinary labels, like the disassembly’s <code>.loop</code></td></tr>
+<tr><td>Module linkage</td><td><code>.public</code>, <code>.extern</code>, <code>.xref</code>, <code>.PUBLIC</code></td><td><code>.xref</code> and upper case appear only in the boss files (BOSS2–7, B7ETC), <a href="Module_Map.html#row-EDIT.ASM"><code id="ref-EDIT.ASM">EDIT.ASM</code></a> and <a href="Module_Map.html#row-FRIEND.ASM"><code id="ref-FRIEND.ASM">FRIEND.ASM</code></a></td></tr>
+<tr><td>Listing control</td><td><code>list off</code> / <code>list on</code></td><td>around the two standard includes in every module</td></tr>
+<tr><td>Fill</td><td><code>blkl 13,error_pro</code>, <code>blkb $40,' '</code></td><td><a href="Module_Map.html#row-MAIN.ASM"><code id="ref-MAIN.ASM">MAIN.ASM</code></a> calls <code>blkl</code> “assembler’s macro (size,value)”</td></tr>
+<tr><td>Data</td><td><code>dc.b/w/l</code>, and <code>db/dw/dl</code></td><td><code>db/dw/dl</code> only in <code>ICD_BLK4.PRG</code>, Sega’s shared file</td></tr>
+<tr><td>Location</td><td><code>usasp0 equ $</code></td><td><code>$</code> = current location, used for mapping-frame labels</td></tr>
+<tr><td>Binary literal</td><td><code>0000000000011100b</code></td><td>suffix form (the game-mode mask in <a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM</code></a>)</td></tr>
+<tr><td>Origin</td><td><code>org $62900</code></td><td><code>TBL.ASM</code> only</td></tr>
+<tr><td>Export all</td><td><code>globals on</code></td><td>live in <code>GAME</code>, <code>PLAYER</code>, <code>SCROLL</code> and <a href="Module_Map.html#row-SPGAME.ASM"><code id="ref-SPGAME.ASM">SPGAME.ASM</code></a>, which is why private labels such as <a href="Symbol_Cross-Reference.html#row-ballchk"><code id="ref-ballchk">ballchk</code></a> reach <code>AC.EVT</code>; commented out (<code>* globals on</code>) everywhere else</td></tr>
+<tr><td>End</td><td><code>end</code></td><td>nothing after it is assembled (<a href="Fossils.html">Chapter 15</a>)</td></tr></tbody></table></div>
+<table class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> Even addresses for free</th></tr>
+<tr><td style="padding:0 1.2em .4em;">When <code>TBL.ASM</code> and <code>ACTTBL.ASM</code> are reassembled with a small throwaway assembler, both images match REV01 byte for byte, but only if <strong>every label is aligned to an even address</strong>. x68k must do that silently. The disassembly’s scattered <code>even</code> directives stand in for it. Details in <a href="The_Dictionary.html">Chapter 18</a>.</td></tr></tbody></table>
+<h2 id="The_development_machine">The development machine</h2>
+<p>Two details point at a <strong>NEC PC-98</strong> rather than a generic DOS PC:</p>
+<ul><li><strong>PC-98 box-drawing codes.</strong> <a href="Module_Map.html#row-BOSS4.ASM"><code id="ref-BOSS4.ASM">BOSS4.ASM</code></a>, <a href="Module_Map.html#row-BOSS6.ASM"><code id="ref-BOSS6.ASM">BOSS6.ASM</code></a>, <a href="Module_Map.html#row-BOSS7.ASM"><code id="ref-BOSS7.ASM">BOSS7.ASM</code></a> and <a href="Module_Map.html#row-B7ETC.ASM"><code id="ref-B7ETC.ASM">B7ETC.ASM</code></a> draw boxes round <code>ＥＸＩＴ</code> and <code>ＥＮＴＲＡＮＣＥ</code> using the bytes <code>$86 $A2/$A4/$AE/$B2/$B6/$BA</code>. Those are NEC’s half-width line-drawing characters. They aren’t valid CP932, so strict decoders fail on those files (<code>iconv</code> stops at <a href="Module_Map.html#row-BOSS4.ASM"><code>BOSS4.ASM:68</code></a>. Use <code>iconv -c</code>).</li><li><strong>Full-width Shift-JIS everywhere</strong>, and half-width katakana in comments.</li></ul>
+<p>Secondary accounts already describe a PC-98 driving Sega’s ZAX ICE (<a href="The_ICE_Age.html" class="tainted-link"><span style="color:#c00000;">Chapter 5</span></a>). The box characters are first-hand evidence from the files themselves.</p>
+<pre>┌────┐
+│ＥＸＩＴ│      erase_status:  jmp  frameout
+└────┘</pre>
+<h2 id="The_crib_sheet">The crib sheet</h2>
+<p>The working directory also holds <code>68K.LIB</code>, dated 21 August 1990. Despite the extension it isn’t an include file: nothing includes it, and feeding it to the assembler would fail. It’s a one-page reference card for choosing the right <code>Bcc</code> after a <code>CMP</code>. Its whole point is one parenthesis: <code>CMP X,Y</code> computes <strong>Y − X</strong>.</p>
+<pre>CMP  X,Y      (computes Y − X)
+
+Condition     Unsigned   Signed
+X &lt;  Y        HI         GT
+X &lt;= Y        CC         GE
+X =  Y        EQ         EQ
+X&#32;!= Y        NE         NE
+X >  Y        CS         LT
+X >= Y        LS         LE</pre>
+<p>The table is correct, and somebody still needed it: <a href="Module_Map.html#row-FCOL.ASM"><code id="ref-FCOL.ASM">FCOL.ASM:167</code></a> carries a <code>ble.b ?jump *>=</code> comment from a programmer checking which way a comparison goes. The full card, its Japanese and the translator’s notes are in <a href="The_Paper_Trail.html#68K.LIB:_the_Bcc_crib_sheet">Appendix M</a>.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;"><ul><li>The toolchain was 2500AD <code>x68k</code>/<code>l68</code>, a symbol converter <code>cf</code>, and the ICE host <code>erx68k</code>, driven by a 1989 batch file.</li><li>Builds lived on a RAM disk, <code>h:</code>, backed up to <code>obj\</code> by <code>RC.BAT</code>.</li><li>The table images were built separately and linked to the program through exported <code>EQU</code> files.</li><li>PC-98 box-drawing bytes in four boss files show the machine was a NEC PC-98.</li></ul></td></tr></tbody></table>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

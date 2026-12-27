@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Press Start — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html" class="active">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Before_You_Press_Start.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading">Before You Press Start</h1>
+      <div class="page-meta"><span class="badge-clean">0 verified false claims</span></div>
+    </div>
+    <p><em>How to read this book</em></p>
+<p>Between the spring of 1990 and May 1991, a small team at Sega worked on a 68000 program that would become <em>Sonic the Hedgehog</em>. Its source tree survives: 162 files of Shift-JIS assembly, batch files, debugger scripts and notes. The oldest is dated April 1990, and the newest was saved on the afternoon of 15 May 1991.</p>
+<p>For thirty years the community has known the game through the <strong>Sonic Retro disassembly</strong>. That’s a careful reconstruction, and its labels, comments and guesses are how most of us learned the engine. This book sets the two side by side and asks one question over and over: <em>what does the original tell us that the disassembly can’t?</em></p>
+<p>Quite a lot, it turns out. Real names for nearly every routine. Cut badniks with their full code still attached. A third scroll plane. A rolling boulder. The answer to “why are there three <code>nop</code>s here?” And a programmer leaving <code>EEEEEE</code> in the final boss so they could find the ending with a text search.</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#The_codebases">The codebases</a></li><li style="margin-left:0.0em"><a href="#Conventions">Conventions</a></li><li style="margin-left:0.0em"><a href="#Reading_the_call-outs">Reading the call-outs</a></li><li style="margin-left:0.0em"><a href="#How_we_know">How we know</a></li></ul></nav>
+<h2 id="The_codebases">The codebases</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Name in this book</th><th>What it is</th></tr>
+<tr><td><strong>the original</strong> (or “the tree”)</td><td>Sonic Team’s source, Apr 1990 – May 1991</td></tr>
+<tr><td><strong>the disassembly</strong> (or “the disasm”)</td><td>Sonic Retro’s AS disassembly, February 2026 snapshot (<code>s1disasm-AS_2026-02</code>)</td></tr>
+<tr><td><strong>REV00 / REV01</strong></td><td>the two retail ROMs (US June 1991 / Japan July 1991)</td></tr>
+<tr><td><strong>the prototype</strong></td><td>a prototype ROM built from the same tree in early 1991 (<a href="The_Prototype.html" class="tainted-link"><span style="color:#c00000;">Chapter 8</span></a>)</td></tr></tbody></table></div>
+<h2 id="Conventions">Conventions</h2>
+<ul><li><code>FILE.ASM:123</code> is line 123 of a file in the original tree. Those files are Shift-JIS with CRLF line ends, so read them with <code>iconv -f CP932</code>. Four boss files trip a strict decoder: see <a href="The_Workbench.html#The_development_machine">Chapter 4</a>.</li><li>Disassembly paths are relative to <code>s1disasm-AS_2026-02\</code>. Every <strong>address</strong> comes from a bit-perfect REV01 build of it, with an AS symbol map. An original symbol and a disassembly label are only called “the same” when they sit at the same REV01 address.</li><li>Original symbols are lower case, as written (<code>fcol</code>, <code>scdchk</code>, <code>swbufset</code>). Disassembly labels keep their own case (<code>Sonic_AnglePos</code>, <code>FindFloor</code>, <code>MoveSonicInDemo</code>).</li><li>The original’s assembler treats <code>*</code> in column 1 as a comment. When you see <code>*	move.w	#0,xspeed(a0)</code>, that’s a line someone switched off.</li></ul>
+<h2 id="Reading_the_call-outs">Reading the call-outs</h2>
+<p>The main text tells the story. Anything that’s denser than the story needs goes in a box.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;">A side fact worth picking up on the way past.</td></tr></tbody></table>
+<table class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;">68000-level detail, folded away by default. Open it when you want the registers, the bytes and the line numbers.</td></tr></tbody></table>
+<table style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;">A bug, a trap, or a comment that says one thing while the code does another.</td></tr></tbody></table>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;">Inference. Everything outside these boxes was read straight off the source, the disassembly or the ROM. Anything inside is our best reading of the evidence.</td></tr></tbody></table>
+<table style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;">Japanese text from the tree, with a translation.</td></tr></tbody></table>
+<table style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;">Each chapter ends with one of these: what you now know that the disassembly couldn’t tell you.</td></tr></tbody></table>
+<h2 id="How_we_know">How we know</h2>
+<p>The method, in one paragraph. The newer disassembly was built bit-perfect to REV01 with a symbol map. Every public symbol in the original’s own symbol file (<code>AC.EVT</code>) was matched to a disassembly label by address. The tree’s own build outputs were compared byte for byte with both retail ROMs (<a href="Byte_for_Byte.html">Chapter 2</a>). The two table images were re-assembled from source with a small throwaway assembler, and they match too. Every commented-out line, <code>comment</code> block and post-<code>end</code> fragment in all 120 modules was inventoried (<a href="Unused_Code__Engine_Files.html" class="tainted-link"><span style="color:#c00000;">the unused-code inventory</span></a>). The Japanese was translated in full (<a href="Source_Comments__Translated.html" class="tainted-link"><span style="color:#c00000;">Appendix N</span></a>, <a href="Boss_Comments__Translated.html" class="tainted-link"><span style="color:#c00000;">Appendix O</span></a>).</p>
+<p>The investigation ran in two passes: the demo recorder on 2026-09-20, and the whole tree on 2026-11-20. This book reorganises both, and the claims were re-checked against the source while it was written.</p>
+<p>Ready? Press Start.</p>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

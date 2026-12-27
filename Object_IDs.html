@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object IDs — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link active">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Object_IDs.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading tainted-page-title">Object IDs</h1>
+      <div class="page-meta"><span class="badge-tainted">1 false claim · 1 header</span></div>
+    </div>
+    <p><em>Appendix E</em><br><em>All 140, translated</em></p>
+<p>Every object ID in <code>ACTEQU.LIB</code>, <code>$01</code> to <code>$8C</code>, with its original name, a translation of that name and the disassembly’s <code>id_</code> constant. The routine has the same name without the <code>id_</code>, except for the placeholders <code>$02-$07</code>, whose routine is shown in brackets.</p>
+<p>The first column is the <code>ACTEQU.LIB</code> line. “Placed” counts the object’s entries in the object-placement files (<a href="Object_Placement.html" class="tainted-link"><span style="color:#c00000;">Object Placement</span></a>). A blank means none.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>ACTEQU.LIB: 140 objects</strong></p>
+<div class="mw-collapsible-content">
+<p><code>ACTEQU.LIB</code> names every object ID, and matches the list in <code>EQU.LIB</code>. The names are romaji or English: <a href="Symbol_Cross-Reference.html#row-hashi"><code>hashi</code></a> (橋, bridge), <a href="Symbol_Cross-Reference.html#row-kani"><code>kani</code></a> (crab, the Crabmeat), <a href="Symbol_Cross-Reference.html#row-hachi"><code>hachi</code></a> (bee, the Buzz Bomber), <a href="Symbol_Cross-Reference.html#row-usa"><code>usa</code></a> (rabbit, Splats), <a href="Symbol_Cross-Reference.html#row-imo"><code>imo</code></a> (<em>imomushi</em>, caterpillar), <a href="Symbol_Cross-Reference.html#row-save"><code>save</code></a> (the lamppost), <a href="Symbol_Cross-Reference.html#row-BossPlasma"><code>lamp</code></a> (the FZ plasma launcher, the disassembly’s <a href="Symbol_Cross-Reference.html#row-BossPlasma"><code>BossPlasma</code></a>). Blank objects get their real names: <code>$10</code> is <a href="Symbol_Cross-Reference.html#row-play02"><code>play02</code></a>, <code>$19</code> is <a href="Symbol_Cross-Reference.html#row-ball"><code>ball</code></a>, <code>$4F</code> is <a href="Symbol_Cross-Reference.html#row-usa"><code>usa</code></a>, and <code>$02-$07</code> are the placeholders <code>act01…act06</code>. All of them are translated in <a href="Object_IDs.html" class="tainted-link"><span style="color:#c00000;">Appendix E</span></a>.</p>
+<p><a href="The_Dictionary.html#ACTEQU.LIB:_140_objects">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>The short version, with the best names. This page has all of them.</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#ACTEQU.LIB">ACTEQU.LIB</a></li><li style="margin-left:0.0em"><a href="#%2401%E2%80%93%240F:_players%2C_placeholders%2C_title_screen">$01–$0F: players, placeholders, title screen</a></li><li style="margin-left:0.0em"><a href="#%2410%E2%80%93%241F:_player_2%2C_bridges%2C_platforms">$10–$1F: player 2, bridges, platforms</a></li><li style="margin-left:0.0em"><a href="#%2420%E2%80%93%242F:_rings%2C_monitors%2C_the_first_badniks">$20–$2F: rings, monitors, the first badniks</a></li><li style="margin-left:0.0em"><a href="#%2430%E2%80%93%243F:_cards%2C_spikes%2C_the_GHZ_boss">$30–$3F: cards, spikes, the GHZ boss</a></li><li style="margin-left:0.0em"><a href="#%2440%E2%80%93%244F:_springs%2C_bumpers%2C_lava">$40–$4F: springs, bumpers, lava</a></li><li style="margin-left:0.0em"><a href="#%2450%E2%80%93%245F:_MZ%2C_SYZ_and_SLZ_objects">$50–$5F: MZ, SYZ and SLZ objects</a></li><li style="margin-left:0.0em"><a href="#%2460%E2%80%93%246F:_LZ_and_SBZ_objects">$60–$6F: LZ and SBZ objects</a></li><li style="margin-left:0.0em"><a href="#%2470%E2%80%93%247F:_barriers%2C_bosses%2C_lampposts%2C_results">$70–$7F: barriers, bosses, lampposts, results</a></li><li style="margin-left:0.0em"><a href="#%2480%E2%80%93%248C:_continue%2C_SBZ_and_FZ_bosses%2C_ending">$80–$8C: continue, SBZ and FZ bosses, ending</a></li><li style="margin-left:0.0em"><a href="#Name_notes" class="tainted-toc">Name notes</a></li></ul></nav>
+<h2 id="ACTEQU.LIB">ACTEQU.LIB</h2>
+<p><code>ACTEQU.LIB</code> (145 lines) is <code>EQU.LIB:153-296</code> verbatim. Only the <code>;----</code> header differs.</p>
+<p>It exists because <code>ACTTBL.ASM</code> is assembled on its own (<code>ACTTBL.ASM:3</code> <code>include actequ.lib</code>). That image needs only the object IDs, not <code>EQU.LIB</code>’s sections.</p>
+<p>The IDs are written in <strong>decimal</strong>: <code>hashi_act equ 17</code>.</p>
+<p>YY.BAT copies <code>actequ.lib</code> to <code>c:</code> together with <code>tbl.s28</code> and <code>acttbl.s28</code>. Y.BAT copies it to <code>c:</code> too, with the program, and sends <code>tbl</code>, <code>acttbl</code> and <code>hegbnk</code> to <code>d:</code>. Either way, whoever received a build also got the object IDs, which fits an object-placement editor on another machine (inference).</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 4: The Workbench</strong><br><strong>Shipping a build</strong></p>
+<div class="mw-collapsible-content">
+<p>Four batch files move finished builds around:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Date</th><th>Commands</th><th>Reading</th></tr>
+<tr><td><code>P.BAT</code></td><td>1991-01-06</td><td><code>copy h:ac.s28 prn</code> / <a href="Symbol_Cross-Reference.html#row-pause"><code>pause</code></a> / <code>copy tbl.s28 prn</code> / … <code>data\data0-6.s28</code> … <code>sound\hegbnk.s28</code></td><td>sends every S-record to <code>prn</code>, pausing between files</td></tr>
+<tr><td><code>RC.BAT</code></td><td>1990-10-16</td><td><code>copy h:*.obj obj</code>, <code>copy h:ac.*</code></td><td>save the RAM disk</td></tr>
+<tr><td><code>YY.BAT</code></td><td>1991-04-22</td><td>copy <code>data0-6.s28</code>, <code>tbl.s28</code>, <code>acttbl.s28</code>, <code>actequ.lib</code>, <code>h:ac.*</code> to <code>c:</code></td><td>hand-off of a full build, still in 7 data pieces</td></tr>
+<tr><td><code>Y.BAT</code></td><td>1991-04-25</td><td>copy <code>actequ.lib</code>, <code>data\data.s28</code> (one file), <code>h:ac.*</code> to <code>c:</code>; <code>tbl</code>, <code>acttbl</code>, <code>hegbnk</code> to <code>d:</code></td><td>the same, after the data merge</td></tr>
+<tr><td><code>YYY.BAT</code></td><td>1991-04-29</td><td><code>copy h:ac.* c:</code>, <code>copy acttbl.s28 d:</code></td><td>program and placement only</td></tr></tbody></table></div>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> One chip per pause</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><code>P.BAT</code> plausibly fed an EPROM programmer on the parallel port, one chip per <a href="Symbol_Cross-Reference.html#row-pause"><code>pause</code></a>. Its date is four days before the January 1991 CES, for which <code>SONIC.DOC</code> scheduled a “CES ROM” (<a href="The_Calendar.html">Chapter 7</a>).</td></tr></tbody></table>
+<p><a href="The_Workbench.html#Shipping_a_build">Go to Chapter 4: The Workbench →</a></p>
+</div>
+</div>
+<h2 id="$01–$0F:_players,_placeholders,_title_screen">$01–$0F: players, placeholders, title screen</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr><td><code>:5</code></td><td><code>$01</code></td><td><code>play00_act</code></td><td><code>id_SonicPlayer</code></td><td>player 00 (Sonic)</td><td></td></tr>
+<tr id="row-NullObject"><td><code>:6</code></td><td><code>$02</code></td><td><code>act01_act</code><sup><a href="Press_Start.html#ref-NullObject">1</a></sup><sup><a href="The_Prototype.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-NullObject">11</a></sup><sup><a href="Mysteries_Solved.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>id_Obj02</code> (<code>NullObject</code>)</td><td>placeholder</td><td></td></tr>
+<tr><td><code>:7</code></td><td><code>$03</code></td><td><code>act02_act</code><sup><a href="Press_Start.html#ref-NullObject">1</a></sup><sup><a href="The_Prototype.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-NullObject">11</a></sup><sup><a href="Mysteries_Solved.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>id_Obj03</code> (<code>NullObject</code>)</td><td>placeholder</td><td></td></tr>
+<tr><td><code>:8</code></td><td><code>$04</code></td><td><code>act03_act</code><sup><a href="Press_Start.html#ref-NullObject">1</a></sup><sup><a href="The_Prototype.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-NullObject">11</a></sup><sup><a href="Mysteries_Solved.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>id_Obj04</code> (<code>NullObject</code>)</td><td>placeholder</td><td></td></tr>
+<tr><td><code>:9</code></td><td><code>$05</code></td><td><code>act04_act</code><sup><a href="Press_Start.html#ref-NullObject">1</a></sup><sup><a href="The_Prototype.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-NullObject">11</a></sup><sup><a href="Mysteries_Solved.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>id_Obj05</code> (<code>NullObject</code>)</td><td>placeholder</td><td></td></tr>
+<tr><td><code>:10</code></td><td><code>$06</code></td><td><code>act05_act</code><sup><a href="Press_Start.html#ref-NullObject">1</a></sup><sup><a href="The_Prototype.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-NullObject">11</a></sup><sup><a href="Mysteries_Solved.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>id_Obj06</code> (<code>NullObject</code>)</td><td>placeholder</td><td></td></tr>
+<tr><td><code>:11</code></td><td><code>$07</code></td><td><code>act06_act</code><sup><a href="Press_Start.html#ref-NullObject">1</a></sup><sup><a href="The_Prototype.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Never_Linked.html#ref-NullObject">11</a></sup><sup><a href="Mysteries_Solved.html#ref-NullObject" class="tainted-link"><span style="color:#c00000;">14</span></a></sup></td><td><code>id_Obj07</code> (<code>NullObject</code>)</td><td>placeholder</td><td></td></tr>
+<tr><td><code>:12</code></td><td><code>$08</code></td><td><code>mizuhane_act</code></td><td><code>id_Splash</code></td><td>mizu-hane = water splash</td><td></td></tr>
+<tr><td><code>:13</code></td><td><code>$09</code></td><td><code>play01_act</code></td><td><code>id_SonicSpecial</code></td><td>player 01 (Special Stage Sonic)</td><td></td></tr>
+<tr><td><code>:14</code></td><td><code>$0A</code></td><td><code>plawa_act</code></td><td><code>id_DrownCount</code></td><td>player awa = player bubbles (drown countdown)</td><td></td></tr>
+<tr><td><code>:15</code></td><td><code>$0B</code></td><td><code>bou_act</code></td><td><code>id_Pole</code></td><td>bou = pole/rod</td><td>5</td></tr>
+<tr><td><code>:16</code></td><td><code>$0C</code></td><td><code>ben_act</code></td><td><code>id_FlapDoor</code></td><td>ben = valve/flap</td><td>3</td></tr>
+<tr><td><code>:17</code></td><td><code>$0D</code></td><td><code>gole_act</code></td><td><code>id_Signpost</code></td><td>goal (signpost)</td><td>13</td></tr>
+<tr><td><code>:18</code></td><td><code>$0E</code></td><td><code>advasp0_act</code></td><td><code>id_TitleSonic</code></td><td>adva(rtise) sprite 0 (title screen)</td><td></td></tr>
+<tr><td><code>:19</code></td><td><code>$0F</code></td><td><code>advasp1_act</code></td><td><code>id_PSBTM</code></td><td>adva sprite 1 (title screen)</td><td></td></tr></tbody></table></div>
+<h2 id="$10–$1F:_player_2,_bridges,_platforms">$10–$1F: player 2, bridges, platforms</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr id="row-play02_act"><td><code>:20</code></td><td><code>$10</code></td><td><code>play02_act</code><sup><a href="Cut_Engine_Features.html#ref-play02_act" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td><td><code>id_Obj10</code></td><td><strong>player 02</strong>: a second player object (disasm: blank)</td><td></td></tr>
+<tr><td><code>:21</code></td><td><code>$11</code></td><td><code>hashi_act</code></td><td><code>id_Bridge</code></td><td>hashi = bridge</td><td>11</td></tr>
+<tr><td><code>:22</code></td><td><code>$12</code></td><td><code>signal_act</code></td><td><code>id_SpinningLight</code></td><td>signal (traffic light)</td><td>21</td></tr>
+<tr><td><code>:23</code></td><td><code>$13</code></td><td><code>mfire_act</code></td><td><code>id_LavaMaker</code></td><td>(magma) fire maker</td><td>51</td></tr>
+<tr><td><code>:24</code></td><td><code>$14</code></td><td><code>fire_act</code></td><td><code>id_LavaBall</code></td><td>fire (lava ball)</td><td></td></tr>
+<tr><td><code>:25</code></td><td><code>$15</code></td><td><code>buranko_act</code></td><td><code>id_SwingingPlatform</code></td><td>buranko = swing</td><td>26</td></tr>
+<tr><td><code>:26</code></td><td><code>$16</code></td><td><code>yari_act</code></td><td><code>id_Harpoon</code></td><td>yari = spear</td><td>30</td></tr>
+<tr><td><code>:27</code></td><td><code>$17</code></td><td><code>thashi_act</code></td><td><code>id_Helix</code></td><td>toge-hashi = spike bridge (objpos comment <code>;toge hashi</code>)</td><td>4</td></tr>
+<tr><td><code>:28</code></td><td><code>$18</code></td><td><code>shima_act</code></td><td><code>id_BasicPlatform</code></td><td>shima = island</td><td>96</td></tr>
+<tr><td><code>:29</code></td><td><code>$19</code></td><td><code>ball_act</code></td><td><code>id_Obj19</code></td><td><strong>ball</strong> (disasm: blank)</td><td></td></tr>
+<tr><td><code>:30</code></td><td><code>$1A</code></td><td><code>break_act</code></td><td><code>id_CollapseLedge</code></td><td>break (collapsing ledge)</td><td>19</td></tr>
+<tr><td><code>:31</code></td><td><code>$1B</code></td><td><code>water_act</code></td><td><code>id_WaterSurface</code></td><td>water (surface)</td><td></td></tr>
+<tr><td><code>:32</code></td><td><code>$1C</code></td><td><code>bgspr_act</code></td><td><code>id_Scenery</code></td><td>BG sprite (objpos comment <code>;hashi pole</code> = bridge post)</td><td>41</td></tr>
+<tr><td><code>:33</code></td><td><code>$1D</code></td><td><code>switch_act</code></td><td><code>id_MagicSwitch</code></td><td>switch</td><td></td></tr>
+<tr><td><code>:34</code></td><td><code>$1E</code></td><td><code>buta_act</code></td><td><code>id_BallHog</code></td><td>buta = pig</td><td>10</td></tr>
+<tr><td><code>:35</code></td><td><code>$1F</code></td><td><code>kani_act</code></td><td><code>id_Crabmeat</code></td><td>kani = crab</td><td>43</td></tr></tbody></table></div>
+<h2 id="$20–$2F:_rings,_monitors,_the_first_badniks">$20–$2F: rings, monitors, the first badniks</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr><td><code>:36</code></td><td><code>$20</code></td><td><code>bbomb_act</code></td><td><code>id_Cannonball</code></td><td>buta bomb (Ball Hog’s cannonball)</td><td></td></tr>
+<tr><td><code>:37</code></td><td><code>$21</code></td><td><code>score_act</code></td><td><code>id_HUD</code></td><td>score (HUD)</td><td></td></tr>
+<tr><td><code>:38</code></td><td><code>$22</code></td><td><code>hachi_act</code></td><td><code>id_BuzzBomber</code></td><td>hachi = bee</td><td>78</td></tr>
+<tr><td><code>:39</code></td><td><code>$23</code></td><td><code>htama_act</code></td><td><code>id_Missile</code></td><td>hachi tama = bee bullet</td><td></td></tr>
+<tr><td><code>:40</code></td><td><code>$24</code></td><td><code>bakuha_act</code></td><td><code>id_MissileDissolve</code></td><td>bakuha = blast/explosion</td><td></td></tr>
+<tr><td><code>:41</code></td><td><code>$25</code></td><td><code>ring_act</code></td><td><code>id_Rings</code></td><td>ring</td><td>830</td></tr>
+<tr><td><code>:42</code></td><td><code>$26</code></td><td><code>item_act</code></td><td><code>id_Monitor</code></td><td>item (monitor)</td><td>206</td></tr>
+<tr><td><code>:43</code></td><td><code>$27</code></td><td><code>yarare_act</code></td><td><code>id_ExplosionItem</code></td><td>yarare = “got hit” (enemy explosion)</td><td></td></tr>
+<tr><td><code>:44</code></td><td><code>$28</code></td><td><code>usagi_act</code></td><td><code>id_Animals</code></td><td>usagi = rabbit (all freed animals)</td><td>57</td></tr>
+<tr><td><code>:45</code></td><td><code>$29</code></td><td><code>tensuu_act</code></td><td><code>id_Points</code></td><td>tensuu = points</td><td></td></tr>
+<tr><td><code>:46</code></td><td><code>$2A</code></td><td><code>door_act</code></td><td><code>id_AutoDoor</code></td><td>door</td><td>14</td></tr>
+<tr><td><code>:47</code></td><td><code>$2B</code></td><td><code>fish_act</code></td><td><code>id_Chopper</code></td><td>fish (Chopper)</td><td>14</td></tr>
+<tr><td><code>:48</code></td><td><code>$2C</code></td><td><code>fish2_act</code></td><td><code>id_Jaws</code></td><td>fish 2 (Jaws)</td><td>34</td></tr>
+<tr><td><code>:49</code></td><td><code>$2D</code></td><td><code>mogura_act</code></td><td><code>id_Burrobot</code></td><td>mogura = mole</td><td>81</td></tr>
+<tr><td><code>:50</code></td><td><code>$2E</code></td><td><code>item2_act</code></td><td><code>id_PowerUp</code></td><td>item 2 (monitor contents)</td><td></td></tr>
+<tr><td><code>:51</code></td><td><code>$2F</code></td><td><code>yuka_act</code></td><td><code>id_LargeGrass</code></td><td>yuka = floor</td><td>37</td></tr></tbody></table></div>
+<h2 id="$30–$3F:_cards,_spikes,_the_GHZ_boss">$30–$3F: cards, spikes, the GHZ boss</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr><td><code>:52</code></td><td><code>$30</code></td><td><code>ochi_act</code></td><td><code>id_GlassBlock</code></td><td>ochi = fall(ing)</td><td>14</td></tr>
+<tr><td><code>:53</code></td><td><code>$31</code></td><td><code>turi_act</code></td><td><code>id_ChainStomp</code></td><td>tsuri = hanging</td><td>23</td></tr>
+<tr><td><code>:54</code></td><td><code>$32</code></td><td><code>switch2_act</code></td><td><code>id_Button</code></td><td>switch 2 (button)</td><td>49</td></tr>
+<tr><td><code>:55</code></td><td><code>$33</code></td><td><code>box_act</code></td><td><code>id_PushBlock</code></td><td>box (push block)</td><td>6</td></tr>
+<tr><td><code>:56</code></td><td><code>$34</code></td><td><code>zone_act</code></td><td><code>id_TitleCard</code></td><td>zone (title card)</td><td></td></tr>
+<tr><td><code>:57</code></td><td><code>$35</code></td><td><code>yfire_act</code></td><td><code>id_GrassFire</code></td><td>yuka fire = floor fire</td><td></td></tr>
+<tr><td><code>:58</code></td><td><code>$36</code></td><td><code>toge_act</code></td><td><code>id_Spikes</code></td><td>toge = spikes</td><td>205</td></tr>
+<tr><td><code>:59</code></td><td><code>$37</code></td><td><code>flyring_act</code></td><td><code>id_RingLoss</code></td><td>flying rings (ring loss)</td><td></td></tr>
+<tr><td><code>:60</code></td><td><code>$38</code></td><td><code>baria_act</code></td><td><code>id_ShieldItem</code></td><td>baria = barrier (shield)</td><td></td></tr>
+<tr><td><code>:61</code></td><td><code>$39</code></td><td><code>gameover_act</code></td><td><code>id_GameOverCard</code></td><td>game over</td><td></td></tr>
+<tr id="row-stclear_act"><td><code>:62</code></td><td><code>$3A</code></td><td><code>stclear_act</code><sup><a href="Cut_Gameplay.html#ref-stclear_act">12</a></sup></td><td><code>id_GotThroughCard</code></td><td>stage clear</td><td></td></tr>
+<tr><td><code>:63</code></td><td><code>$3B</code></td><td><code>jyama_act</code></td><td><code>id_PurpleRock</code></td><td>jama = obstacle</td><td>25</td></tr>
+<tr><td><code>:64</code></td><td><code>$3C</code></td><td><code>brkabe_act</code></td><td><code>id_SmashWall</code></td><td>break kabe = breakable wall</td><td>26</td></tr>
+<tr><td><code>:65</code></td><td><code>$3D</code></td><td><code>boss1_act</code></td><td><code>id_BossGreenHill</code></td><td>boss 1 (zone 1 = GHZ)</td><td></td></tr>
+<tr><td><code>:66</code></td><td><code>$3E</code></td><td><code>masin_act</code></td><td><code>id_Prison</code></td><td>mashin = machine (capsule; objpos comment <code>;masin switch</code> for subtype 1)</td><td>10</td></tr>
+<tr id="row-yarare2_act"><td><code>:67</code></td><td><code>$3F</code></td><td><code>yarare2_act</code><sup><a href="Cut_Gameplay.html#ref-yarare2_act">12</a></sup></td><td><code>id_ExplosionBomb</code></td><td>yarare 2 (explosion)</td><td></td></tr></tbody></table></div>
+<h2 id="$40–$4F:_springs,_bumpers,_lava">$40–$4F: springs, bumpers, lava</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr><td><code>:68</code></td><td><code>$40</code></td><td><code>musi_act</code></td><td><code>id_MotoBug</code></td><td>mushi = insect/bug</td><td>15</td></tr>
+<tr><td><code>:69</code></td><td><code>$41</code></td><td><code>sjump_act</code></td><td><code>id_Springs</code></td><td>spring jump</td><td>159</td></tr>
+<tr><td><code>:70</code></td><td><code>$42</code></td><td><code>kamere_act</code></td><td><code>id_Newtron</code></td><td>kamereon = chameleon</td><td>32</td></tr>
+<tr><td><code>:71</code></td><td><code>$43</code></td><td><code>aruma_act</code></td><td><code>id_Roller</code></td><td>arma(dillo)</td><td>4</td></tr>
+<tr><td><code>:72</code></td><td><code>$44</code></td><td><code>kageb_act</code></td><td><code>id_EdgeWalls</code></td><td>kage block = shadow block (objpos comment <code>;kage</code>)</td><td>74</td></tr>
+<tr><td><code>:73</code></td><td><code>$45</code></td><td><code>yturi_act</code></td><td><code>id_SideStomp</code></td><td>yoko-tsuri = sideways hanging</td><td></td></tr>
+<tr><td><code>:74</code></td><td><code>$46</code></td><td><code>fblock_act</code></td><td><code>id_MarbleBrick</code></td><td>f(alling?) block</td><td>99</td></tr>
+<tr><td><code>:75</code></td><td><code>$47</code></td><td><code>bobin_act</code></td><td><code>id_Bumper</code></td><td>boin (boing) = bumper</td><td>43</td></tr>
+<tr><td><code>:76</code></td><td><code>$48</code></td><td><code>btama_act</code></td><td><code>id_BossBall</code></td><td>boss tama = boss ball</td><td></td></tr>
+<tr><td><code>:77</code></td><td><code>$49</code></td><td><code>taki_act</code></td><td><code>id_WaterSound</code></td><td>taki = waterfall</td><td>11</td></tr>
+<tr><td><code>:78</code></td><td><code>$4A</code></td><td><code>backto_act</code></td><td><code>id_VanishSonic</code></td><td>“back to”; a vanish-and-return effect, never spawned. The prototype’s giant ring spawns it (<a href="The_Prototype.html#The_giant_ring_warp" class="tainted-link"><span style="color:#c00000;">Chapter 8</span></a>)</td><td></td></tr>
+<tr><td><code>:79</code></td><td><code>$4B</code></td><td><code>bigring_act</code></td><td><code>id_GiantRing</code></td><td>big ring</td><td>11</td></tr>
+<tr><td><code>:80</code></td><td><code>$4C</code></td><td><code>myogan_act</code></td><td><code>id_GeyserMaker</code></td><td>(maker) yogan = lava maker</td><td>4</td></tr>
+<tr><td><code>:81</code></td><td><code>$4D</code></td><td><code>yogan_act</code></td><td><code>id_LavaGeyser</code></td><td>yogan = lava</td><td></td></tr>
+<tr><td><code>:82</code></td><td><code>$4E</code></td><td><code>yogan2_act</code></td><td><code>id_LavaWall</code></td><td>yogan 2 = lava 2</td><td>1</td></tr>
+<tr><td><code>:83</code></td><td><code>$4F</code></td><td><code>usa_act</code></td><td><code>id_Obj4F</code></td><td><strong>usa(gi) = rabbit</strong> (disasm: blank)</td><td></td></tr></tbody></table></div>
+<h2 id="$50–$5F:_MZ,_SYZ_and_SLZ_objects">$50–$5F: MZ, SYZ and SLZ objects</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr><td><code>:84</code></td><td><code>$50</code></td><td><code>yado_act</code></td><td><code>id_Yadrin</code></td><td>yado(kari) = hermit crab</td><td>10</td></tr>
+<tr><td><code>:85</code></td><td><code>$51</code></td><td><code>bryuka_act</code></td><td><code>id_SmashBlock</code></td><td>break yuka = breakable floor</td><td>30</td></tr>
+<tr><td><code>:86</code></td><td><code>$52</code></td><td><code>dai_act</code></td><td><code>id_MovingBlock</code></td><td>dai = platform/stand</td><td>18</td></tr>
+<tr><td><code>:87</code></td><td><code>$53</code></td><td><code>break2_act</code></td><td><code>id_CollapseFloor</code></td><td>break 2</td><td>45</td></tr>
+<tr><td><code>:88</code></td><td><code>$54</code></td><td><code>yoganc_act</code></td><td><code>id_LavaTag</code></td><td>yogan c(ollision)</td><td>48</td></tr>
+<tr><td><code>:89</code></td><td><code>$55</code></td><td><code>bat_act</code></td><td><code>id_Basaran</code></td><td>bat</td><td>37</td></tr>
+<tr><td><code>:90</code></td><td><code>$56</code></td><td><code>dai2_act</code></td><td><code>id_FloatingBlock</code></td><td>dai 2</td><td>234</td></tr>
+<tr><td><code>:91</code></td><td><code>$57</code></td><td><code>tekyu_act</code></td><td><code>id_SpikeBall</code></td><td>tekkyuu = iron ball</td><td>38</td></tr>
+<tr><td><code>:92</code></td><td><code>$58</code></td><td><code>fetama_act</code></td><td><code>id_BigSpikeBall</code></td><td>Fe tama = iron ball (?)</td><td>34</td></tr>
+<tr><td><code>:93</code></td><td><code>$59</code></td><td><code>elev_act</code></td><td><code>id_Elevator</code></td><td>elevator</td><td>16</td></tr>
+<tr><td><code>:94</code></td><td><code>$5A</code></td><td><code>pedal_act</code></td><td><code>id_CirclingPlatform</code></td><td>pedal</td><td>68</td></tr>
+<tr><td><code>:95</code></td><td><code>$5B</code></td><td><code>step_act</code></td><td><code>id_Staircase</code></td><td>step (staircase)</td><td>23</td></tr>
+<tr><td><code>:96</code></td><td><code>$5C</code></td><td><code>hashira_act</code></td><td><code>id_Pylon</code></td><td>hashira = pillar</td><td>3</td></tr>
+<tr><td><code>:97</code></td><td><code>$5D</code></td><td><code>fun_act</code></td><td><code>id_Fan</code></td><td>fan</td><td>36</td></tr>
+<tr><td><code>:98</code></td><td><code>$5E</code></td><td><code>sisoo_act</code></td><td><code>id_Seesaw</code></td><td>seesaw</td><td>16</td></tr>
+<tr><td><code>:99</code></td><td><code>$5F</code></td><td><code>brobo_act</code></td><td><code>id_Bomb</code></td><td>b(omb) robo(t)?</td><td>99</td></tr></tbody></table></div>
+<h2 id="$60–$6F:_LZ_and_SBZ_objects">$60–$6F: LZ and SBZ objects</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr><td><code>:100</code></td><td><code>$60</code></td><td><code>uni_act</code></td><td><code>id_Orbinaut</code></td><td>uni = sea urchin</td><td>39</td></tr>
+<tr><td><code>:101</code></td><td><code>$61</code></td><td><code>dai3_act</code></td><td><code>id_LabyrinthBlock</code></td><td>dai 3</td><td>58</td></tr>
+<tr><td><code>:102</code></td><td><code>$62</code></td><td><code>kazari_act</code></td><td><code>id_Gargoyle</code></td><td>kazari = ornament</td><td>21</td></tr>
+<tr><td><code>:103</code></td><td><code>$63</code></td><td><code>kassya_act</code></td><td><code>id_LabyrinthConvey</code></td><td>kassha = pulley</td><td>36</td></tr>
+<tr><td><code>:104</code></td><td><code>$64</code></td><td><code>awa_act</code></td><td><code>id_Bubble</code></td><td>awa = bubble</td><td>68</td></tr>
+<tr><td><code>:105</code></td><td><code>$65</code></td><td><code>mizu_act</code></td><td><code>id_Waterfall</code></td><td>mizu = water</td><td>60</td></tr>
+<tr><td><code>:106</code></td><td><code>$66</code></td><td><code>mawaru_act</code></td><td><code>id_Junction</code></td><td>mawaru = to rotate</td><td>2</td></tr>
+<tr><td><code>:107</code></td><td><code>$67</code></td><td><code>haguruma_act</code></td><td><code>id_RunningDisc</code></td><td>haguruma = gear</td><td>8</td></tr>
+<tr><td><code>:108</code></td><td><code>$68</code></td><td><code>belt_act</code></td><td><code>id_Conveyor</code></td><td>(conveyor) belt</td><td>20</td></tr>
+<tr><td><code>:109</code></td><td><code>$69</code></td><td><code>pata_act</code></td><td><code>id_SpinPlatform</code></td><td>pata(pata) = flapping</td><td>56</td></tr>
+<tr><td><code>:110</code></td><td><code>$6A</code></td><td><code>noko_act</code></td><td><code>id_Saws</code></td><td>noko(giri) = saw</td><td>14</td></tr>
+<tr><td><code>:111</code></td><td><code>$6B</code></td><td><code>dai4_act</code></td><td><code>id_ScrapStomp</code></td><td>dai 4</td><td>19</td></tr>
+<tr><td><code>:112</code></td><td><code>$6C</code></td><td><code>yukae_act</code></td><td><code>id_VanishPlatform</code></td><td>yuka e (?)</td><td>64</td></tr>
+<tr><td><code>:113</code></td><td><code>$6D</code></td><td><code>fire6_act</code></td><td><code>id_Flamethrower</code></td><td>fire (zone 6)</td><td>42</td></tr>
+<tr><td><code>:114</code></td><td><code>$6E</code></td><td><code>ele_act</code></td><td><code>id_Electro</code></td><td>ele(ctric)</td><td>52</td></tr>
+<tr><td><code>:115</code></td><td><code>$6F</code></td><td><code>beltc_act</code></td><td><code>id_SpinConvey</code></td><td>belt c (?)</td><td>6</td></tr></tbody></table></div>
+<h2 id="$70–$7F:_barriers,_bosses,_lampposts,_results">$70–$7F: barriers, bosses, lampposts, results</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr><td><code>:116</code></td><td><code>$70</code></td><td><code>yukai_act</code></td><td><code>id_Girder</code></td><td>yuka i (?)</td><td>12</td></tr>
+<tr><td><code>:117</code></td><td><code>$71</code></td><td><code>scoli_act</code></td><td><code>id_Invisibarrier</code></td><td>s(croll) coli(sion) = invisible solid</td><td>88</td></tr>
+<tr><td><code>:118</code></td><td><code>$72</code></td><td><code>shooter_act</code></td><td><code>id_Teleport</code></td><td>shooter (tube)</td><td>8</td></tr>
+<tr><td><code>:119</code></td><td><code>$73</code></td><td><code>boss3_act</code></td><td><code>id_BossMarble</code></td><td>boss 3 (zone 3 = MZ)</td><td></td></tr>
+<tr><td><code>:120</code></td><td><code>$74</code></td><td><code>b3fire_act</code></td><td><code>id_BossFire</code></td><td>boss 3 fire</td><td></td></tr>
+<tr><td><code>:121</code></td><td><code>$75</code></td><td><code>boss5_act</code></td><td><code>id_BossSpringYard</code></td><td>boss 5 (zone 5 = SYZ)</td><td></td></tr>
+<tr><td><code>:122</code></td><td><code>$76</code></td><td><code>b5blk_act</code></td><td><code>id_BossBlock</code></td><td>boss 5 block</td><td></td></tr>
+<tr><td><code>:123</code></td><td><code>$77</code></td><td><code>boss2_act</code></td><td><code>id_BossLabyrinth</code></td><td>boss 2 (zone 2 = LZ)</td><td></td></tr>
+<tr><td><code>:124</code></td><td><code>$78</code></td><td><code>imo_act</code></td><td><code>id_Caterkiller</code></td><td>imo(mushi) = caterpillar</td><td>37</td></tr>
+<tr><td><code>:125</code></td><td><code>$79</code></td><td><code>save_act</code></td><td><code>id_Lamppost</code></td><td>save (lamppost)</td><td>25</td></tr>
+<tr><td><code>:126</code></td><td><code>$7A</code></td><td><code>boss4_act</code></td><td><code>id_BossStarLight</code></td><td>boss 4 (zone 4 = SLZ)</td><td></td></tr>
+<tr><td><code>:127</code></td><td><code>$7B</code></td><td><code>b4sball_act</code></td><td><code>id_BossSpikeball</code></td><td>boss 4 spike ball</td><td></td></tr>
+<tr><td><code>:128</code></td><td><code>$7C</code></td><td><code>ebigring_act</code></td><td><code>id_RingFlash</code></td><td>effect big ring (flash)</td><td></td></tr>
+<tr><td><code>:129</code></td><td><code>$7D</code></td><td><code>bten_act</code></td><td><code>id_HiddenBonus</code></td><td>bonus ten(suu) = bonus points</td><td>60</td></tr>
+<tr><td><code>:130</code></td><td><code>$7E</code></td><td><code>spclear_act</code></td><td><code>id_SSResult</code></td><td>special (stage) clear</td><td></td></tr>
+<tr><td><code>:131</code></td><td><code>$7F</code></td><td><code>chaos_act</code></td><td><code>id_SSRChaos</code></td><td>chaos (emerald)</td><td></td></tr></tbody></table></div>
+<h2 id="$80–$8C:_continue,_SBZ_and_FZ_bosses,_ending">$80–$8C: continue, SBZ and FZ bosses, ending</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>ID</th><th>Original</th><th>Disassembly</th><th>Meaning</th><th>Placed</th></tr>
+<tr><td><code>:132</code></td><td><code>$80</code></td><td><code>cont_act</code></td><td><code>id_ContScrItem</code></td><td>continue</td><td></td></tr>
+<tr><td><code>:133</code></td><td><code>$81</code></td><td><code>contplay_act</code></td><td><code>id_ContSonic</code></td><td>continue player</td><td></td></tr>
+<tr><td><code>:134</code></td><td><code>$82</code></td><td><code>boss6_act</code></td><td><code>id_ScrapEggman</code></td><td>boss 6 (zone 6 = SBZ)</td><td></td></tr>
+<tr><td><code>:135</code></td><td><code>$83</code></td><td><code>b6blk_act</code></td><td><code>id_FalseFloor</code></td><td>boss 6 block</td><td></td></tr>
+<tr><td><code>:136</code></td><td><code>$84</code></td><td><code>piston_act</code></td><td><code>id_EggmanCylinder</code></td><td>piston</td><td></td></tr>
+<tr><td><code>:137</code></td><td><code>$85</code></td><td><code>boss7_act</code></td><td><code>id_BossFinal</code></td><td>boss 7 (Final Zone)</td><td></td></tr>
+<tr><td><code>:138</code></td><td><code>$86</code></td><td><code>lamp_act</code></td><td><code>id_BossPlasma</code></td><td><strong>lamp</strong> (FZ plasma ball)</td><td></td></tr>
+<tr><td><code>:139</code></td><td><code>$87</code></td><td><code>endpl_act</code></td><td><code>id_EndSonic</code></td><td>ending player</td><td></td></tr>
+<tr><td><code>:140</code></td><td><code>$88</code></td><td><code>edchaos_act</code></td><td><code>id_EndChaos</code></td><td>ending chaos</td><td></td></tr>
+<tr><td><code>:141</code></td><td><code>$89</code></td><td><code>rogo_act</code></td><td><code>id_EndSTH</code></td><td>rogo = logo</td><td></td></tr>
+<tr><td><code>:142</code></td><td><code>$8A</code></td><td><code>staff_act</code></td><td><code>id_CreditsText</code></td><td>staff (roll)</td><td></td></tr>
+<tr><td><code>:143</code></td><td><code>$8B</code></td><td><code>endboss_act</code></td><td><code>id_EndEggman</code></td><td>ending boss</td><td></td></tr>
+<tr><td><code>:144</code></td><td><code>$8C</code></td><td><code>edchaos2_act</code></td><td><code>id_TryChaos</code></td><td>ending chaos 2</td><td></td></tr></tbody></table></div>
+<h2 id="Name_notes" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">Name notes</span></h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>Case 9: the blank objects</strong></p>
+<div class="mw-collapsible-content">
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Disassembly</th><th>Original</th><th>What it was</th></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-play02"><code>Obj10</code></a></td><td><a href="Symbol_Cross-Reference.html#row-play02"><code>play02</code></a></td><td>PHOTO mode’s posable Sonic (<a href="Never_Linked.html#PHOTO.ASM:_a_photo_studio_in_a_game_mode">Chapter 11</a>)</td></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-ball"><code>Obj19</code></a></td><td><a href="Symbol_Cross-Reference.html#row-ball"><code>ball</code></a></td><td>the GHZ rolling boulder (<a href="Cut_Gameplay.html#The_GHZ_rolling_boulder">Chapter 12</a>)</td></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-usa"><code>Obj4F</code></a></td><td><a href="Symbol_Cross-Reference.html#row-usa"><code>usa</code></a></td><td>Splats (<a href="Cut_Gameplay.html#Splats%2C_the_rabbit">Chapter 12</a>)</td></tr></tbody></table></div>
+<p><a href="Mysteries_Solved.html#Case_9:_the_blank_objects" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<p>What <code>play02</code>, <code>ball</code> and <code>usa</code> turned out to be.</p>
+<dl class="wiki-dl"><dt><code>$02-$07</code> · <code>act01…act06</code></dt><dd>Reserved slots. They’re <code>NullObject</code> in the ROM.</dd><dt><code>$01</code>, <code>$09</code>, <code>$10</code> · <code>play00</code>, <code>play01</code>, <code>play02</code></dt><dd>Players 0, 1 (Special Stage) and 2.</dd><dd><code>$10</code> is the disassembly’s blank <code>Obj10</code>. The unlinked PHOTO.ASM installs it: <code>move.b #play02_act,playerwk</code> (<code>PHOTO.ASM:88</code>).</dd><dt><code>$19</code> · <code>ball</code>, <code>$4F</code> · <code>usa</code></dt><dd>The disassembly’s other blank objects.</dd><dd><em>Usa</em> is “rabbit”: the pogo-rabbit badnik Splats. Its art <code>usacg</code> is the disassembly’s <code>Nem_Splats</code> (<a href="Symbol_Cross-Reference.html#Addresses">Appendix B</a>).</dd><dt><code>$86</code> · <code>lamp</code></dt><dd>The disassembly’s <code>BossPlasma</code>.</dd><dt><code>$79</code> · <code>save</code></dt><dd>The disassembly’s <code>Lamppost</code>.</dd><dt><code>$4A</code> · <code>backto</code></dt><dd>The disassembly’s <code>VanishSonic</code>: “back to” the level, the sparkle object after a special stage.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 13: Cut Engine Features</strong><br><strong>Two players and a window plane</strong></p>
+<div class="mw-collapsible-content">
+<p><a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:2260-2309</code></a> is a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block that draws <strong>lives for “player-1 & player-2”</strong> on the VDP’s <strong>window plane</strong> (<code>windbase $A000</code>), up to four icons each. It’s keyed on a variable whose comment asks the question directly:</p>
+<pre>	tst.b	play_status			;1P or 2P &#32;?</pre>
+<p>Level init once opened that window and cleared a <strong>dual mode</strong>: <code>* move.w #0,dualmode</code> and <code>* move.w #$92*256+$02,(a6) ;window set</code> (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:73-75</code></a>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only &#x27;* move.w #$92*256+$02,(a6) ;window set&#x27;.">and again at <a href="Module_Map.html#row-ENDING.ASM"><code style="color:#c00000;">ENDING.ASM:43</code></a></span>). In dual mode, the old VBlank DMAs a <strong>second sprite table</strong>, <a href="The_RAM_Map.html#row-sprbuf2"><code>sprbuf2</code></a>, to <code>$F000</code>.</p>
+<p><a href="Cut_Engine_Features.html#Two_players_and_a_window_plane" class="tainted-link"><span style="color:#c00000;">Go to Chapter 13: Cut Engine Features →</span></a></p>
+</div>
+</div>
+<p>The other 2-player remnants that <code>play02_act</code> was once taken for.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 10: Who Wrote What</strong><br><strong>Bosses by zone number, not by play order</strong></p>
+<div class="mw-collapsible-content">
+<p>Boss files are numbered by <strong>internal zone ID + 1</strong>, not by the order you meet them. BOSS7 is the exception: Final Zone is zone ID 5 (stage <code>$0502</code>, Scrap Brain act 3), the same as BOSS6, so it simply takes the next number.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Zone</th><th>Disassembly object</th></tr>
+<tr><td>BOSS1</td><td>Green Hill</td><td>Obj3D, Obj48 (the ball)</td></tr>
+<tr><td>BOSS2</td><td>Labyrinth</td><td>Obj77</td></tr>
+<tr><td>BOSS3</td><td>Marble</td><td>Obj73, Obj74 (fire)</td></tr>
+<tr><td>BOSS4</td><td>Star Light</td><td>Obj7A, Obj7B (spikeball)</td></tr>
+<tr><td>BOSS5</td><td>Spring Yard</td><td>Obj75, Obj76 (blocks)</td></tr>
+<tr><td>BOSS6</td><td>Scrap Brain 2 Eggman</td><td>Obj82, Obj83 (crumbling floor)</td></tr>
+<tr><td>BOSS7 + B7ETC</td><td>Final Zone</td><td>Obj85; Obj84 (pistons), Obj86 (lamp and plasma)</td></tr></tbody></table></div>
+<p>BOSS6 even calls itself “boss 1 of ZONE 6”, and BOSS7 opens with <code>最後の大ボスだーっ！！</code>, “It’s the last big boss!!”. The same 1-based zone numbering runs through <code>SONIC.DOC</code> (<a href="The_Paper_Trail.html">Appendix M</a>) and the <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code> file names.</p>
+<p><a href="Who_Wrote_What.html#Bosses_by_zone_number%2C_not_by_play_order">Go to Chapter 10: Who Wrote What →</a></p>
+</div>
+</div>
+<p>Why <code>boss1</code>…<code>boss7</code> run GHZ, LZ, MZ, SLZ, SYZ, SBZ (Eggman), FZ.</p>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

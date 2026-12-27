@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s in the Box — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html" class="active">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/What_s_in_the_Box.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading">What&#x27;s in the Box</h1>
+      <div class="page-meta"><span class="badge-clean">0 verified false claims</span></div>
+    </div>
+    <p><em>Chapter 3</em><br><em>Inventory</em></p>
+<p>Open the directory and you get 162 files, 2.5 MB, all in one flat folder. No subdirectories, no art, no music.</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#A_DOS_machine%E2%80%99s_fingerprints">A DOS machine’s fingerprints</a></li><li style="margin-left:0.0em"><a href="#What_kinds_of_file">What kinds of file</a></li><li style="margin-left:0.0em"><a href="#Every_file%2C_one_line">Every file, one line</a></li><li style="margin-left:1.1em"><a href="#The_system_and_the_game_modes">The system and the game modes</a></li><li style="margin-left:1.1em"><a href="#The_engine">The engine</a></li><li style="margin-left:1.1em"><a href="#Sonic">Sonic</a></li><li style="margin-left:1.1em"><a href="#Objects">Objects</a></li><li style="margin-left:1.1em"><a href="#Bosses">Bosses</a></li><li style="margin-left:1.1em"><a href="#Never_linked">Never linked</a></li><li style="margin-left:1.1em"><a href="#Includes%2C_tables_and_placement">Includes, tables and placement</a></li><li style="margin-left:1.1em"><a href="#Build_outputs">Build outputs</a></li><li style="margin-left:1.1em"><a href="#Build_scripts">Build scripts</a></li><li style="margin-left:1.1em"><a href="#Debugger_scripts">Debugger scripts</a></li><li style="margin-left:1.1em"><a href="#Documents">Documents</a></li><li style="margin-left:0.0em"><a href="#What%E2%80%99s_missing">What’s missing</a></li><li style="margin-left:0.0em"><a href="#Which_half_of_the_game_is_here">Which half of the game is here</a></li></ul></nav>
+<h2 id="A_DOS_machine’s_fingerprints">A DOS machine’s fingerprints</h2>
+<p>Before reading a line of code, the files tell you where they came from:</p>
+<ul><li><strong>Shift-JIS (CP932)</strong> text throughout, with Japanese comments in full-width and half-width forms.</li><li><strong>CRLF</strong> line ends, and every text file finishes with a DOS end-of-file byte, <code>$1A</code>.</li><li><strong>Every timestamp has an even number of seconds.</strong> FAT stores times at 2-second resolution, so that fits an MS-DOS origin.</li></ul>
+<p>To read anything, decode it first:</p>
+<pre>iconv -f CP932 -t UTF-8 GAME.ASM | tr -d '\r\032'</pre>
+<p>Four boss files won’t go through a strict decoder because of a handful of PC-98-only characters. That turns out to be a clue to the machine itself (<a href="The_Workbench.html#The_development_machine">Chapter 4</a>).</p>
+<h2 id="What_kinds_of_file">What kinds of file</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Kind</th><th>Files</th><th>Lines</th><th>Notes</th></tr>
+<tr><td>Program modules (<code>.ASM</code>, linked)</td><td>112</td><td>~50,000</td><td>link order in <code>AL.LNK</code> (<a href="Module_Map.html">Appendix A</a>)</td></tr>
+<tr><td>Program modules (<code>.ASM</code>, not linked)</td><td>5</td><td>—</td><td><code>ACT</code>, <code>ENEMY</code>, <code>FHOLE</code>, <code>PHOTO</code>, <code>ROT</code> (<a href="Never_Linked.html">Chapter 11</a>)</td></tr>
+<tr><td>Separately built images</td><td><code>TBL.ASM</code>, <code>ACTTBL.ASM</code></td><td>—</td><td><code>org $62900</code> / <code>$6B000</code> (<a href="Five_Images__One_Cartridge.html">Chapter 6</a>)</td></tr>
+<tr><td>Included module</td><td><code>MDICE.ASM</code></td><td>—</td><td>the exception handler, <code>include</code>d by <a href="Module_Map.html#row-MAIN.ASM"><code id="ref-MAIN.ASM">MAIN.ASM:128</code></a> (<a href="The_ICE_Age.html" class="tainted-link"><span style="color:#c00000;">Chapter 5</span></a>)</td></tr>
+<tr><td>Includes (<code>.LIB</code>, <code>.PRG</code>)</td><td>16</td><td>~18,000</td><td><code>EQU.LIB</code>, <code>MACRO.LIB</code>, <code>ACTEQU.LIB</code>, data tables, <code>ICD_BLK4.PRG</code></td></tr>
+<tr><td>Build outputs</td><td><code>AC.S28</code>, <code>AC.EVT</code>, <code>TBL.S28</code>, <a href="Symbol_Cross-Reference.html#row-TBL.EQU"><code id="ref-TBL.EQU">TBL.EQU</code></a>, <code>ACTTBL.S28</code>, <a href="Symbol_Cross-Reference.html#row-ACTTBL.EQU"><code id="ref-ACTTBL.EQU">ACTTBL.EQU</code></a></td><td></td><td><a href="Byte_for_Byte.html">Chapter 2</a>, <a href="Reading_the_Symbol_Files.html">Chapter 19</a></td></tr>
+<tr><td>ICE scripts (<code>.CMD</code>)</td><td>9</td><td></td><td><a href="The_ICE_Age.html" class="tainted-link"><span style="color:#c00000;">Chapter 5</span></a></td></tr>
+<tr><td>Batch files (<code>.BAT</code>) and link file (<code>.LNK</code>)</td><td>7 + 1</td><td></td><td><a href="The_Workbench.html">Chapter 4</a></td></tr>
+<tr><td>Documents</td><td><code>SONIC.DOC</code>, <code>PLAY.TST</code>, <code>68K.LIB</code></td><td></td><td><a href="The_Paper_Trail.html">Appendix M</a></td></tr></tbody></table></div>
+<p>That adds up to 162: 120 <code>.ASM</code> files, 16 includes, 6 build outputs, 9 scripts, 8 batch and link files and 3 documents. (<code>68K.LIB</code> has a library’s extension, but it’s a crib sheet that nothing includes, so it counts as a document.) In short there are three families: the program the team was writing, the tools that built and ran it, and a few pages of notes.</p>
+<h2 id="Every_file,_one_line">Every file, one line</h2>
+<p>All 162 files, grouped by what they are. “Saved” is the file’s timestamp: the last time anyone saved it. Disassembly names follow <code>=</code>. What the Japanese file names mean is in the name tables of <a href="Unused_Code__Objects__HASHI_to_MIZU.html#Name_table" class="tainted-link"><span style="color:#c00000;">Appendix J</span></a> and <a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html#Name_table" class="tainted-link"><span style="color:#c00000;">Appendix K</span></a>.</p>
+<h3 id="The_system_and_the_game_modes">The system and the game modes</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM</code></a></td><td>1991-05-15</td><td>Vectors, ROM header, boot, and the game-mode table. Includes <code>ICD_BLK4.PRG</code> and <code>MDICE.ASM</code>.</td></tr>
+<tr><td><code>ICD_BLK4.PRG</code></td><td>1991-03-19</td><td>Sega’s standard console init and security code, shared between projects.</td></tr>
+<tr><td><code>MDICE.ASM</code></td><td>1990-11-20</td><td>The exception handler: prints the error and waits for C (= <code>BusError</code>…<code>ErrorWaitForC</code>).</td></tr>
+<tr><td><a href="Module_Map.html#row-INT.ASM"><code id="ref-INT.ASM">INT.ASM</code></a></td><td>1991-04-29</td><td>VBlank and HBlank handlers. Older handlers after two <code>end</code>s.</td></tr>
+<tr><td><a href="Module_Map.html#row-IO.ASM"><code id="ref-IO.ASM">IO.ASM</code></a></td><td>1991-05-10</td><td>VDP setup, joypads, sound requests, pause, the PLC queue, and the Nemesis, Enigma and Kosinski decoders.</td></tr>
+<tr><td><a href="Module_Map.html#row-ETC.ASM"><code id="ref-ETC.ASM">ETC.ASM</code></a></td><td>1991-05-10</td><td><a href="Symbol_Cross-Reference.html#row-sync"><code id="ref-sync">sync</code></a>, <a href="Symbol_Cross-Reference.html#row-random"><code id="ref-random">random</code></a>, sine and <a href="Symbol_Cross-Reference.html#row-atan"><code id="ref-atan">atan</code></a>.</td></tr>
+<tr><td><a href="Module_Map.html#row-COLOR.ASM"><code id="ref-COLOR.ASM">COLOR.ASM</code></a></td><td>1991-04-28</td><td>Palettes, fades and palette cycles.</td></tr>
+<tr><td><a href="Module_Map.html#row-LOGO.ASM"><code id="ref-LOGO.ASM">LOGO.ASM</code></a></td><td>1991-05-14</td><td>The SEGA screen (= <a href="Symbol_Cross-Reference.html#row-GM_Sega"><code id="ref-GM_Sega">GM_Sega</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-ADVA.ASM"><code id="ref-ADVA.ASM">ADVA.ASM</code></a></td><td>1991-05-15</td><td>The title screen, level select and cheat codes (= <a href="Symbol_Cross-Reference.html#row-GM_Title"><code id="ref-GM_Title">GM_Title</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-GAME.ASM"><code id="ref-GAME.ASM">GAME.ASM</code></a></td><td>1991-05-15</td><td>The level game mode (= <a href="Symbol_Cross-Reference.html#row-GM_Level"><code id="ref-GM_Level">GM_Level</code></a>), LZ water, the demo recorder. 500 lines of scrap after <code>end</code>.</td></tr>
+<tr><td><a href="Module_Map.html#row-SPGAME.ASM"><code id="ref-SPGAME.ASM">SPGAME.ASM</code></a></td><td>1991-05-15</td><td>The special-stage game mode (= <a href="Symbol_Cross-Reference.html#row-GM_Special"><code id="ref-GM_Special">GM_Special</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-CONT.ASM"><code id="ref-CONT.ASM">CONT.ASM</code></a></td><td>1991-04-26</td><td>The continue screen and its objects.</td></tr>
+<tr><td><a href="Module_Map.html#row-ENDING.ASM"><code id="ref-ENDING.ASM">ENDING.ASM</code></a></td><td>1991-05-14</td><td>The ending sequence (= <a href="Symbol_Cross-Reference.html#row-GM_Ending"><code id="ref-GM_Ending">GM_Ending</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-ENDDEMO.ASM"><code id="ref-ENDDEMO.ASM">ENDDEMO.ASM</code></a></td><td>1991-04-30</td><td>The credits, their demos, and TRY AGAIN / END (= <a href="Symbol_Cross-Reference.html#row-GM_Credits"><code id="ref-GM_Credits">GM_Credits</code></a>).</td></tr></tbody></table></div>
+<h3 id="The_engine">The engine</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><a href="Module_Map.html#row-ACTION.ASM"><code id="ref-ACTION.ASM">ACTION.ASM</code></a></td><td>1991-04-29</td><td>The object table and loop, <a href="Symbol_Cross-Reference.html#row-BuildSprites"><code id="ref-BuildSprites">BuildSprites</code></a>, <a href="Symbol_Cross-Reference.html#row-DisplaySprite"><code id="ref-DisplaySprite">DisplaySprite</code></a>, <a href="Symbol_Cross-Reference.html#row-DeleteObject"><code id="ref-DeleteObject">DeleteObject</code></a>, <a href="Symbol_Cross-Reference.html#row-ObjectFall"><code id="ref-ObjectFall">ObjectFall</code></a>, <a href="Symbol_Cross-Reference.html#row-SpeedToPos"><code id="ref-SpeedToPos">SpeedToPos</code></a>.</td></tr>
+<tr><td><a href="Module_Map.html#row-ACTSET.ASM"><code id="ref-ACTSET.ASM">ACTSET.ASM</code></a></td><td>1991-04-29</td><td>The object-placement loader and the free-slot search (= <a href="Symbol_Cross-Reference.html#row-ObjPosLoad"><code id="ref-ObjPosLoad">ObjPosLoad</code></a>, <a href="Symbol_Cross-Reference.html#row-FindFreeObj"><code id="ref-FindFreeObj">FindFreeObj</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-SCROLL.ASM"><code id="ref-SCROLL.ASM">SCROLL.ASM</code></a></td><td>1991-05-15</td><td>The camera, background deformation, level drawing, level sizes and start positions.</td></tr>
+<tr><td><a href="Module_Map.html#row-SCRCHK.ASM"><code id="ref-SCRCHK.ASM">SCRCHK.ASM</code></a></td><td>1991-05-15</td><td>Dynamic level events (= <a href="Symbol_Cross-Reference.html#row-DynamicLevelEvents"><code id="ref-DynamicLevelEvents">DynamicLevelEvents</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-FCOL.ASM"><code id="ref-FCOL.ASM">FCOL.ASM</code></a></td><td>1991-04-14</td><td>Sonic’s terrain collision, <a href="Symbol_Cross-Reference.html#row-FindFloor"><code id="ref-FindFloor">FindFloor</code></a>/<a href="Symbol_Cross-Reference.html#row-FindWall"><code id="ref-FindWall">FindWall</code></a>, and the collision-array converter (<a href="Foot_Collision.html">Chapter 17</a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-DIRCOL.ASM"><code id="ref-DIRCOL.ASM">DIRCOL.ASM</code></a></td><td>1991-04-27</td><td>Wall, ceiling and floor probes for Sonic and objects (= <a href="Symbol_Cross-Reference.html#row-ObjFloorDist"><code id="ref-ObjFloorDist">ObjFloorDist</code></a> and friends).</td></tr>
+<tr><td><a href="Module_Map.html#row-RIDECHK.ASM"><code id="ref-RIDECHK.ASM">RIDECHK.ASM</code></a></td><td>1991-05-14</td><td>Solid objects (= <a href="Symbol_Cross-Reference.html#row-SolidObject"><code id="ref-SolidObject">SolidObject</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-COLI.ASM"><code id="ref-COLI.ASM">COLI.ASM</code></a></td><td>1991-04-27</td><td>Sonic touching objects: rings, enemies, hurt and death (= <a href="Symbol_Cross-Reference.html#row-ReactToItem"><code id="ref-ReactToItem">ReactToItem</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-ZONE.ASM"><code id="ref-ZONE.ASM">ZONE.ASM</code></a></td><td>1991-05-09</td><td>Title cards, game over, level results and special-stage results.</td></tr>
+<tr><td><a href="Module_Map.html#row-SCORE.ASM"><code id="ref-SCORE.ASM">SCORE.ASM</code></a></td><td>1991-05-15</td><td>The HUD, points and lives.</td></tr>
+<tr><td><a href="Module_Map.html#row-EFECT.ASM"><code id="ref-EFECT.ASM">EFECT.ASM</code></a></td><td>1991-04-26</td><td>Animated level art (= <a href="Symbol_Cross-Reference.html#row-AnimateLevelGfx"><code id="ref-AnimateLevelGfx">AnimateLevelGfx</code></a>).</td></tr>
+<tr><td><a href="Module_Map.html#row-SPRSCR.ASM"><code id="ref-SPRSCR.ASM">SPRSCR.ASM</code></a></td><td>1991-04-23</td><td>The special stage’s rotating maze and its items.</td></tr>
+<tr><td><a href="Module_Map.html#row-EDIT.ASM"><code id="ref-EDIT.ASM">EDIT.ASM</code></a></td><td>1991-05-15</td><td>Debug mode and its object lists, built with the <code>dcblw</code> macro.</td></tr>
+<tr><td><a href="Module_Map.html#row-DEVTBL.ASM"><code id="ref-DEVTBL.ASM">DEVTBL.ASM</code></a></td><td>1991-05-14</td><td>Pattern load cues and level headers.</td></tr></tbody></table></div>
+<h3 id="Sonic">Sonic</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code id="ref-PLAYER.ASM">PLAYER.ASM</code></a></td><td>1991-05-01</td><td>Sonic (= Obj01) and his animation table. The largest module, with a cut ball-bounce block.</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYSUB.ASM"><code id="ref-PLAYSUB.ASM">PLAYSUB.ASM</code></a></td><td>1991-05-15</td><td>The drowning countdown, shield and stars, splash, and the unused <a href="Symbol_Cross-Reference.html#row-backto"><code id="ref-backto">backto</code></a> warp.</td></tr>
+<tr><td><a href="Module_Map.html#row-SPACT.ASM"><code id="ref-SPACT.ASM">SPACT.ASM</code></a></td><td>1991-04-29</td><td>Special-stage Sonic (= Obj09), and PHOTO’s posable Sonic in a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code id="ref-comment" style="color:#c00000;">comment</code></span></a> block (= Obj10).</td></tr>
+<tr><td><a href="Module_Map.html#row-ITEM.ASM"><code id="ref-ITEM.ASM">ITEM.ASM</code></a></td><td>1991-05-15</td><td>Monitors and what’s inside them.</td></tr>
+<tr><td><a href="Module_Map.html#row-RING.ASM"><code id="ref-RING.ASM">RING.ASM</code></a></td><td>1991-05-15</td><td>Rings, scattered rings, the giant ring and its flash.</td></tr>
+<tr><td><a href="Module_Map.html#row-SAVE.ASM"><code id="ref-SAVE.ASM">SAVE.ASM</code></a></td><td>1991-04-28</td><td>Lampposts, and saving and restoring the player’s state.</td></tr>
+<tr><td><a href="Module_Map.html#row-GOLE.ASM"><code id="ref-GOLE.ASM">GOLE.ASM</code></a></td><td>1991-04-28</td><td>The signpost, and the end-of-act sequence.</td></tr></tbody></table></div>
+<h3 id="Objects">Objects</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><a href="Module_Map.html#row-ADVASP.ASM"><code id="ref-ADVASP.ASM">ADVASP.ASM</code></a></td><td>1991-04-28</td><td>Title Sonic and PRESS START (= Obj0E, 0F), and <a href="Symbol_Cross-Reference.html#row-AnimateSprite"><code id="ref-AnimateSprite">AnimateSprite</code></a>.</td></tr>
+<tr><td><a href="Module_Map.html#row-ARUMA.ASM"><code id="ref-ARUMA.ASM">ARUMA.ASM</code></a></td><td>1991-03-22</td><td>Roller (Obj43).</td></tr>
+<tr><td><a href="Module_Map.html#row-AWA.ASM"><code id="ref-AWA.ASM">AWA.ASM</code></a></td><td>1991-04-16</td><td>LZ air bubbles (Obj64).</td></tr>
+<tr><td><a href="Module_Map.html#row-BALL.ASM"><code id="ref-BALL.ASM">BALL.ASM</code></a></td><td>1991-04-24</td><td>The GHZ rolling boulder, three versions, none live (Obj19).</td></tr>
+<tr><td><a href="Module_Map.html#row-BAT.ASM"><code id="ref-BAT.ASM">BAT.ASM</code></a></td><td>1991-04-19</td><td>Basaran (Obj55).</td></tr>
+<tr><td><a href="Module_Map.html#row-BELT.ASM"><code id="ref-BELT.ASM">BELT.ASM</code></a></td><td>1991-04-14</td><td>The invisible conveyor belt (Obj68).</td></tr>
+<tr><td><a href="Module_Map.html#row-BELTC.ASM"><code id="ref-BELTC.ASM">BELTC.ASM</code></a></td><td>1991-04-28</td><td>SBZ’s spinning-platform conveyor (Obj6F).</td></tr>
+<tr><td><a href="Module_Map.html#row-BGSPR.ASM"><code id="ref-BGSPR.ASM">BGSPR.ASM</code></a></td><td>1991-03-22</td><td>GHZ scenery (Obj1C).</td></tr>
+<tr><td><a href="Module_Map.html#row-BOBIN.ASM"><code id="ref-BOBIN.ASM">BOBIN.ASM</code></a></td><td>1991-04-17</td><td>SYZ bumpers (Obj47).</td></tr>
+<tr><td><a href="Module_Map.html#row-BOX.ASM"><code id="ref-BOX.ASM">BOX.ASM</code></a></td><td>1991-04-26</td><td>Pushable blocks (Obj33).</td></tr>
+<tr><td><a href="Module_Map.html#row-BREAK.ASM"><code id="ref-BREAK.ASM">BREAK.ASM</code></a></td><td>1991-04-07</td><td>Collapsing ledges and floors (Obj1A, 53).</td></tr>
+<tr><td><a href="Module_Map.html#row-BRKABE.ASM"><code id="ref-BRKABE.ASM">BRKABE.ASM</code></a></td><td>1991-02-21</td><td>Smashable walls (Obj3C) and the shared smash routine.</td></tr>
+<tr><td><a href="Module_Map.html#row-BROBO.ASM"><code id="ref-BROBO.ASM">BROBO.ASM</code></a></td><td>1991-03-16</td><td>The SBZ bomb badnik (Obj5F).</td></tr>
+<tr><td><a href="Module_Map.html#row-BRYUKA.ASM"><code id="ref-BRYUKA.ASM">BRYUKA.ASM</code></a></td><td>1991-04-17</td><td>SYZ smashable blocks (Obj51).</td></tr>
+<tr><td><a href="Module_Map.html#row-BTEN.ASM"><code id="ref-BTEN.ASM">BTEN.ASM</code></a></td><td>1991-04-21</td><td>Hidden bonus points (Obj7D).</td></tr>
+<tr><td><a href="Module_Map.html#row-BURANKO.ASM"><code id="ref-BURANKO.ASM">BURANKO.ASM</code></a></td><td>1991-04-16</td><td>Swinging platforms (Obj15) and the ride helpers.</td></tr>
+<tr><td><a href="Module_Map.html#row-BUTA.ASM"><code id="ref-BUTA.ASM">BUTA.ASM</code></a></td><td>1991-04-27</td><td>Ball Hog, its cannonball, and the explosions (Obj1E, 20, 24, 27, 3F).</td></tr>
+<tr><td><a href="Module_Map.html#row-DAI.ASM"><code id="ref-DAI.ASM">DAI.ASM</code></a></td><td>1991-04-25</td><td>Moving blocks (Obj52).</td></tr>
+<tr><td><a href="Module_Map.html#row-DAI2.ASM"><code id="ref-DAI2.ASM">DAI2.ASM</code></a></td><td>1991-05-14</td><td>Floating blocks and doors (Obj56).</td></tr>
+<tr><td><a href="Module_Map.html#row-DAI3.ASM"><code id="ref-DAI3.ASM">DAI3.ASM</code></a></td><td>1991-03-30</td><td>LZ blocks (Obj61).</td></tr>
+<tr><td><a href="Module_Map.html#row-DAI4.ASM"><code id="ref-DAI4.ASM">DAI4.ASM</code></a></td><td>1991-04-24</td><td>SBZ stompers and doors (Obj6B).</td></tr>
+<tr><td><a href="Module_Map.html#row-DOOR.ASM"><code id="ref-DOOR.ASM">DOOR.ASM</code></a></td><td>1991-04-16</td><td>The SBZ small door (Obj2A), with the first switch’s partner door after <code>end</code>.</td></tr>
+<tr><td><a href="Module_Map.html#row-ELE.ASM"><code id="ref-ELE.ASM">ELE.ASM</code></a></td><td>1991-04-29</td><td>SBZ electrocuters (Obj6E).</td></tr>
+<tr><td><a href="Module_Map.html#row-ELEV.ASM"><code id="ref-ELEV.ASM">ELEV.ASM</code></a></td><td>1991-03-11</td><td>SLZ elevators (Obj59).</td></tr>
+<tr><td><a href="Module_Map.html#row-ETCSPR.ASM"><code id="ref-ETCSPR.ASM">ETCSPR.ASM</code></a></td><td>1991-04-16</td><td>Odds and ends: pylon, water surface, pole, flapping door, invisible barrier (Obj5C, 1B, 0B, 0C, 71).</td></tr>
+<tr><td><a href="Module_Map.html#row-FBLOCK.ASM"><code id="ref-FBLOCK.ASM">FBLOCK.ASM</code></a></td><td>1991-05-13</td><td>MZ falling bricks (Obj46).</td></tr>
+<tr><td><a href="Module_Map.html#row-FETAMA.ASM"><code id="ref-FETAMA.ASM">FETAMA.ASM</code></a></td><td>1991-04-04</td><td>SYZ’s big spiked ball (Obj58).</td></tr>
+<tr><td><a href="Module_Map.html#row-FIRE.ASM"><code id="ref-FIRE.ASM">FIRE.ASM</code></a></td><td>1991-04-13</td><td>Lava-ball maker, lava balls, flamethrower (Obj13, 14, 6D).</td></tr>
+<tr><td><a href="Module_Map.html#row-FISH.ASM"><code id="ref-FISH.ASM">FISH.ASM</code></a></td><td>1991-03-29</td><td>Chopper and Jaws (Obj2B, 2C).</td></tr>
+<tr><td><a href="Module_Map.html#row-FRIEND.ASM"><code id="ref-FRIEND.ASM">FRIEND.ASM</code></a></td><td>1991-04-29</td><td>Animals and points (Obj28, 29).</td></tr>
+<tr><td><a href="Module_Map.html#row-FUN.ASM"><code id="ref-FUN.ASM">FUN.ASM</code></a></td><td>1991-03-14</td><td>SLZ fans (Obj5D).</td></tr>
+<tr><td><a href="Module_Map.html#row-HACHI.ASM"><code id="ref-HACHI.ASM">HACHI.ASM</code></a></td><td>1991-04-19</td><td>Buzz Bomber and its missile (Obj22, 23).</td></tr>
+<tr><td><a href="Module_Map.html#row-HAGURUMA.ASM"><code id="ref-HAGURUMA.ASM">HAGURUMA.ASM</code></a></td><td>1991-04-06</td><td>SBZ running disc (Obj67).</td></tr>
+<tr><td><a href="Module_Map.html#row-HASHI.ASM"><code id="ref-HASHI.ASM">HASHI.ASM</code></a></td><td>1991-04-24</td><td>The GHZ bridge (Obj11) and the platform helpers.</td></tr>
+<tr><td><a href="Module_Map.html#row-IMO.ASM"><code id="ref-IMO.ASM">IMO.ASM</code></a></td><td>1991-05-14</td><td>Caterkiller (Obj78).</td></tr>
+<tr><td><a href="Module_Map.html#row-JYAMA.ASM"><code id="ref-JYAMA.ASM">JYAMA.ASM</code></a></td><td>1991-01-19</td><td>Purple rock and waterfall sound (Obj3B, 49).</td></tr>
+<tr><td><a href="Module_Map.html#row-KAGEB.ASM"><code id="ref-KAGEB.ASM">KAGEB.ASM</code></a></td><td>1990-12-27</td><td>GHZ edge walls (Obj44).</td></tr>
+<tr><td><a href="Module_Map.html#row-KAMERE.ASM"><code id="ref-KAMERE.ASM">KAMERE.ASM</code></a></td><td>1991-03-22</td><td>Newtron (Obj42).</td></tr>
+<tr><td><a href="Module_Map.html#row-KANI.ASM"><code id="ref-KANI.ASM">KANI.ASM</code></a></td><td>1991-02-21</td><td>Crabmeat (Obj1F).</td></tr>
+<tr><td><a href="Module_Map.html#row-KASSYA.ASM"><code id="ref-KASSYA.ASM">KASSYA.ASM</code></a></td><td>1991-04-28</td><td>LZ’s conveyor platforms (Obj63).</td></tr>
+<tr><td><a href="Module_Map.html#row-KAZARI.ASM"><code id="ref-KAZARI.ASM">KAZARI.ASM</code></a></td><td>1991-04-12</td><td>LZ gargoyles (Obj62).</td></tr>
+<tr><td><a href="Module_Map.html#row-MAWARU.ASM"><code id="ref-MAWARU.ASM">MAWARU.ASM</code></a></td><td>1991-04-07</td><td>SBZ rotating junction (Obj66).</td></tr>
+<tr><td><a href="Module_Map.html#row-MIZU.ASM"><code id="ref-MIZU.ASM">MIZU.ASM</code></a></td><td>1991-04-03</td><td>LZ waterfalls (Obj65).</td></tr>
+<tr><td><a href="Module_Map.html#row-MOGURA.ASM"><code id="ref-MOGURA.ASM">MOGURA.ASM</code></a></td><td>1991-04-02</td><td>Burrobot (Obj2D).</td></tr>
+<tr><td><a href="Module_Map.html#row-MUSI.ASM"><code id="ref-MUSI.ASM">MUSI.ASM</code></a></td><td>1991-04-10</td><td>Moto Bug (Obj40) and <a href="Symbol_Cross-Reference.html#row-RememberState"><code id="ref-RememberState">RememberState</code></a>.</td></tr>
+<tr><td><a href="Module_Map.html#row-NOKO.ASM"><code id="ref-NOKO.ASM">NOKO.ASM</code></a></td><td>1991-04-29</td><td>Saws and pizza cutters (Obj6A).</td></tr>
+<tr><td><a href="Module_Map.html#row-OCHI.ASM"><code id="ref-OCHI.ASM">OCHI.ASM</code></a></td><td>1991-04-25</td><td>MZ green glass blocks (Obj30).</td></tr>
+<tr><td><a href="Module_Map.html#row-PATA.ASM"><code id="ref-PATA.ASM">PATA.ASM</code></a></td><td>1991-04-24</td><td>SBZ trapdoors and spinning platforms (Obj69).</td></tr>
+<tr><td><a href="Module_Map.html#row-PEDAL.ASM"><code id="ref-PEDAL.ASM">PEDAL.ASM</code></a></td><td>1991-03-11</td><td>SLZ circling platforms (Obj5A).</td></tr>
+<tr><td><a href="Module_Map.html#row-SHIMA.ASM"><code id="ref-SHIMA.ASM">SHIMA.ASM</code></a></td><td>1991-03-11</td><td>Platforms (Obj18).</td></tr>
+<tr><td><a href="Module_Map.html#row-SHOOTER.ASM"><code id="ref-SHOOTER.ASM">SHOOTER.ASM</code></a></td><td>1991-04-25</td><td>SBZ teleporters (Obj72).</td></tr>
+<tr><td><a href="Module_Map.html#row-SIGNAL.ASM"><code id="ref-SIGNAL.ASM">SIGNAL.ASM</code></a></td><td>1991-03-13</td><td>SYZ spinning lights (Obj12).</td></tr>
+<tr><td><a href="Module_Map.html#row-SISOO.ASM"><code id="ref-SISOO.ASM">SISOO.ASM</code></a></td><td>1991-04-15</td><td>SLZ seesaws and their spiked balls (Obj5E).</td></tr>
+<tr><td><a href="Module_Map.html#row-SJUMP.ASM"><code id="ref-SJUMP.ASM">SJUMP.ASM</code></a></td><td>1991-02-28</td><td>Springs (Obj41).</td></tr>
+<tr><td><a href="Module_Map.html#row-STAFF.ASM"><code id="ref-STAFF.ASM">STAFF.ASM</code></a></td><td>1991-05-01</td><td>The credits text and “SONIC TEAM PRESENTS” (Obj8A).</td></tr>
+<tr><td><a href="Module_Map.html#row-STEP.ASM"><code id="ref-STEP.ASM">STEP.ASM</code></a></td><td>1991-03-11</td><td>SLZ staircases (Obj5B).</td></tr>
+<tr><td><a href="Module_Map.html#row-SWITCH.ASM"><code id="ref-SWITCH.ASM">SWITCH.ASM</code></a></td><td>1990-11-30</td><td>The first switch, linked but never placed (Obj1D).</td></tr>
+<tr><td><a href="Module_Map.html#row-SWITCH2.ASM"><code id="ref-SWITCH2.ASM">SWITCH2.ASM</code></a></td><td>1991-04-05</td><td>Buttons (Obj32).</td></tr>
+<tr><td><a href="Module_Map.html#row-TEKYU.ASM"><code id="ref-TEKYU.ASM">TEKYU.ASM</code></a></td><td>1991-03-21</td><td>Spiked ball on a chain (Obj57).</td></tr>
+<tr><td><a href="Module_Map.html#row-THASHI.ASM"><code id="ref-THASHI.ASM">THASHI.ASM</code></a></td><td>1991-02-14</td><td>GHZ’s spiked helix (Obj17).</td></tr>
+<tr><td><a href="Module_Map.html#row-TOGE.ASM"><code id="ref-TOGE.ASM">TOGE.ASM</code></a></td><td>1991-04-28</td><td>Spikes (Obj36).</td></tr>
+<tr><td><a href="Module_Map.html#row-TURI.ASM"><code id="ref-TURI.ASM">TURI.ASM</code></a></td><td>1991-04-17</td><td>MZ chained and sideways stompers (Obj31, 45).</td></tr>
+<tr><td><a href="Module_Map.html#row-UNI.ASM"><code id="ref-UNI.ASM">UNI.ASM</code></a></td><td>1991-03-28</td><td>Orbinaut (Obj60).</td></tr>
+<tr><td><a href="Module_Map.html#row-USA.ASM"><code id="ref-USA.ASM">USA.ASM</code></a></td><td>1991-04-24</td><td>Splats, in a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block (Obj4F), and Yadrin’s wall check.</td></tr>
+<tr><td><a href="Module_Map.html#row-YADO.ASM"><code id="ref-YADO.ASM">YADO.ASM</code></a></td><td>1991-02-21</td><td>Yadrin (Obj50).</td></tr>
+<tr><td><a href="Module_Map.html#row-YARI.ASM"><code id="ref-YARI.ASM">YARI.ASM</code></a></td><td>1991-03-28</td><td>LZ harpoons (Obj16).</td></tr>
+<tr><td><a href="Module_Map.html#row-YOGAN.ASM"><code id="ref-YOGAN.ASM">YOGAN.ASM</code></a></td><td>1991-04-28</td><td>MZ lava geysers, lava wall and lava tag (Obj4C, 4D, 4E, 54).</td></tr>
+<tr><td><a href="Module_Map.html#row-YUKA.ASM"><code id="ref-YUKA.ASM">YUKA.ASM</code></a></td><td>1991-02-14</td><td>MZ grassy platforms and burning grass (Obj2F, 35).</td></tr>
+<tr><td><a href="Module_Map.html#row-YUKAE.ASM"><code id="ref-YUKAE.ASM">YUKAE.ASM</code></a></td><td>1991-04-09</td><td>SBZ vanishing platforms (Obj6C).</td></tr>
+<tr><td><a href="Module_Map.html#row-YUKAI.ASM"><code id="ref-YUKAI.ASM">YUKAI.ASM</code></a></td><td>1991-04-10</td><td>SBZ girder blocks (Obj70).</td></tr></tbody></table></div>
+<h3 id="Bosses">Bosses</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><a href="Module_Map.html#row-BOSS1.ASM"><code id="ref-BOSS1.ASM">BOSS1.ASM</code></a></td><td>1991-04-29</td><td>The GHZ boss and its wrecking ball (Obj3D, 48), and the shared Eggman art.</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS2.ASM"><code id="ref-BOSS2.ASM">BOSS2.ASM</code></a></td><td>1991-05-15</td><td>The LZ boss (Obj77).</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS3.ASM"><code id="ref-BOSS3.ASM">BOSS3.ASM</code></a></td><td>1991-04-29</td><td>The MZ boss and its fire (Obj73, 74).</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS4.ASM"><code id="ref-BOSS4.ASM">BOSS4.ASM</code></a></td><td>1991-04-29</td><td>The SLZ boss and its spikeballs (Obj7A, 7B).</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS5.ASM"><code id="ref-BOSS5.ASM">BOSS5.ASM</code></a></td><td>1991-04-29</td><td>The SYZ boss and its blocks (Obj75, 76).</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS6.ASM"><code id="ref-BOSS6.ASM">BOSS6.ASM</code></a></td><td>1991-04-29</td><td>The SBZ2 Eggman and the crumbling floor (Obj82, 83).</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code id="ref-BOSS7.ASM">BOSS7.ASM</code></a></td><td>1991-05-15</td><td>The Final Zone boss (Obj85).</td></tr>
+<tr><td><a href="Module_Map.html#row-B7ETC.ASM"><code id="ref-B7ETC.ASM">B7ETC.ASM</code></a></td><td>1991-04-29</td><td>Final Zone’s pistons and plasma launcher (Obj84, 86).</td></tr>
+<tr><td><a href="Module_Map.html#row-MASIN.ASM"><code id="ref-MASIN.ASM">MASIN.ASM</code></a></td><td>1991-04-21</td><td>The prison capsule (Obj3E).</td></tr></tbody></table></div>
+<h3 id="Never_linked">Never linked</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><code>ROT.ASM</code></td><td>1990-04-19</td><td>A software rotating-bitmap renderer, the oldest file (<a href="Never_Linked.html">Chapter 11</a>).</td></tr>
+<tr><td><code>ENEMY.ASM</code></td><td>1990-10-19</td><td>Two test enemies, an early title Sonic and an early <a href="Symbol_Cross-Reference.html#row-AnimateSprite"><code id="ref-patchg">patchg</code></a>.</td></tr>
+<tr><td><code>PHOTO.ASM</code></td><td>1990-11-15</td><td>A “photo” game mode that posed objects in scenes, with debugger dumps pasted in.</td></tr>
+<tr><td><code>FHOLE.ASM</code></td><td>1990-11-30</td><td>A hole you can stand in. Object <code>$1B</code> in the prototype (<a href="The_Prototype.html" class="tainted-link"><span style="color:#c00000;">Chapter 8</span></a>).</td></tr>
+<tr><td><code>ACT.ASM</code></td><td>1991-03-11</td><td>Sprite-test objects 02–07, plus scenery and PHOTO’s objects after <code>end</code>.</td></tr></tbody></table></div>
+<h3 id="Includes,_tables_and_placement">Includes, tables and placement</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><code>EQU.LIB</code></td><td>1991-05-15</td><td>Every shared constant and the whole RAM map (<a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link"><span style="color:#c00000;">Appendix C</span></a>).</td></tr>
+<tr><td><code>MACRO.LIB</code></td><td>1990-11-30</td><td>Interrupt, VDP and DMA macros.</td></tr>
+<tr><td><code>ACTEQU.LIB</code></td><td>1991-04-29</td><td>The 140 object IDs (<a href="Object_IDs.html" class="tainted-link"><span style="color:#c00000;">Appendix E</span></a>).</td></tr>
+<tr><td><code>TBL.ASM</code></td><td>1991-04-29</td><td>The table image at <code>$62900</code>: nine lines that include six <code>.LIB</code> files (<a href="The_Table_Image.html" class="tainted-link"><span style="color:#c00000;">Appendix F</span></a>).</td></tr>
+<tr><td><code>SCDTBL.LIB</code></td><td>1991-03-13</td><td>The angle map, both collision height arrays, and the commented-out bitmap they came from.</td></tr>
+<tr><td><code>ZONESCD.LIB</code></td><td>1991-04-26</td><td>Each zone’s block → collision-index table.</td></tr>
+<tr><td><code>SPRSCR.LIB</code></td><td>1991-05-14</td><td>The six special-stage layouts, and the cut ones.</td></tr>
+<tr><td><code>EFECTTBL.LIB</code></td><td>1991-04-20</td><td>Animated level art as data.</td></tr>
+<tr><td><code>MAPTBL.LIB</code></td><td>1991-05-08</td><td>Every act’s level layout.</td></tr>
+<tr><td><code>RINGCG.LIB</code></td><td>1991-04-20</td><td>The giant ring’s art.</td></tr>
+<tr><td><code>ACTTBL.ASM</code></td><td>1991-04-29</td><td>The object-placement image at <code>$6B000</code>, including the six zone files (<a href="Object_Placement.html" class="tainted-link"><span style="color:#c00000;">Appendix G</span></a>).</td></tr>
+<tr><td><code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code></td><td>1991-04-28 to 05-15</td><td>Every act’s object placement, hand-written, one entry per object.</td></tr></tbody></table></div>
+<h3 id="Build_outputs">Build outputs</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><code>AC.S28</code></td><td>1991-05-15</td><td>The program image, as S-records: REV01 byte for byte (<a href="Byte_for_Byte.html">Chapter 2</a>).</td></tr>
+<tr><td><code>AC.EVT</code></td><td>1991-05-15</td><td>The program’s symbol file for the in-circuit emulator (<a href="Reading_the_Symbol_Files.html">Chapter 19</a>).</td></tr>
+<tr><td><code>TBL.S28</code></td><td>1991-05-14</td><td>The table image.</td></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-TBL.EQU"><code>TBL.EQU</code></a></td><td>1991-05-14</td><td>The table image’s 25 exported symbols.</td></tr>
+<tr><td><code>ACTTBL.S28</code></td><td>1991-05-15</td><td>The placement image.</td></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-ACTTBL.EQU"><code>ACTTBL.EQU</code></a></td><td>1991-05-15</td><td>Its one exported symbol, <a href="Symbol_Cross-Reference.html#row-ACTTBL.EQU"><code id="ref-asettbl">asettbl</code></a>.</td></tr></tbody></table></div>
+<h3 id="Build_scripts">Build scripts</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><code>AL.BAT</code></td><td>1991-04-29</td><td>Assemble and link: the build driver (<a href="The_Workbench.html">Chapter 4</a>).</td></tr>
+<tr><td><code>AL.LNK</code></td><td>1991-04-29</td><td>The linker’s response file: the 112 modules in link order.</td></tr>
+<tr><td><code>RC.BAT</code></td><td>1990-10-16</td><td>Save the RAM disk <code>h:</code> to the hard disk.</td></tr>
+<tr><td><code>P.BAT</code></td><td>1991-01-06</td><td>Send every S-record to the printer port.</td></tr>
+<tr><td><code>YY.BAT</code></td><td>1991-04-22</td><td>Copy a build to other drives, with the data in seven pieces.</td></tr>
+<tr><td><code>Y.BAT</code></td><td>1991-04-25</td><td>The same, after the data was merged into one file.</td></tr>
+<tr><td><code>YYY.BAT</code></td><td>1991-04-29</td><td>Copy only the program and the placement.</td></tr>
+<tr><td><code>A.BAT</code></td><td>1990-12-07</td><td>A test of a key-reading utility (<a href="The_Paper_Trail.html#A.BAT:_press_something">Appendix M</a>).</td></tr></tbody></table></div>
+<h3 id="Debugger_scripts">Debugger scripts</h3>
+<p>Each is a script for <code>erx68k</code>, the in-circuit emulator’s host program (<a href="The_ICE_Age.html" class="tainted-link"><span style="color:#c00000;">Chapter 5</span></a>).</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><code>B.CMD</code></td><td>1990-09-11</td><td>The first: load the program and symbols, break on <a href="Symbol_Cross-Reference.html#row-mdiceret"><code id="ref-mdiceret">mdiceret</code></a>.</td></tr>
+<tr><td><code>BB.CMD</code></td><td>1990-09-11</td><td>The same, loading a raw binary.</td></tr>
+<tr><td><code>G.CMD</code></td><td>1990-10-01</td><td>Run the cartridge as it is, with no emulation memory.</td></tr>
+<tr><td><code>SS.CMD</code></td><td>1990-10-25</td><td>The October 1990 layout: the program and nine binaries.</td></tr>
+<tr><td><code>C.CMD</code></td><td>1990-11-05</td><td>Symbols only, to attach to a running target.</td></tr>
+<tr><td><code>BT.CMD</code></td><td>1990-12-13</td><td>The first use of the separate table images.</td></tr>
+<tr><td><code>S.CMD</code></td><td>1991-04-24</td><td>The full five-image ROM.</td></tr>
+<tr><td><code>SH.CMD</code></td><td>1991-04-24</td><td>The same, then save the RAM disk.</td></tr>
+<tr><td><code>BH.CMD</code></td><td>1991-04-29</td><td>The program alone, with the demo recorder’s buffer mapped.</td></tr></tbody></table></div>
+<h3 id="Documents">Documents</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Saved</th><th>What it holds</th></tr>
+<tr><td><code>SONIC.DOC</code></td><td>1990-11-07</td><td>The to-do list and the week-by-week schedule (<a href="The_Paper_Trail.html#SONIC.DOC:_remaining_work_and_schedule">Appendix M</a>).</td></tr>
+<tr><td><code>PLAY.TST</code></td><td>1990-10-10</td><td>Sonic’s animation spec.</td></tr>
+<tr><td><code>68K.LIB</code></td><td>1990-08-21</td><td>A crib sheet of 68000 branch conditions.</td></tr></tbody></table></div>
+<h2 id="What’s_missing">What’s missing</h2>
+<p>The build scripts name files that aren’t in the folder. Each one is a door into a room we don’t have:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Referenced as</th><th>By</th><th>What it was</th></tr>
+<tr><td><code>data\data.asm</code>, <code>data\data.s28</code></td><td><code>AL.BAT</code>, <code>Y.BAT</code>, <code>S.CMD</code></td><td>art, maps, layouts, palettes: <code>$1E700-$628BF</code></td></tr>
+<tr><td><code>data\data0…9.s28</code> / <code>.bin</code></td><td><code>P.BAT</code>, <code>YY.BAT</code>, <code>SS.CMD</code></td><td>the same data as numbered pieces, before the merge (<a href="The_Calendar.html">Chapter 7</a>)</td></tr>
+<tr><td><code>sound\hegbnk.s28</code>, <code>sound\sound.bin</code></td><td><code>S.CMD</code>, <code>P.BAT</code>, <code>SS.CMD</code></td><td>the sound bank: SMPS driver, music and DAC samples (<code>$71990-$7FFFF</code>)</td></tr>
+<tr><td><code>obj\*.obj</code></td><td><code>AL.BAT</code>, <code>RC.BAT</code></td><td>object-file backup of the RAM disk (<a href="The_Workbench.html">Chapter 4</a>)</td></tr>
+<tr><td><code>ac.bin</code>, <code>tbl.bin</code></td><td><code>BB.CMD</code>, <code>SS.CMD</code></td><td>the program and table images as raw binaries, in the 1990 scripts</td></tr>
+<tr><td><code>actset.lib</code></td><td><a href="Module_Map.html#row-ACTSET.ASM"><code>ACTSET.ASM:245</code></a> (commented out)</td><td>an include for the placement loader</td></tr>
+<tr><td><code>c</code></td><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:2181</code></a> (after <code>end</code>)</td><td>an include named just <code>c</code></td></tr>
+<tr><td><code>c:apa0.mc2</code></td><td><a href="Module_Map.html#row-LOGO.ASM"><code>LOGO.ASM:124</code></a> (commented out)</td><td>unknown: an art or map file on another drive</td></tr></tbody></table></div>
+<table style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Hedgehog bank</th></tr>
+<tr><td style="padding:0 1.2em .4em;">The sound bank’s file name is <code>hegbnk</code>. That’s presumably “hedgehog bank”. It was evidently built somewhere else and delivered as a finished S-record, because nothing in this tree assembles it.</td></tr></tbody></table>
+<h2 id="Which_half_of_the_game_is_here">Which half of the game is here</h2>
+<p>Everything with game <strong>logic</strong> is here. Every object, every game mode, the engine, the decompressors and the debug mode: all 112 linked modules.</p>
+<p>Of the game’s <strong>data</strong>, the tree has whatever lives in the two table images:</p>
+<ul><li>collision: the angle map, both height arrays and the per-zone indexes;</li><li>the six special-stage layouts;</li><li>the animated level art (GHZ waterfall and flowers, MZ lava and torch, SBZ smoke);</li><li>the level-layout index and every act’s layout;</li><li>the giant-ring art;</li><li>all object placement.</li></ul>
+<p>What’s missing is the big <code>data</code> image: the compressed art, the 16×16 and 256×256 mappings, the other graphics, and the palettes. The sound bank is missing too.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;"><ul><li>162 files from an MS-DOS machine: Shift-JIS, CRLF, <code>$1A</code> at the end, even-second timestamps.</li><li>All the program logic is here, plus the table and object-placement data.</li><li>The art/mapping image and the sound bank were built elsewhere and aren’t in the tree.</li></ul></td></tr></tbody></table>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

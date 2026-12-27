@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source Comments, Translated — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link active">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Source_Comments__Translated.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading tainted-page-title">Source Comments, Translated</h1>
+      <div class="page-meta"><span class="badge-tainted">76 false claims · 4 headers</span></div>
+    </div>
+    <p><em>Appendix N</em><br><em>Every Japanese line outside the bosses</em></p>
+<p>Translations of every hand-written Japanese comment in the original Sonic 1 source tree, except <code>BOSS1-7.ASM</code>, <code>B7ETC.ASM</code> and <code>MASIN.ASM</code> (<a href="Boss_Comments__Translated.html" class="tainted-link"><span style="color:#c00000;">Appendix O</span></a>) and the standalone documents (<a href="The_Paper_Trail.html">Appendix M</a>). The dev notes are told as a story in <a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Chapter 9</a> and <a href="Who_Wrote_What.html">Chapter 10</a>.</p>
+<p>Scope: every <code>.ASM/.LIB/.BAT/.PRG</code> file in the original tree <strong>except</strong> BOSS1–7.ASM, B7ETC.ASM, MASIN.ASM, SONIC.DOC, PLAY.TST, 68K.LIB and A.BAT. Line numbers are the original tree’s (the UTF-8 copies in the original tree keep the same numbering). Disasm counterparts come from <a href="Symbol_Cross-Reference.html">Appendix B</a>.</p>
+<p><strong>Totals:</strong> 1,464 lines contain CJK or full-width characters. <strong>982 of them (67%) are tool-generated sprite-size lines</strong> (<code>; NAME  Ｈサイズ nnn Ｖサイズ nnn</code>, see §2). That leaves <strong>482 hand-written lines in 29 files</strong>. (The per-file table in §4.1 sums to 478. The four-line gap between the two counts hasn’t been tracked down, so read it as “about 480”.) Four files account for 378 of them (SISOO 124, FRIEND 111, PLAYER 95, FIRE 48). All 180 of ZONE.ASM’s Japanese lines are tool size-lines. ICD_BLK4.PRG has <strong>no Japanese at all</strong>: it’s pure ASCII English (§5).</p>
+<hr>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#0._Dev-note_highlights">0. Dev-note highlights</a></li><li style="margin-left:0.0em"><a href="#1._Translator%E2%80%99s_glossary_%28applies_to_every_table_below%29">1. Translator’s glossary (applies to every table below)</a></li><li style="margin-left:0.0em"><a href="#2._Tool-generated_sprite-size_lines_%28982_lines%2C_collapsed%29">2. Tool-generated sprite-size lines (982 lines, collapsed)</a></li><li style="margin-left:0.0em"><a href="#3._Per-file_translations_%28hand-written_lines%29">3. Per-file translations (hand-written lines)</a></li><li style="margin-left:1.1em"><a href="#AL.BAT_%281%29">AL.BAT (1)</a></li><li style="margin-left:1.1em"><a href="#BOX.ASM_%281%29_%E2%80%94_box_%3D_disasm_PushBlock">BOX.ASM (1) — box = disasm PushBlock</a></li><li style="margin-left:1.1em"><a href="#BREAK.ASM_%286%29_%E2%80%94_break2pat_%3D_Map_CFlo">BREAK.ASM (6) — break2pat = Map_CFlo</a></li><li style="margin-left:1.1em"><a href="#COLI.ASM_%285%29_%E2%80%94_player-vs-object_collision">COLI.ASM (5) — player-vs-object collision</a></li><li style="margin-left:1.1em"><a href="#DEVTBL.ASM_%282%29_%E2%80%94_PLC_%28divdevtbl%29_entries">DEVTBL.ASM (2) — PLC (divdevtbl) entries</a></li><li style="margin-left:1.1em"><a href="#ENDING.ASM_%283%29_%E2%80%94_endpl_%3D_EndSonic">ENDING.ASM (3) — endpl = EndSonic</a></li><li style="margin-left:1.1em"><a href="#ETC.ASM_%281%29">ETC.ASM (1)</a></li><li style="margin-left:1.1em"><a href="#FCOL.ASM_%283%29">FCOL.ASM (3)</a></li><li style="margin-left:1.1em"><a href="#FIRE.ASM_%2848%29_%E2%80%94_mfire_%3D_LavaMaker%2C_fire_%3D_LavaBall_%28the_fire6_Flamethrower_section_has_no_JP%29">FIRE.ASM (48) — mfire = LavaMaker, fire = LavaBall (the fire6 Flamethrower section has no JP)</a></li><li style="margin-left:1.1em"><a href="#FRIEND.ASM_%28111%29_%E2%80%94_usagi_%28%E2%80%9Crabbit%E2%80%9D%29_%3D_disasm_Animals">FRIEND.ASM (111) — usagi (“rabbit”) = disasm Animals</a></li><li style="margin-left:1.1em"><a href="#IO.ASM_%2823%29">IO.ASM (23)</a></li><li style="margin-left:1.1em"><a href="#MAWARU.ASM_%282%29_%E2%80%94_mawaru_%28%E2%80%9Crotate%E2%80%9D%29_%3D_Junction">MAWARU.ASM (2) — mawaru (“rotate”) = Junction</a></li><li style="margin-left:1.1em"><a href="#MDICE.ASM_%281%29">MDICE.ASM (1)</a></li><li style="margin-left:1.1em"><a href="#OCHI.ASM_%281%29_%E2%80%94_ochi_%3D_GlassBlock_%28MZ%29">OCHI.ASM (1) — ochi = GlassBlock (MZ)</a></li><li style="margin-left:1.1em"><a href="#PLAYER.ASM_%2895%29_%E2%80%94_Sonic">PLAYER.ASM (95) — Sonic</a></li><li style="margin-left:1.1em"><a href="#RIDECHK.ASM_%281%29">RIDECHK.ASM (1)</a></li><li style="margin-left:1.1em"><a href="#SCRCHK.ASM_%2812%29_%E2%80%94_scrchk_%3D_DynamicLevelEvents">SCRCHK.ASM (12) — scrchk = DynamicLevelEvents</a></li><li style="margin-left:1.1em"><a href="#SCROLL.ASM_%2820%29">SCROLL.ASM (20)</a></li><li style="margin-left:1.1em"><a href="#SISOO.ASM_%28124%29_%E2%80%94_sisoo_%28%E3%82%B7%E3%83%BC%E3%82%BD%E3%83%BC_seesaw%29_%3D_Seesaw">SISOO.ASM (124) — sisoo (シーソー seesaw) = Seesaw</a></li><li style="margin-left:1.1em"><a href="#SPACT.ASM_%284%29_%E2%80%94_special-stage_Sonic:_headers_copied_from_PLAYER.ASM">SPACT.ASM (4) — special-stage Sonic: headers copied from PLAYER.ASM</a></li><li style="margin-left:1.1em"><a href="#SWITCH2.ASM_%281%29">SWITCH2.ASM (1)</a></li><li style="margin-left:1.1em"><a href="#TOGE.ASM_%283%29_%E2%80%94_toge_%3D_Spikes">TOGE.ASM (3) — toge = Spikes</a></li><li style="margin-left:1.1em"><a href="#ZONE4ACT.LIB_%283%29_%2F_ZONE5ACT.LIB_%281%29_%2F_ZONESCD.LIB_%281%29">ZONE4ACT.LIB (3) / ZONE5ACT.LIB (1) / ZONESCD.LIB (1)</a></li><li style="margin-left:1.1em"><a href="#Generic_headers_%285%29:_ADVASP.ASM:239%2C_BROBO.ASM:208%2C_ENEMY.ASM:345%2C_573%2C_UNI.ASM:203">Generic headers (5): ADVASP.ASM:239, BROBO.ASM:208, ENEMY.ASM:345, 573, UNI.ASM:203</a></li><li style="margin-left:0.0em"><a href="#4._Japanese_vs_English_commenting:_per-file_counts_and_style_clusters" class="tainted-toc">4. Japanese vs English commenting: per-file counts and style clusters</a></li><li style="margin-left:1.1em"><a href="#4.1_Files_with_hand-written_Japanese" class="tainted-toc">4.1 Files with hand-written Japanese</a></li><li style="margin-left:1.1em"><a href="#4.2_Files_whose_only_Japanese_is_converter_output_%28English_otherwise%29" class="tainted-toc">4.2 Files whose only Japanese is converter output (English otherwise)</a></li><li style="margin-left:1.1em"><a href="#4.3_No_Japanese_at_all" class="tainted-toc">4.3 No Japanese at all</a></li><li style="margin-left:1.1em"><a href="#4.4_Style_clusters_%28observations%3B_the_authorship_reading_is_inference%29">4.4 Style clusters (observations; the authorship reading is inference)</a></li><li style="margin-left:0.0em"><a href="#5._ICD_BLK4.PRG_%28not_Japanese%2C_but_a_dev_note%29">5. ICD_BLK4.PRG (not Japanese, but a dev note)</a></li></ul></nav>
+<h2 id="0._Dev-note_highlights">0. Dev-note highlights</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>#</th><th>Where</th><th>Original</th><th>English</th><th>Why it matters</th></tr>
+<tr><td>1</td><td><code>ZONE5ACT.LIB:1805</code> (SYZ act 3, <code>asettbl52</code>)</td><td><code>;dai2_3					９１／５／１４　中</code></td><td>“dai2 #3 — 91/5/14 — 中”</td><td><strong>The tree’s only date written in full-width Japanese.</strong> (Other dated notes are in ASCII: <code>*3/12 naka</code>, <code>*4/18 naka</code>, <code>*n4/28</code>, <code>;5/1 wed</code>, <code>*91/05/15 y.naka</code>. See <a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Chapter 9</a>.) The entry it tags (<code>$1f38,$0549</code>, <code>dai2_act</code>, flag <code>$37</code>) <strong>exists only in REV01</strong>: the disasm’s <code>objpos/syz3 (JP1).bin</code> has obj <code>$56</code> sub <code>$37</code> at <code>$1F38,$0549</code>, and REV00’s <code>objpos/syz3.bin</code> doesn’t. So this is the REV01 SYZ3 floating-block addition, dated <strong>14 May 1991</strong>. 中 is a single kanji after the date. It could be an initial/signature (e.g. 中 = Naka) or 中 “middle”. <em>Inference: signature; not provable.</em></td></tr>
+<tr><td>2</td><td><code>IO.ASM:1020-1021</code> (<code>unlze</code> = disasm <code>KosDec</code>)</td><td><code>*	LZEXE で圧縮したデータから dellze でヘッダと展開部を取り除いた</code> / <code>*	データを展開するプログラム</code></td><td>“Program that decompresses data that was compressed with <strong>LZEXE</strong>, with the header and the decompression part removed by <strong>dellze</strong>.”</td><td><strong>Tool provenance for the Kosinski format.</strong> “Kosinski” is the data an LZEXE-packed file holds once a tool called <code>dellze</code> has stripped the EXE header and the unpacker stub. LZEXE is the 1989–90 MS-DOS EXE packer. <code>dellze</code> isn’t otherwise known (presumably an in-house or freeware stripper). The block also has a foreign-assembler look: a <code>*****</code> banner, <code>*	XDEF	unlze</code>, and the label <code>unlze</code> with no colon. <em>Inference: imported code.</em></td></tr>
+<tr><td>3</td><td><code>ZONE.ASM:720-742</code>, <code>769-790</code> (inside <code>comment @</code> blocks, before <code>end</code>)</td><td><code>; SPARKLING</code> / <code>; CLOCK WORK</code> letter maps (the letters carry tool size-lines)</td><td>—</td><td><strong>Old zone names in disabled title-card maps.</strong> “SPARKLING” sits between SPRING YARD and SCRAP BRAIN. The “CLOCK WORK” map has 8 pieces (<code>dc.b $08</code>): C L O C K, a gap at x=$00/$10, then O R K. <strong>The W is missing</strong>, and the card font has no W tile. Also <code>ZONE.ASM:596 *	dc.w	zonesp00-zonepat</code> is a disabled duplicate slot.</td></tr>
+<tr><td>4</td><td><code>ZONE.ASM:1152-1192</code> (<code>comment @</code>)</td><td>letters <code>SONIC HAS COLLECTED</code></td><td>—</td><td>The special-stage result text was originally “SONIC HAS COLLECTED”. It was replaced by the live <code>*SONIC GOT THEM ALL</code> (<code>ZONE.ASM:1115</code>).</td></tr>
+<tr><td>5</td><td><code>DEVTBL.ASM:483</code> (<code>ddev30</code> = disasm <code>PLC_EggmanSBZ2</code>)</td><td><code>;最後の一歩手前の中ボスだ！！</code></td><td>“It’s the mid-boss one step before the very last!!”</td><td>Exclamatory dev aside. The English index entry (<code>DEVTBL.ASM:112</code>) calls it “zone6 act2 Boss.”. The retail SBZ2 Eggman is never fought, so this “mid-boss” label may reflect a plan for a real SBZ2 fight. <em>Inference.</em></td></tr>
+<tr><td>6</td><td><code>DEVTBL.ASM:490</code> (<code>ddev31</code> = <code>PLC_FZBoss</code>)</td><td><code>; 最後の決戦だ！！</code></td><td>“It’s the final showdown!!”</td><td>Dev aside.</td></tr>
+<tr><td>7</td><td><code>AL.BAT:82</code> (<code>:allasm</code> section)</td><td><code>rem 以下にＡＳＭファイルを追加してください。</code></td><td>“Please add ASM files below.”</td><td>Instruction to other team members: the full-rebuild list is maintained by hand.</td></tr>
+<tr><td>8</td><td><code>FCOL.ASM:690</code> (<code>scdcnv</code> = <code>ConvertCollisionArray</code>)</td><td><code>;　ｓｃｄを９０度回転させたデータの作成</code></td><td>“Creation of the data with the scd rotated by 90°.”</td><td><strong>Describes code that isn’t there.</strong> The body is <code>*	nop</code> + <code>rts</code>. The rotated collision array is shipped pre-built instead.</td></tr>
+<tr><td>9</td><td><code>PLAYER.ASM:2082-2087</code> (<code>plchg21</code> = <code>SonAni_GetAir</code>)</td><td><code>*息を吸うパターン	LR		74			２１</code></td><td>“Breathing-in pattern, LR, frame 74, [#21]”</td><td><strong>Stale comment.</strong> The code is <code>86,86,10,11,-3,00</code>. The old <code>74,-1</code> data is kept commented out at 2086-2087.</td></tr>
+<tr><td>10</td><td><code>PLAYER.ASM:2088-2099</code> (<code>plchg22-24</code>)</td><td><code>炎の/水中の/通常のダメージパターン … 75/76/77 78 79 80 81 82</code></td><td>“Fire / underwater / normal damage pattern: 75/76/77, then 78-82”</td><td><strong>Comment ≠ code.</strong> Each animation is just its first frame (<code>75,-1</code>, <code>76,-1</code>, <code>77,-1</code>). The shrink frames 78-82 went to #25 (死に “death” = disasm <code>Shrink</code>).</td></tr>
+<tr><td>11</td><td><code>PLAYER.ASM:1025-1043</code> (inside <code>comment @</code>)</td><td><code>*ジャンプ時の回転アタックチェック</code></td><td>“Spin-attack check while jumping”</td><td><strong>Cut feature.</strong> <code>rollatackchk</code> would curl Sonic into a ball mid-jump once <code>yspeed ≥ -$400</code>, and had a commented-out SFX <code>$a1</code>. It has no disasm counterpart.</td></tr>
+<tr><td>12</td><td><code>PLAYER.ASM:1489-1521</code> (inside <code>comment @</code>)</td><td><code>*プレイヤー方向スプライトのデータセット</code></td><td>“Data set for the player-direction sprites”</td><td><strong>Dead debug readout.</strong> <code>dirsprset</code> writes xposi, yposi and mspeed through <code>sprnumset</code> into object slots <code>actwk10+…</code>, i.e. hex digits on screen.</td></tr>
+<tr><td>13</td><td><code>PLAYER.ASM:2178-2440</code> (<code>comment \</code>), JP at 2218-2243, 2373-2397</td><td><code>*パターンチェンジ</code>, <code>plchg02: ;nomal 0ﾟ</code> …</td><td>“Pattern change”</td><td><strong>A whole older animation routine plus its tables</strong>, disabled. The old table kept separate normal/fast run animations per angle (<code>plchg02-09</code>: 0°, 45°, 90°, 135°).</td></tr>
+<tr><td>14</td><td><code>SISOO.ASM:196-200</code></td><td><code>move.w #-$af0,d1 *a10</code>, <code>move.w #-$0cc,d2 *0de</code>, <code>move.w #-$e00,d1 *-$ee0</code></td><td>—</td><td><strong>Tuning trail.</strong> The previous values of the seesaw launch speeds survive as trailing <code>*</code> comments (<code>$a10→$af0</code>, <code>$0de→$0cc</code>, <code>-$ee0→-$e00</code>).</td></tr>
+<tr><td>15</td><td><code>SISOO.ASM:104</code></td><td><code>jsr ridechk ;のってるか～い。</code></td><td>“Ya ridin’~?”</td><td>Jokey colloquial comment (wavy-dash drawl).</td></tr>
+<tr><td>16</td><td><code>FIRE.ASM:109</code></td><td><code>move.w #$ae,d0 ;シュボッ。</code></td><td>“Fwoosh!”</td><td>Onomatopoeia used as the SFX comment.</td></tr>
+<tr><td>17</td><td><code>FIRE.ASM:205</code></td><td><code>;火の玉のパターンチェンジテーブル。マップはyuka.asm。</code></td><td>“Fireball animation table. The mappings are in yuka.asm.”</td><td>Cross-file pointer. <strong>Verified:</strong> <code>firepat</code> is <code>.public</code> in <code>YUKA.ASM:6</code>.</td></tr>
+<tr><td>18</td><td><code>SCRCHK.ASM:206</code> (commented out)</td><td><code>;		move.w	#$1e24,xposi(a1)	;boss2.asmでセット。</code></td><td>“Set in boss2.asm.”</td><td>Responsibility moved: BOSS2 now positions itself. Nearby, <code>SCRCHK.ASM:548</code> says in English <code>; zone 1 boss cg set</code> while loading PLC 30 (the SBZ2 Eggman): a copy-paste comment. <code>SCRCHK.ASM:561-562</code> also disables the boss BGM for SBZ2 with <code>*</code>.</td></tr>
+<tr><td>19</td><td><code>IO.ASM:232-233</code></td><td><code>*	　pause_flg ($fff003) に１をセットすると、ポーズがかかりま</code> / <code>*	す。８０ｈをセットすると再び曲が鳴り始めます。</code></td><td>“Setting pause_flg ($fff003) to 1 pauses [the sound]. Setting 80h makes the music start playing again.”</td><td><strong>Interface note from the sound side.</strong> It’s in polite です/ます form, uses Intel-style <code>80h</code> (the tree uses <code>$</code> everywhere else), and wraps mid-word (かかりま/す). It reads as pasted from the sound driver’s documentation. Code matches: <code>IO.ASM:245 #1</code>, <code>287 #$80</code>.</td></tr>
+<tr><td>20</td><td><code>FRIEND.ASM:299-300</code></td><td><code>endfleky_00:	;$0a+00	通常のフリッキー</code> / <code>;		clr.b	userflag(a0)	;こいつは、本当に普通のフリッキー。</code></td><td>“Normal Flicky” / (commented out) “This guy really is a normal Flicky.”</td><td><strong>Comment ≠ behaviour.</strong> With its only line commented out, <code>endfleky_00</code> falls through into <code>endfleky_01</code>, the “back-and-forth Flicky”.</td></tr>
+<tr><td>21</td><td><code>FRIEND.ASM:190</code></td><td><code>clr.w	xspeed(a0)	;縦も横もスピードを消す。</code></td><td>“Clear both vertical and horizontal speed.”</td><td><strong>Comment ≠ code.</strong> A <code>clr.w</code> clears only xspeed.</td></tr>
+<tr><td>22</td><td><code>FRIEND.ASM:73</code>, <code>:111</code></td><td><code>エンディング用。スピードテーブ。</code></td><td>“For the ending. Speed tabl.”</td><td>Typo: テーブ for テーブル. Also <code>SISOO.ASM:279 sisoo_fjag</code> (typo for flag).</td></tr>
+<tr><td>23</td><td><code>SCROLL.ASM:1015</code></td><td><code>*普通　$60 上　$08　下　$c8</code></td><td>“Normal $60, up $08, down $c8”</td><td>Probably <strong>inverted</strong>: in PLAYER.ASM the up lever drives <code>scra_vline</code> to <code>$c8</code> (<code>:354</code>) and down to <code>$08</code> (<code>:362</code>). It’s only right if 上/下 means “upper/lower bound of the value”.</td></tr>
+<tr><td>24</td><td><code>SCROLL.ASM:1551</code>, <code>:1697</code>, <code>:1467</code></td><td><code>*ＺＯＮＥ３　森</code>, <code>*ＺＯＮＥ３　山</code>, <code>*ＺＯＮＥ３＆ＺＯＮＥ６</code></td><td>“ZONE3 forest”, “ZONE3 mountains”, “ZONE3 & ZONE6”</td><td>The headers label <strong>disabled</strong> <code>comment @</code> blocks (1552-1605, 1698-1751, 1466-1517). Those MZ/SBZ redraw paths were replaced by the live table-driven <code>zone3wrttbl</code>/<code>zone6wrttbl</code>.</td></tr>
+<tr><td>25</td><td><code>ZONE4ACT.LIB:2007/2011/2015</code></td><td><code>;sisoo	ボス用 1</code> … <code>3</code></td><td>“seesaw for the boss 1–3”</td><td>SLZ3 boss seesaws (flag <code>$ff</code>). The flag is matched by <code>SISOO.ASM:54 ;ボス４用の物か？</code> “Is this one for Boss 4?”. The comment numbers bosses by zone (Boss 4 = SLZ).</td></tr>
+<tr><td>26</td><td><code>PLAYER.ASM:692</code> (<code>hedcolchk</code>)</td><td><code>*プレイヤーの頭がつっかえるかどうかのチェック</code></td><td>“Check whether the player’s head gets stuck [against the ceiling]”</td><td>Gives the real purpose of what the disasm calls <code>Sonic_SquashUnused</code>.</td></tr>
+<tr><td>27</td><td><code>ACT.ASM</code> (unlinked) size-line names <code>DE</code>, <code>SEKKIN</code> under <code>td1991pat</code> (<code>:749-768</code>)</td><td>—</td><td>—</td><td>Old object maps named <code>td1991…</code> (meaning unknown; “1991” suggests a dated test/demo object). SEKKIN may be 接近 “approach”. <em>Uncertain.</em> <code>ACT.ASM:663-747</code> also disables maps for a cloud (KUMO), tree, palms (YASHI) and rock (IWA).</td></tr></tbody></table></div>
+<p>Typos and English romaji in the Japanese-commented code (for completeness): <code>nomal</code>, <code>barans</code>, <code>baund</code>, <code>sukebo</code> (スケボー), <code>tukamu</code> (掴む), <code>iki wo suu</code> (息を吸う), <code>kieru</code> (消える) in PLAYER.ASM’s animation labels. <code>MANMAKA</code> for MANNAKA (真ん中) in BURANKO. <code>B0BIN03</code> (zero for O) in BOBIN. <code>SWICH</code> in SWITCH/SWITCH2. <code>JAMP</code> for JUMP in SJUMP. <code>Z5RIGHT</code> for “Z5 LIGHT” (ライト) in SIGNAL. <code>?reguler</code> in FRIEND.</p>
+<hr>
+<h2 id="1._Translator’s_glossary_(applies_to_every_table_below)">1. Translator’s glossary (applies to every table below)</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Term</th><th>Reading</th><th>Meaning in this code</th></tr>
+<tr><td>ワーク</td><td>wāku</td><td>work RAM; an object’s RAM slot (<code>actwk</code>)</td></tr>
+<tr><td>フラグ</td><td>furagu</td><td>flag</td></tr>
+<tr><td>パターン</td><td>patān</td><td>sprite frame (<code>patno</code>); パターンチェンジ = animation (<code>patchg</code>)</td></tr>
+<tr><td>マップ</td><td>mappu</td><td>sprite mappings (<code>…pat</code> tables)</td></tr>
+<tr><td>あたり / 当たり / コリジョン</td><td>atari / korijon</td><td>collision; <code>atari…</code> routines</td></tr>
+<tr><td>キャラ(クター)</td><td>kyara</td><td>character = 8×8 tile / font glyph</td></tr>
+<tr><td>しかけ</td><td>shikake</td><td>gimmick (level object)</td></tr>
+<tr><td>処理</td><td>shori</td><td>processing / handling</td></tr>
+<tr><td>アクション</td><td>akushon</td><td>object routine; <code>r_no0</code> = action number; アクションを進める = “advance the routine” (<code>addq.b #word,r_no0</code>)</td></tr>
+<tr><td>イニシアル / イニシャル</td><td>inisharu</td><td>initialisation routine</td></tr>
+<tr><td>フレームアウト</td><td>furēmu auto</td><td>off-screen deletion (<code>frameout</code>)</td></tr>
+<tr><td>スクロールに乗る</td><td>sukurōru ni noru</td><td>“rides the scroll” = positioned in level coordinates (<code>af_scra</code>)</td></tr>
+<tr><td>プライオリティ(ー)</td><td>puraioritī</td><td>sprite priority (<code>sprpri</code>); “lower” = larger number</td></tr>
+<tr><td>本体</td><td>hontai</td><td>“main body” = the parent object</td></tr>
+<tr><td>レバー</td><td>rebā</td><td>the D-pad (“lever”)</td></tr>
+<tr><td>scd</td><td>—</td><td>the per-block collision-shape index (<code>ZONESCD.LIB</code>, <code>FCOL.ASM</code>). Expansion unknown.</td></tr>
+<tr><td>飛ぶ</td><td>tobu</td><td>“jump” in the <em>branch</em> sense (as in FRIEND.ASM:176)</td></tr></tbody></table></div>
+<hr>
+<h2 id="2._Tool-generated_sprite-size_lines_(982_lines,_collapsed)">2. Tool-generated sprite-size lines (982 lines, collapsed)</h2>
+<p>Format: <code>; NAME&lt;pad to col 19>Ｈサイズ nnn Ｖサイズ nnn</code> = “NAME — H size nnn, V size nnn”. The sizes are zero-padded decimal <strong>pixels</strong>. Each line sits right above a sprite frame’s piece-count byte in a mappings table. The fixed columns, full-width Ｈ/Ｖ and identical formatting in 76 files point to <strong>the output of the art/mapping converter</strong>, not to any one author. That makes these lines useless as an authorship signal. (LOGO.ASM:43-44 has two hand-copied ones with a <code>*</code> prefix: <code>*SEGABACK Ｈサイズ 192 Ｖサイズ 064</code> and <code>*SEGA Ｈサイズ 320 Ｖサイズ 224</code>. These document the <code>boxset</code> sizes on the next lines: 24×8 cells and 40×28 cells.)</p>
+<p>Count per file: ZONE 180, FIRE 82, YOGAN 28, ENDDEMO 27, BROBO 26, IMO 24, AWA 22, STAFF 21+1, ENEMY 21, PLAYSUB 21, TURI 21, RING 20, CONT 18, ELE 18, HACHI 18, MAWARU 18, BUTA 17, ENDING 17, FRIEND 16, ACT 15, THASHI 15, YUKA 15, KAMERE 14, SPRSCR 14, BREAK 12, ETCSPR 12, ITEM 12, MIZU 12, YADO 12, ADVASP 11, BALL 10, GOLE 10, BAT 9, DOOR 9, DAI2 8, PATA 8, ARUMA 7, KANI 7, MOGURA 7, BURANKO 6, DAI 6, FISH 6, MUSI 6, SAVE 6, SHIMA 6, SIGNAL 6, SJUMP 6, TOGE 6, YARI 6, KASSYA 5, NOKO 5, SISOO 5, DAI3 4, KAGEB 4, SCORE 4, TEKYU 4, UNI 4, BOBIN 3, BRKABE 3, BTEN 3, DAI4 3, FETAMA 3, FUN 3, HASHI 3, KAZARI 3, OCHI 3, SWITCH2 3, YUKAE 3, BOX 2, BRYUKA 2, FHOLE 2, JYAMA 2, LOGO 2(<code>*</code>), PEDAL 2, USA 2, BELT 1, BGSPR 1, ELEV 1, FBLOCK 1, HAGURUMA 1, STEP 1, SWITCH 1, YUKAI 1.</p>
+<p>The <strong>frame names</strong> are the useful part. They’re the artists’ or converter’s names for each frame. The informative ones:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Names → meaning</th></tr>
+<tr><td>ZONE.ASM (title cards)</td><td>Single letters G R E N H I L A B Y T M S P D <strong>K</strong> C O Z, plus <code>ACT</code>, <code>1/2/3</code>, <code>FINAL</code>, <code>GAME</code>/<code>OVER</code>/<code>TIME</code>, <code>BONUS</code>, <code>CONTINUE</code>, <code>S_SONIC3/4</code>, <code>C1-C6</code> (emeralds). K exists only for the disabled SPARKLING / CLOCK WORK cards (§0 #3).</td></tr>
+<tr><td>ITEM.ASM (<code>itempat</code> = <code>Map_Monitor</code>)</td><td><code>A01-A03</code> static, <code>HAZURE</code> “dud/miss” (= Eggman monitor), <code>1UP</code>, <code>SPED</code> (speed shoes), <code>BARIA</code> “barrier” (shield), <code>MUTEKI</code> “invincible”, <code>KANE</code> “money” (= rings), <code>SUPER</code> (the ‘S’ monitor), <code>MIZU</code> “water” (goggles), <code>AITEMO2</code> (broken monitor).</td></tr>
+<tr><td>STAFF.ASM</td><td>Credit cards by first word: <code>STAFF GAME CAROL PROGRAM YU2 CHARA_DE BIG DESIGN JINYA RIE PRODUCE MASATO SOUND JIMITA MACKY THANKS FUJIO PAPA SEGA</code>, <code>TRY AGAIN</code>, <code>TEAM PRESENTS</code>. These are the retail credit names, so nothing new.</td></tr>
+<tr><td>AWA.ASM (bubbles)</td><td><code>A01-A09</code> bubbles, <code>N01-N10</code> countdown numbers, <code>KIHOU1-3</code> 気泡 “air bubble”.</td></tr>
+<tr><td>ACT.ASM (unlinked)</td><td><code>B_SHIMA</code> island, <code>SAKAI1/2</code> 境 “boundary”, (disabled) <code>KUMO1</code> 雲 cloud, <code>TREE</code>, <code>BOO</code> 棒? “pole”, <code>YASHI</code> 椰子 palm, <code>IWA</code> 岩 rock, <code>DE</code>, <code>SEKKIN</code> (see §0 #27).</td></tr>
+<tr><td>ETCSPR</td><td><code>HASHIRA</code> 柱 pillar, <code>SUIMEN1-3</code> 水面 water surface, <code>BOU1/2</code> 棒 pole, <code>BEN1-3</code> 弁 valve.</td></tr>
+<tr><td>MIZU</td><td><code>TATE</code> 縦 vertical, <code>YOKO</code> 横 horizontal, <code>SHIBUKI1-3</code> 飛沫 splash, <code>2_MIZU</code>.</td></tr>
+<tr><td>DAI/DAI2/DAI3/DAI4</td><td><code>UGOKUDAI</code> 動く台 moving platform, <code>TOBIRA</code> 扉 door, <code>UKABUIWA</code> 浮かぶ岩 floating rock, <code>UKUISHI</code> 浮く石 floating stone, <code>SEKICHYU</code> 石柱 stone pillar, <code>FE_OCHI</code> iron (Fe) faller, <code>Z5DAI02/03</code> zone-5 platform.</td></tr>
+<tr><td>SHIMA, BURANKO, TEKYU, FETAMA</td><td><code>UKISHIMA</code> 浮島 floating island. <code>WA</code> 輪 link, <code>MARU</code> circle, <code>MANMAKA</code>/<code>MANNAKA</code> 真ん中 centre. <code>TETSUKYU</code> 鉄球 iron ball. <code>FE_TAMA</code> iron ball, <code>NEMOTO</code> 根元 base.</td></tr>
+<tr><td>SAVE, SJUMP, SIGNAL</td><td><code>B_TAMA</code>/<code>R_TAMA</code> blue/red ball (lamppost). <code>JAMP1-3</code>, <code>S_JUMP1-3</code> (springs). <code>Z5RIGHT01-06</code> = zone-5 “light”.</td></tr>
+<tr><td>BALL, OCHI</td><td><code>TERI</code> 照り “shine/glint”.</td></tr>
+<tr><td>KAGEB, BELT, HAGURUMA</td><td><code>KAGE</code> 影 shadow. HAGURUMA = 歯車 gear.</td></tr>
+<tr><td>BRKABE, FHOLE, JYAMA, NOKO, KASSYA, KAZARI, YARI, YOGAN</td><td><code>BR_KABE</code> breakable 壁 wall, <code>ANA</code> 穴 hole, <code>JAMA</code> 邪魔 obstacle, <code>SASAE</code> 支え support, <code>KASSYA</code> 滑車 pulley, <code>KAZARI</code> 飾り ornament, <code>yari</code> 槍 spear (<code>11yari</code>, <code>19yari</code>), <code>Y_*</code> 溶岩 lava.</td></tr>
+<tr><td>ENDING, SPRSCR</td><td><code>ROGO</code> logo, <code>HOUSEKI</code> 宝石 gem, <code>GOAL_B1</code>.</td></tr>
+<tr><td>BGSPR</td><td><code>HASSYA</code> 発射 launch.</td></tr></tbody></table></div>
+<hr>
+<h2 id="3._Per-file_translations_(hand-written_lines)">3. Per-file translations (hand-written lines)</h2>
+<p>Translations keep the original’s register. Repeated identical comments get one row with every line number.</p>
+<h3 id="AL.BAT_(1)">AL.BAT (1)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Annotates</th></tr>
+<tr><td>82</td><td><code>rem 以下にＡＳＭファイルを追加してください。</code></td><td>“Please add ASM files below.”</td><td>header of the <code>:allasm</code> x68k list (dev note, §0 #7)</td></tr></tbody></table></div>
+<h3 id="BOX.ASM_(1)_—_box_=_disasm_PushBlock">BOX.ASM (1) — <code>box</code> = disasm <code>PushBlock</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>131</th><th><code>*溶岩に落ちた後の動き専用</code></th><th>“Dedicated to the movement after [the block] has fallen into lava”</th><th><code>boxmove2</code> (MZ block sinking in lava)</th></tr></tbody></table></div>
+<h3 id="BREAK.ASM_(6)_—_break2pat_=_Map_CFlo">BREAK.ASM (6) — <code>break2pat</code> = <code>Map_CFlo</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Annotates</th></tr>
+<tr><td>526-527, 530</td><td><code>*ＺＯＮＥ３用</code></td><td>“For ZONE3” (MZ)</td><td><code>break2sp0/1</code></td></tr>
+<tr><td>528-529, 553</td><td><code>*ＺＯＮＥ４用</code></td><td>“For ZONE4” (SLZ)</td><td><code>break2sp2/3</code></td></tr></tbody></table></div>
+<h3 id="COLI.ASM_(5)_—_player-vs-object_collision">COLI.ASM (5) — player-vs-object collision</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Annotates</th></tr>
+<tr><td>25</td><td><code>*しゃがみパターン</code></td><td>“crouching pattern”</td><td><code>cmpi.b #57,patno(a0)</code>: shrinks the hitbox when ducking</td></tr>
+<tr><td>122</td><td><code>*エネミー死ぬし　プレイヤーも死ぬ</code></td><td>“The enemy dies, and the player dies too”</td><td>type <code>$00</code> (<code>*$00</code> at 121): enemy, so either side can die</td></tr>
+<tr><td>124</td><td><code>*プレイヤーのみ死ぬ</code></td><td>“Only the player dies”</td><td>type <code>$80</code> (harmful)</td></tr>
+<tr><td>126</td><td><code>*アイテム取る</code></td><td>“Take item”</td><td>type <code>$40</code></td></tr>
+<tr><td>127</td><td><code>*リング取る</code></td><td>“Take ring”</td><td>also <code>$40</code>. The comment list omits <code>$c0</code>, which the code handles at 131-132 (<code>pcolspecial</code>).</td></tr></tbody></table></div>
+<h3 id="DEVTBL.ASM_(2)_—_PLC_(divdevtbl)_entries">DEVTBL.ASM (2) — PLC (<code>divdevtbl</code>) entries</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>483</th><th><code>;最後の一歩手前の中ボスだ！！</code></th><th>“It’s the mid-boss one step before the very last<nowiki></th><th></nowiki>”</th><th><code>ddev30</code> = <code>PLC_EggmanSBZ2</code> (§0 #5)</th></tr>
+<tr><td>490</td><td><code>; 最後の決戦だ！！</code></td><td>“It’s the final showdown!!”</td><td><code>ddev31</code> = <code>PLC_FZBoss</code></td></tr></tbody></table></div>
+<h3 id="ENDING.ASM_(3)_—_endpl_=_EndSonic">ENDING.ASM (3) — <code>endpl</code> = <code>EndSonic</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>259</th><th><code>*カオスエメラルドが開ききったらフラッシュアウトする</code></th><th>“Once the Chaos Emeralds have fully spread out, flash out [to white]”</th><th><code>endplwait2</code></th></tr>
+<tr><td>268</td><td><code>*フラッシュアウトが終わったら画面を書き換える</code></td><td>“When the flash-out is over, rewrite the screen”</td><td><code>endplwait3</code> (clears <code>actwk10</code>)</td></tr>
+<tr><td>295</td><td><code>*カオスエメラルドを６個持っていないとき</code></td><td>“When [the player] doesn’t have all 6 Chaos Emeralds”</td><td><code>endplwait5</code></td></tr></tbody></table></div>
+<h3 id="ETC.ASM_(1)">ETC.ASM (1)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>321</th><th><code>; Ｘ，Ｙ共に０か？</code></th><th>“Are X and Y both 0?”</th><th><code>or.w d3,d4</code> in <code>atan</code> (= <code>CalcAngle</code>)</th></tr></tbody></table></div>
+<h3 id="FCOL.ASM_(3)">FCOL.ASM (3)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>425</th><th><code>*ブロックのｓｃｄチェックサブルーチン</code></th><th>“Block scd-check subroutine”</th><th><code>scdchk</code> = <code>FindFloor</code></th></tr>
+<tr><td>560</td><td><code>*ブロックのｓｃｄチェックサブルーチン（９０度回転版）</code></td><td>“Block scd-check subroutine (90°-rotated version)”</td><td><code>scdchk_r</code> = <code>FindWall</code></td></tr>
+<tr><td>690</td><td><code>;　ｓｃｄを９０度回転させたデータの作成</code></td><td>“Creation of the 90°-rotated scd data”</td><td><code>scdcnv</code> = <code>ConvertCollisionArray</code>. Body is only <code>rts</code> (§0 #8).</td></tr></tbody></table></div>
+<p>The neighbouring English interface lines use romaji: <code>out d1 = kuikomi/atarinasi data</code> = 食い込み “penetration [depth]” / 当たりなし “no collision”.</p>
+<h3 id="FIRE.ASM_(48)_—_mfire_=_LavaMaker,_fire_=_LavaBall_(the_fire6_Flamethrower_section_has_no_JP)">FIRE.ASM (48) — <code>mfire</code> = <code>LavaMaker</code>, <code>fire</code> = <code>LavaBall</code> (the <code>fire6</code> Flamethrower section has no JP)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Annotates</th></tr>
+<tr><td>17</td><td><code>;	マスターファイアー</code></td><td>“Master fire”</td><td>header of <code>mfire</code> (the fireball <em>spawner</em>)</td></tr>
+<tr><td>28</td><td><code>;火の玉が発生する時間。1～6</code></td><td>“Time until a fireball spawns. 1–6”</td><td><code>mfiretbl: dc.b 1*30 … 6*30</code> (1–6 = multiples of 30 frames)</td></tr>
+<tr><td>31, 74</td><td><code>;アクションを進める。</code></td><td>“Advance the action.”</td><td><code>addq.b #word,r_no0(a0)</code></td></tr>
+<tr><td>32-33</td><td><code>;userflagの上位４ビットで</code> / <code>;発生する間隔を設定する。</code></td><td>“Use the upper 4 bits of userflag to set the spawn interval.”</td><td><code>move.b userflag…; lsr.w #4</code></td></tr>
+<tr><td>37</td><td><code>;高さデータを消去。</code></td><td>“Erase the height data.”</td><td><code>andi.b #$0f,userflag(a0)</code>. The cleared upper nibble was just called the <em>interval</em>, so the comment is inconsistent.</td></tr>
+<tr><td>38</td><td><code>;レギュラーの処理。</code></td><td>“Regular processing.”</td><td><code>mfiremove</code></td></tr>
+<tr><td>39</td><td><code>;発生タイミングをみる。</code></td><td>“Check the spawn timing.”</td><td><code>subq.b #1,pattim(a0)</code></td></tr>
+<tr><td>42</td><td><code>;スクロール中に存在するか？</code></td><td>“Is it within the scrolled-in (on-screen) area?”</td><td><code>bsr scronchk</code></td></tr>
+<tr><td>44</td><td><code>;ワークが空いているか？</code></td><td>“Is a work slot free?”</td><td><code>bsr actwkchk</code></td></tr>
+<tr><td>46</td><td><code>;実際の火の玉を発生させる。</code></td><td>“Spawn the actual fireball.”</td><td><code>move.b #fire_act,actno(a1)</code></td></tr>
+<tr><td>49</td><td><code>;userflagをコピー(下位4ビット)</code></td><td>“Copy userflag (lower 4 bits).”</td><td></td></tr>
+<tr><td>55</td><td><code>;	火の玉のアクション</code></td><td>“Fireball action”</td><td>header of <code>fire</code></td></tr>
+<tr><td>65 / 66 / 67</td><td><code>;初期設定</code> / <code>;アクション</code> / <code>;消滅</code></td><td>“Initialisation” / “Action” / “Vanish”</td><td><code>fire_move_tbl</code></td></tr>
+<tr><td>68</td><td><code>;スピードのテーブル。</code></td><td>“Speed table.”</td><td><code>firetbl</code></td></tr>
+<tr><td>75</td><td><code>;ステータスセット。</code></td><td>“Set status.”</td><td><code>sprvs</code></td></tr>
+<tr><td>77</td><td><code>;パターンベースアドレス。</code></td><td>“Pattern (mappings) base address.”</td><td><code>move.l #firepat,patbase</code></td></tr>
+<tr><td>80-82</td><td><code>;ＺＯＮＥ４だけ</code> / <code>;スプライトのオフセットが</code> / <code>;違っている。</code></td><td>“Only in ZONE4 is the sprite (VRAM) offset different.”</td><td><code>cmpi.b #4-1,stageno</code> → <code>$0480</code> (SLZ)</td></tr>
+<tr><td>90-92</td><td><code>;ＺＯＮＥ３のボス用。</code> / <code>;プライオリティを下げる。</code> / <code>;userflag+1 が $ff になっている。</code></td><td>“For the ZONE3 boss. Lower the priority. (userflag+1 is set to $ff.)”</td><td>MZ boss fireballs, <code>addq.b #(5-3),sprpri</code></td></tr>
+<tr><td>94-97</td><td><code>;スピード</code> / <code>;userflagから</code> / <code>;縦方向の速度を</code> / <code>;セットアップ。</code></td><td>“Speed: set up the vertical speed from userflag.”</td><td><code>firetbl(pc,d0.w)</code></td></tr>
+<tr><td>98</td><td><code>;横のサイズ。</code></td><td>“Horizontal size.”</td><td><code>sprhsize</code></td></tr>
+<tr><td>100</td><td><code>;横に飛ぶ火の玉用。( 6,7 )</code></td><td>“For fireballs that fly sideways (types 6, 7).”</td><td></td></tr>
+<tr><td>109</td><td><code>;シュボッ。</code></td><td>“Fwoosh!”</td><td>SFX <code>$ae</code> (§0 #16)</td></tr>
+<tr><td>120</td><td><code>;フレームアウトのチェック。</code></td><td>“Frame-out check.”</td><td><code>firefoutchk</code></td></tr>
+<tr><td>131-132</td><td><code>;0 0～3は、基本的に同じ。</code> / <code>;1 初期のスピードが違うだけ。</code></td><td>“0–3 are basically the same; only the initial speed differs.”</td><td><code>firekindtbl</code></td></tr>
+<tr><td>142</td><td><code>;下向きの加速度を食らって落ちてくる。</code></td><td>“Gets hit by downward acceleration and falls back down.”</td><td><code>fire_ud</code></td></tr>
+<tr><td>147</td><td><code>;消滅に変更。</code></td><td>“Change to vanish.”</td><td></td></tr>
+<tr><td>156 / 166 / 176 / 187</td><td><code>;一定の速度で上がっていく。</code> / <code>…落ちていく。</code> / <code>…左に進む。</code> / <code>…右に進む。</code></td><td>“Rises / falls / moves left / moves right at a constant speed.”</td><td><code>fire_up/down/left/right</code></td></tr>
+<tr><td>200</td><td><code>;消滅。</code></td><td>“Vanish.”</td><td><code>firedie</code></td></tr>
+<tr><td>205</td><td><code>;	火の玉のパターンチェンジテーブル。マップはyuka.asm。</code></td><td>“Fireball animation table. The mappings are in yuka.asm.”</td><td><code>firechg</code> (verified, §0 #17)</td></tr>
+<tr><td>209 / 211</td><td><code>;縦用</code> / <code>;横用</code></td><td>“For vertical” / “For horizontal”</td><td><code>firechg0</code>/<code>firechg2</code></td></tr>
+<tr><td>218, 224</td><td><code>;patchgでr_no0を進めている。</code></td><td>“patchg advances r_no0 here.”</td><td>the <code>-4</code> (afRoutine) command</td></tr></tbody></table></div>
+<h3 id="FRIEND.ASM_(111)_—_usagi_(“rabbit”)_=_disasm_Animals">FRIEND.ASM (111) — <code>usagi</code> (“rabbit”) = disasm <code>Animals</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Annotates</th></tr>
+<tr><td>32-41</td><td><code>;0:イニシアル・種類を選ぶ。</code> <code>;1:落下中。</code> <code>;2:ウサギ</code> <code>;3:ニワトリ</code> <code>;4:ペンギン</code> <code>;5:あざらし</code> <code>;6:こぶた</code> <code>;7:フリッキー</code> <code>;8:リス</code> <code>;9:マシンから逃げ出すとき。</code></td><td>“0: init, choose type. 1: falling. 2: rabbit. 3: chicken. 4: penguin. 5: seal. 6: piglet. 7: Flicky. 8: squirrel. 9: when escaping from the machine.”</td><td><code>usagi_move_tbl</code> (machine = the capsule)</td></tr>
+<tr><td>58</td><td><code>;ＺＯＮＥ毎の動物のテーブル。</code></td><td>“Table of animals per ZONE.”</td><td><code>zonefriend</code></td></tr>
+<tr><td>59-64</td><td><code>;1 ウサギ・フリッキー</code> <code>;2 ペンギン・あざらし</code> <code>;3 リス・あざらし</code> <code>;4 こぶた・フリッキー</code> <code>;5 こぶた・鶏</code> <code>;6 ウサギ・鶏</code></td><td>“1 rabbit/Flicky, 2 penguin/seal, 3 squirrel/seal, 4 piglet/Flicky, 5 piglet/chicken, 6 rabbit/chicken”</td><td>matches retail GHZ/LZ/MZ/SLZ/SYZ/SBZ. Lines 59-62 write chicken in katakana, 63-64 in kanji (鶏).</td></tr>
+<tr><td>65</td><td><code>;スピードとマップテーブルアドレス。</code></td><td>“Speeds and mapping-table addresses.”</td><td><code>friendtbl</code></td></tr>
+<tr><td>73, 87</td><td><code>;エンディング用。スピードテーブ。</code> / <code>;エンディング用。マップテーブルアドレス。</code></td><td>“For the ending. Speed tabl[e].” / “For the ending. Mapping-table addresses.”</td><td><code>endspdtbl</code>, <code>endmap</code> (typo, §0 #22)</td></tr>
+<tr><td>111-113</td><td><code>;	endspdtbl:	;2+2 エンディング用。スピードテーブ。</code> / <code>;	endmap:&#32;; 4 エンディング用。…</code> / <code>;	endcg_tbl:&#32;; 2 sproffset 用。</code></td><td>Layout doc: “endspdtbl 2+2 bytes, ending speed table; endmap 4, mapping address; endcg_tbl 2, for sproffset”</td><td>comment-only</td></tr>
+<tr><td>115</td><td><code>;	patno == 2　は常に縦のパターン</code></td><td>“patno == 2 is always the upright (vertical) frame”</td><td></td></tr>
+<tr><td>119</td><td><code>;エンディング用。</code></td><td>“For the ending.”</td><td><code>tst.b userflag(a0)</code></td></tr>
+<tr><td>125</td><td><code>;種類を設定。</code></td><td>“Set the type.”</td><td></td></tr>
+<tr><td>132-133</td><td><code>;スピードを</code> / <code>;設定。</code></td><td>“Set the speed.”</td><td></td></tr>
+<tr><td>136-137, 167</td><td><code>;全ての動物に共通な</code> / <code>;ステータスをセット。</code></td><td>“Set the status common to all animals.”</td><td></td></tr>
+<tr><td>146</td><td><code>;モードを進める。</code></td><td>“Advance the mode.”</td><td></td></tr>
+<tr><td>147-148</td><td><code>;ＺＯＮＥごとの２匹から</code> / <code>;どちらかを選択する。</code></td><td>“Pick one of this ZONE’s two animals.”</td><td><code>bsr random; andi.w #1</code></td></tr>
+<tr><td>150</td><td><code>;ＺＯＮＥの番号を得る。</code></td><td>“Get the ZONE number.”</td><td></td></tr>
+<tr><td>156</td><td><code>;各動物ごとのステータスをセット</code></td><td>“Set each animal’s own status”</td><td></td></tr>
+<tr><td>175-176</td><td><code>;ボスを倒したのか？</code> / <code>;ボスを倒した場合。すぐに飛ぶ。</code></td><td>“Was a boss beaten? If a boss was beaten, branch (飛ぶ) straight away.”</td><td><code>tst.b bossflag; bne ?machine</code></td></tr>
+<tr><td>179-180</td><td><code>;普通のモンスターを倒した時は点数を</code> / <code>;出す。</code></td><td>“When an ordinary monster is defeated, display the points.”</td><td>spawns <code>tensuu_act</code> (点数 = points)</td></tr>
+<tr><td>189</td><td><code>;脱出待ちのアクション。</code></td><td>“Action: waiting to escape.”</td><td></td></tr>
+<tr><td>190</td><td><code>;縦も横もスピードを消す。</code></td><td>“Clear both vertical and horizontal speed.”</td><td><code>clr.w xspeed(a0)</code> only (§0 #21)</td></tr>
+<tr><td>193</td><td><code>;落下中の判定</code></td><td>“Falling-state handling”</td><td><code>usagimove</code></td></tr>
+<tr><td>194</td><td><code>;表示範囲の判定。</code></td><td>“Display-range check.”</td><td></td></tr>
+<tr><td>196</td><td><code>;yspeedに加速度を加えてから新位置を計算。</code></td><td>“Add the acceleration to yspeed, then compute the new position.”</td><td><code>speedset</code></td></tr>
+<tr><td>199</td><td><code>;地形とのコリジョン（地面を見ている）</code></td><td>“Collision with terrain (looking at the floor)”</td><td><code>jsr emycol_d</code> (= <code>ObjFloorDist</code>)</td></tr>
+<tr><td>200</td><td><code>;ｙ方向のスピードが入っている。</code></td><td>“[d1] holds the y-direction speed.”</td><td>Probably inaccurate: <code>ObjFloorDist</code> returns the floor <em>distance</em> in d1.</td></tr>
+<tr><td>203</td><td><code>;落下終了。</code></td><td>“Fall finished.”</td><td><code>usagisub</code></td></tr>
+<tr><td>204</td><td><code>;移動スピードをセット。</code></td><td>“Set the movement speed.”</td><td></td></tr>
+<tr><td>210</td><td><code>;動物ごとのr_no0をセット。</code></td><td>“Set the per-animal r_no0.”</td><td></td></tr>
+<tr><td>211, 213-214</td><td><code>;ボスから助けられた者か？</code> / <code>;ボスから助けられた者は</code> / <code>;たまに右に進む。</code></td><td>“Is it one rescued from a boss? Those rescued from a boss sometimes go right.”</td><td><code>btst #4,systemtimer+3</code></td></tr>
+<tr><td>215 / 216, 259</td><td><code>;スピードを反転。</code> / <code>;方向フラグをセット。</code></td><td>“Reverse the speed.” / “Set the direction flag.”</td><td><code>bchg #af_lrrev</code> (toggles)</td></tr>
+<tr><td>221-225</td><td><code>;ウサギ ５種類に共通のアクション。</code> <code>;ペンギン</code> <code>;あざらし</code> <code>;こぶた</code> <code>;リス</code></td><td>“Rabbit — action shared by the 5 kinds: penguin, seal, piglet, squirrel”</td><td><code>usagimove2/4/5/6/8</code></td></tr>
+<tr><td>227, 339, 375, 421 / 230, 342, 378, 424</td><td><code>;ジャンプで上がっている間。</code> / <code>;ジャンプで落ちている間。</code></td><td>“While rising in the jump.” / “While falling in the jump.”</td><td><code>patno</code> 1/0</td></tr>
+<tr><td>235, 352, 385, 406</td><td><code>;ジャンプする。</code></td><td>“Jump.”</td><td></td></tr>
+<tr><td>243-244</td><td><code>;ニワトリ</code> / <code>;フリッキー</code></td><td>“Chicken” / “Flicky”</td><td><code>usagimove3/7</code></td></tr>
+<tr><td>245, 317, 392</td><td><code>;自由落下をしない。</code></td><td>“No free fall.”</td><td><code>speedset2</code> (no gravity)</td></tr>
+<tr><td>246, 318, 393</td><td><code>;ここでゆっくり自由落下をさせる。</code> / <code>;ゆっくり自由落下をさせる。</code></td><td>“Make it free-fall slowly (here).”</td><td><code>addi.w #$18,yspeed</code></td></tr>
+<tr><td>258</td><td><code>;方向変換</code></td><td>“Change direction”</td><td></td></tr>
+<tr><td>261, 321, 408</td><td><code>;羽をパタパタ・パターンチェンジ。</code></td><td>“Flap-flap the wings — frame change.”</td><td></td></tr>
+<tr><td>273</td><td><code>;	エンディング専用のフレームアウト確認。</code></td><td>“Frame-out check used only in the ending.”</td><td><code>ending_fout_chk</code></td></tr>
+<tr><td>287</td><td><code>;マシンから逃げ出すとき。</code></td><td>“When escaping from the machine.”</td><td><code>usagistay</code></td></tr>
+<tr><td>288</td><td><code>;表示範囲内に存在するか？</code></td><td>“Is it inside the display area?”</td><td></td></tr>
+<tr><td>293</td><td><code>;通常の落下をさせる。</code></td><td>“Make it fall normally.”</td><td></td></tr>
+<tr><td>294</td><td><code>;プライオリティーを上げる。</code></td><td>“Raise the priority.”</td><td><code>move.b #03,sprpri</code></td></tr>
+<tr><td>299-300</td><td><code>;$0a+00 通常のフリッキー</code> / <code>;…;こいつは、本当に普通のフリッキー。</code></td><td>“Normal Flicky” / (commented out) “This guy really is a normal Flicky.”</td><td>§0 #20</td></tr>
+<tr><td>302, 308</td><td><code>;$0a+01 行ったり来たりのフリッキー</code> / <code>;フリッキー</code></td><td>“Back-and-forth Flicky”</td><td>ending subtypes</td></tr>
+<tr><td>312</td><td><code>;$0a+02 垂直ジャンプ。フリッキー</code></td><td>“Vertical jump. Flicky”</td><td></td></tr>
+<tr><td>329, 337, 389</td><td><code>;$0a+03 ２回ジャンプのウサギ</code>, <code>;$0a+10 ２回ジャンプのリス</code>, <code>;$0a+09 ２回ジャンプのニワトリ</code></td><td>“Rabbit / squirrel / chicken that jumps twice [then turns]”</td><td></td></tr>
+<tr><td>349, 383, 403, 438, 442</td><td><code>;反対を向く。</code></td><td>“Turn the other way.”</td><td><code>bchg/bset/bclr #af_lrrev</code></td></tr>
+<tr><td>357-359</td><td><code>;$0a+04 垂直ジャンプのウサギ</code> <code>;$0a+06 …ペンギン</code> <code>;$0a+08 …アザラシ</code></td><td>“Vertical-jump rabbit / penguin / seal”</td><td></td></tr>
+<tr><td>370-371</td><td><code>;$0a+05 行ったり来たりのペンギン</code> / <code>;$0a+07 行ったり来たりのブタ</code></td><td>“Back-and-forth penguin / pig”</td><td></td></tr>
+<tr><td>417</td><td><code>;	垂直ジャンプの共通部分。</code></td><td>“Shared part of the vertical jump.”</td><td></td></tr>
+<tr><td>434</td><td><code>;	ソニック・ザ・ヘッジホッグを見つめる。</code></td><td>“Gaze at Sonic the Hedgehog.”</td><td><code>look_sonic</code></td></tr>
+<tr><td>447</td><td><code>;	ソニック・ザ・ヘッジホッグの位置から移動開始を判断。</code></td><td>“Decide from Sonic the Hedgehog’s position whether to start moving.”</td><td><code>where_is_sonic</code> (English: “Carry Set Go / Carry Clear Wait”)</td></tr></tbody></table></div>
+<h3 id="IO.ASM_(23)">IO.ASM (23)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Annotates</th></tr>
+<tr><td>232-233</td><td><code>*	　pause_flg ($fff003) に１をセットすると、ポーズがかかりま</code> / <code>*	す。８０ｈをセットすると再び曲が鳴り始めます。</code></td><td>“Setting pause_flg ($fff003) to 1 pauses it. Setting 80h makes the music start playing again.”</td><td><code>pause</code> = <code>PauseGame</code> (§0 #19)</td></tr>
+<tr><td>390-391</td><td><code>;	ビットデーターからバイトテーブルを参照して</code> / <code>;	ＶＲＡＭにライトする。	(ＸＯＲモード対応版)</code></td><td>“Write to VRAM from bit data by looking up a byte table (version supporting XOR mode).”</td><td><code>bitdev</code> = <code>NemDec</code></td></tr>
+<tr><td>398-399</td><td><code>;	あらかじめアドレスをセットアップしておく</code> / <code>;	スクラッチラムとして＄２００必要</code></td><td>“Set up the address beforehand. Needs $200 [bytes] of scratch RAM.”</td><td><code>[memo]</code> block. The English register list follows (401-413).</td></tr>
+<tr><td>421-422</td><td>(same as 390) <code>…ＲＡＭにライトする。(ＸＯＲモード対応版)</code></td><td>“…write to RAM… (XOR-mode version)”</td><td><code>bitdevr</code> = <code>NemDecToRAM</code></td></tr>
+<tr><td>597-598</td><td><code>;	分割してデーターをＶＲＡＭにライトする。</code> / <code>;			セットプログラム</code></td><td>“Write data to VRAM in pieces — set program”</td><td><code>divdevset</code> = <code>AddPLC</code></td></tr>
+<tr><td>628-629</td><td>(same) <code>セットプログラム（ワーククリア付き）</code></td><td>“… set program (with work clear)”</td><td><code>divdevset2</code> = <code>NewPLC</code></td></tr>
+<tr><td>661-662</td><td>(same) <code>コントロールプログラム</code></td><td>“… control program”</td><td><code>divdevcnt</code> = <code>RunPLC</code></td></tr>
+<tr><td>700-701</td><td>(same) <code>ライトプログラム（インターラプト用）</code></td><td>“… write program (for the interrupt)”</td><td><code>bitdevi2</code> / <code>bitdevi</code> = <code>ProcessDPLC_9Tiles</code> / <code>_3Tiles</code></td></tr>
+<tr><td>707, 708</td><td><code>;１回のコールでライトする、セル数</code></td><td>“Number of cells written per call”</td><td><code>bitdevsuu equ 3</code>, <code>bitdevsuu2 equ 09</code></td></tr>
+<tr><td>766-767</td><td><code>;	一気にデーターをＶＲＡＭにライトする。</code> / <code>;			ライトプログラム</code></td><td>“Write data to VRAM all at once — write program”</td><td><code>alldevset</code> = <code>QuickPLC</code></td></tr>
+<tr><td>794</td><td><code>;	マップのビットデーターをＲＡＭに展開（全ビット対応版）</code></td><td>“Expand a map’s bit data into RAM (all-bits version)”</td><td><code>mapdevr</code> = <code>EniDec</code></td></tr>
+<tr><td>1020-1021</td><td>(see §0 #2)</td><td></td><td><code>unlze</code> = <code>KosDec</code></td></tr></tbody></table></div>
+<h3 id="MAWARU.ASM_(2)_—_mawaru_(“rotate”)_=_Junction">MAWARU.ASM (2) — <code>mawaru</code> (“rotate”) = <code>Junction</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>66 / 70</th><th><code>*左側</code> / <code>*右側</code></th><th>“Left side” / “Right side”</th><th><code>moveq #14,d1</code> / <code>moveq #7,d1</code></th></tr></tbody></table></div>
+<h3 id="MDICE.ASM_(1)">MDICE.ASM (1)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>179</th><th><code>;	キャラクター　テーブル</code></th><th>“Character table”</th><th><code>ascii</code> = <code>Art_Text</code> font-order string</th></tr></tbody></table></div>
+<h3 id="OCHI.ASM_(1)_—_ochi_=_GlassBlock_(MZ)">OCHI.ASM (1) — <code>ochi</code> = <code>GlassBlock</code> (MZ)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>152</th><th><code>*乗ったら少し降りる</code></th><th>“Sinks a little when stood on”</th><th><code>ochi_ud2</code></th></tr></tbody></table></div>
+<h3 id="PLAYER.ASM_(95)_—_Sonic">PLAYER.ASM (95) — Sonic</h3>
+<p>Section headers (each on its own <code>*</code> line above the label):</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Label → disasm</th></tr>
+<tr><td>226</td><td><code>*プレイヤーの歩き</code></td><td>“Player walking”</td><td><code>play00walk</code> → <code>Sonic_MdNormal</code></td></tr>
+<tr><td>240</td><td><code>*プレイヤーのジャンプ</code></td><td>“Player jumping”</td><td><code>play00jump</code> → <code>Sonic_MdJump</code></td></tr>
+<tr><td>256</td><td><code>*ボールのプレイヤーの歩き</code></td><td>“Ball-form player walking”</td><td><code>ball00walk</code> → <code>Sonic_MdRoll</code></td></tr>
+<tr><td>268</td><td><code>*ボールのプレイヤーのジャンプ</code></td><td>“Ball-form player jumping”</td><td><code>ball00jump</code> → <code>Sonic_MdJump2</code></td></tr>
+<tr><td>283</td><td><code>*プレイヤーが歩き状態のレバーのチェック</code></td><td>“Lever (D-pad) check while the player is walking”</td><td><code>levermove</code> → <code>Sonic_Move</code></td></tr>
+<tr><td>527</td><td><code>*ボールが歩き状態のレバーのチェック</code></td><td>“Lever check while the ball is in walking state”</td><td><code>balllmove</code> → <code>Sonic_RollSpeed</code></td></tr>
+<tr><td>632</td><td><code>*プレイヤーがジャンプ状態のレバーのチェック</code></td><td>“Lever check while the player is jumping”</td><td><code>jumpmove</code> → <code>Sonic_JumpDirection</code></td></tr>
+<tr><td>692</td><td><code>*プレイヤーの頭がつっかえるかどうかのチェック</code></td><td>“Check whether the player’s head gets stuck”</td><td><code>hedcolchk</code> → <code>Sonic_SquashUnused</code> (§0 #26)</td></tr>
+<tr><td>709</td><td><code>*スクロールのリミットチェック</code></td><td>“Scroll-limit check”</td><td><code>limitchk</code> → <code>Sonic_LevelBound</code></td></tr>
+<tr><td>753</td><td><code>*ボールのチェック</code></td><td>“Ball check”</td><td><code>ballchk</code> → <code>Sonic_Roll</code></td></tr>
+<tr><td>805</td><td><code>*ジャンプのチェック</code></td><td>“Jump check”</td><td><code>jumpchk</code> → <code>Sonic_Jump</code></td></tr>
+<tr><td>908</td><td><code>*傾斜スピードのセット</code></td><td>“Set slope speed”</td><td><code>keispd</code> (傾斜 keisha) → <code>Sonic_SlopeResist</code></td></tr>
+<tr><td>972</td><td><code>*プレイヤーが落下するかのチェック</code></td><td>“Check whether the player falls [off the wall/ceiling]”</td><td><code>fallchk</code> → <code>Sonic_SlopeRepel</code></td></tr>
+<tr><td>1005</td><td><code>*ジャンプ中にディレクションを０に戻す</code></td><td>“Return the direction (angle) to 0 during a jump”</td><td><code>direcchg</code> → <code>Sonic_JumpAngle</code></td></tr>
+<tr><td>1025</td><td><code>*ジャンプ時の回転アタックチェック</code></td><td>“Spin-attack check during a jump”</td><td><code>rollatackchk</code>, <strong>dead</strong> (§0 #11)</td></tr>
+<tr><td>1045</td><td><code>*ジャンプ時のコリジョンチェック</code></td><td>“Collision check during a jump”</td><td><code>jumpcolchk</code> → <code>Sonic_Floor</code></td></tr>
+<tr><td>1491</td><td><code>*プレイヤー方向スプライトのデータセット</code></td><td>“Player-direction sprite data set”</td><td><code>dirsprset</code>, <strong>dead</strong> (§0 #12)</td></tr>
+<tr><td>1679 / 1681</td><td><code>*コリジョンチェンジ</code> / <code>*コリジョンテーブル</code></td><td>“Collision change” / “Collision table”</td><td>commented-out <code>vs hs hs2</code> table: normal <code>18,09,10</code>, walk <code>18,09,18</code>, ball <code>14,07,10</code></td></tr>
+<tr><td>1694</td><td><code>*プレイヤーがループを通過出来るようにコリジョンをチェンジする</code></td><td>“Change the collision so the player can get through loops”</td><td><code>loopchk</code> → <code>Sonic_Loops</code></td></tr>
+<tr><td>1817</td><td><code>*プレイヤーパターンチェンジ</code></td><td>“Player pattern change”</td><td><code>playpatchg</code> → <code>Sonic_Animate</code></td></tr>
+<tr><td>2218</td><td><code>*パターンチェンジ</code></td><td>“Pattern change”</td><td>old <code>playpatchg</code>, <strong>dead</strong> (<code>comment \</code> 2178-2440)</td></tr></tbody></table></div>
+<p>Inline comments:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th></tr>
+<tr><td>1833</td><td><code>*走りパターン 高速走りパターン 回転パターン</code></td><td>“running / fast-running / rolling pattern” (<code>bmi playrunchg</code>)</td></tr>
+<tr><td>1834-1835, 1883-1884, 1955-1956, 1974-1975 (+ dead 2223-2224, 2231-2232, 2242-2243)</td><td><code>*現在のプレイヤーの方向は？</code> / <code>*　（右向きか左向きか）</code></td><td>“Which way is the player facing now? (right or left)”</td></tr>
+<tr><td>1899</td><td><code>* 0 = 0ﾟ 2 = 45ﾟ 4 = 90ﾟ 6 = 135ﾟ</code></td><td>angle index → degrees (half-width ﾟ used as °)</td></tr>
+<tr><td>1900-1907</td><td><code>*走りパターン UDLR 0ﾟ 06-11 ０</code> … <code>*高速走りパターン UDLR 0ﾟ 30-33 １</code> …</td><td>“Running pattern [anim 0]: 0° 06-11, 45° 12-17, 90° 18-23, 135° 24-29. Fast-running pattern [anim 1]: 0° 30-33, 45° 34-37, 90° 38-41, 135° 42-45.” UDLR = the four rotations.</td></tr>
+<tr><td>1912 / 1915</td><td><code>*高速走りパターン</code> / <code>*走りパターン</code></td><td>“fast-running pattern” / “running pattern”</td></tr>
+<tr><td>1937-1938</td><td><code>*回転パターン LR 46 47 48 49 50 ２</code> / <code>*LR 46 47 50 48 49 50 ３</code></td><td>“Rolling pattern [2]; [3]”</td></tr>
+<tr><td>1943 / 1946</td><td><code>*高速回転パターン</code> / <code>*回転パターン</code></td><td>“fast-rolling pattern” / “rolling pattern”</td></tr>
+<tr><td>1962</td><td><code>*押し歩きパターン LR 69 70 71 72 ４</code></td><td>“Pushing-walk pattern [4]”</td></tr>
+<tr><td>2221 (dead), 2238 (dead twice)</td><td><code>*今はボールの状態？</code></td><td>“Is it in ball state now?”</td></tr>
+<tr><td>2373-2397 (dead)</td><td><code>plchg02: ;nomal 0ﾟ</code> … <code>plchg09: ;fast 135ﾟ</code></td><td>old per-angle normal/fast table labels</td></tr></tbody></table></div>
+<p>The animation table (<code>playchg</code> = <code>Ani_Sonic</code>), lines 1992-2115. The full-width number is the animation ID:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>ID</th><th>Line</th><th>Original name</th><th>English</th><th>Frames per comment</th><th>Frames in code</th><th>Disasm name</th></tr>
+<tr><td>0</td><td>1992</td><td>走りパターン</td><td>running</td><td>06-11</td><td>08,09,10,11,06,07</td><td>Walk</td></tr>
+<tr><td>1</td><td>1996</td><td>高速走りパターン</td><td>fast running</td><td>30-33</td><td>same</td><td>Run</td></tr>
+<tr><td>2</td><td>2000</td><td>回転パターン</td><td>rolling</td><td>46-50</td><td>same</td><td>Roll</td></tr>
+<tr><td>3</td><td>2004</td><td>高速回転パターン</td><td>fast rolling</td><td>46 47 50 48 49 50</td><td>same</td><td>Roll2</td></tr>
+<tr><td>4</td><td>2009</td><td>押し歩きパターン</td><td>pushing walk</td><td>69-72</td><td>same</td><td>Push</td></tr>
+<tr><td>5</td><td>2014</td><td>立ちパターン</td><td>standing</td><td>01-04</td><td>01×12, 03,02,02,02,03,04, loop</td><td>Wait</td></tr>
+<tr><td>6</td><td>2019</td><td>バランスパターン</td><td>balance</td><td>58 59</td><td>same</td><td>Balance</td></tr>
+<tr><td>7</td><td>2023</td><td>上向きパターン</td><td>facing up</td><td>05</td><td>same</td><td>LookUp</td></tr>
+<tr><td>8</td><td>2027</td><td>しゃがみパターン</td><td>crouching</td><td>57</td><td>same</td><td>Duck</td></tr>
+<tr><td>9-12</td><td>2032-2044</td><td>回転バウンドパターン 0/45/90/135ﾟ</td><td><strong>spinning-bounce</strong> pattern (4 angles)</td><td>51-54</td><td>same</td><td><strong>Warp1-4</strong></td></tr>
+<tr><td>13</td><td>2048</td><td>ストップパターン</td><td>stop (skid)</td><td>55 56</td><td>same</td><td>Stop</td></tr>
+<tr><td>14</td><td>2053</td><td>空中落下パターン</td><td>mid-air fall</td><td>60 63</td><td>same</td><td>Float1</td></tr>
+<tr><td>15</td><td>2057</td><td>空中落下パターン</td><td>mid-air fall</td><td>60 61 83 62 84</td><td>same</td><td>Float2</td></tr>
+<tr><td>16</td><td>2061</td><td>バネジャンプパターン</td><td>spring jump</td><td>64</td><td>same</td><td>Spring</td></tr>
+<tr><td>17</td><td>2066</td><td>つかみパターン</td><td>grabbing</td><td>65 66</td><td>same</td><td>Hang</td></tr>
+<tr><td>18</td><td>2070</td><td>アイテム取りパターン</td><td><strong>item-get</strong></td><td>67 67+A 67+B</td><td>67,67,67</td><td><strong>Leap1</strong></td></tr>
+<tr><td>19</td><td>2074</td><td>ゾーンクリアパターン</td><td><strong>zone clear</strong></td><td>67 68</td><td>same</td><td><strong>Leap2</strong></td></tr>
+<tr><td>20</td><td>2078</td><td>スケボーパターン</td><td><strong>skateboard</strong></td><td>73</td><td>same</td><td><strong>Surf</strong></td></tr>
+<tr><td>21</td><td>2082</td><td>息を吸うパターン</td><td>breathing in</td><td>74</td><td><strong>86,86,10,11</strong></td><td>GetAir</td></tr>
+<tr><td>22</td><td>2088</td><td>炎のダメージパターン</td><td>fire damage</td><td>75 78-82</td><td><strong>75</strong></td><td>Burnt</td></tr>
+<tr><td>23</td><td>2092</td><td>水中のダメージパターン</td><td>underwater damage</td><td>76 78-82</td><td><strong>76</strong></td><td>Drown</td></tr>
+<tr><td>24</td><td>2096</td><td>通常のダメージパターン</td><td><strong>normal damage</strong></td><td>77 78-82</td><td><strong>77</strong></td><td><strong>Death</strong></td></tr>
+<tr><td>25</td><td>2100</td><td>死にパターン</td><td><strong>death</strong></td><td>78-82</td><td>78-82,00,loop</td><td><strong>Shrink</strong></td></tr>
+<tr><td>26</td><td>2104</td><td>ダメージパターン</td><td>damage</td><td>85</td><td>same</td><td>Hurt</td></tr>
+<tr><td>27</td><td>2108</td><td>すべるパターン</td><td>sliding</td><td>85 87</td><td>same</td><td>WaterSlide</td></tr>
+<tr><td>29</td><td>2115</td><td>空中落下パターン</td><td>mid-air fall</td><td>60 61 83 62 84</td><td>same (faster timer)</td><td>Float3</td></tr></tbody></table></div>
+<p>IDs 28 (<code>;kieru</code> “vanish”) and 30 (<code>;continue</code>) have English/romaji comments only. Their disasm names are Null and Float4. Several disasm names don’t match the originals: “Warp” was a spinning bounce, “Leap1/2” were item-get / zone-clear poses, “Surf” was a skateboard, “Death” was “normal damage” and “Shrink” was “death”.</p>
+<h3 id="RIDECHK.ASM_(1)">RIDECHK.ASM (1)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>248</th><th><code>*乗った</code></th><th>“Got on [landed on top]”</th><th>after the disabled <code>*	bcc.w atari_x</code> in <code>atari_y</code></th></tr></tbody></table></div>
+<h3 id="SCRCHK.ASM_(12)_—_scrchk_=_DynamicLevelEvents">SCRCHK.ASM (12) — <code>scrchk</code> = <code>DynamicLevelEvents</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Annotates</th></tr>
+<tr><td>206</td><td><code>;…move.w #$1e24,xposi(a1) ;boss2.asmでセット。</code></td><td>“Set in boss2.asm.” (the line itself is commented out)</td><td><code>zone23chk</code> (LZ3) boss spawn (§0 #18)</td></tr>
+<tr><td>400</td><td><code>;縦スクロールのリミット。</code></td><td>“Vertical scroll limit.”</td><td><code>zone43chk0</code> (SLZ3)</td></tr>
+<tr><td>408</td><td><code>;ボスを出してもいいか？</code></td><td>“OK to bring out the boss?”</td><td><code>zone43chk1</code></td></tr>
+<tr><td>525 / 530</td><td><code>;Ｖスクロールを固定。</code></td><td>“Fix the V scroll.”</td><td><code>zone62chk_0</code> (SBZ2)</td></tr>
+<tr><td>526 / 541</td><td><code>;崩れる床をセット。</code></td><td>“Place the collapsing floor.”</td><td><code>zone62chk_1</code> (<code>b6blk_act</code>)</td></tr>
+<tr><td>527 / 553</td><td><code>;ボスをセット。</code></td><td>“Place the boss.”</td><td><code>zone62chk_2</code></td></tr>
+<tr><td>528</td><td><code>;Ｈスクロールを止める。</code></td><td>“Stop the H scroll.”</td><td>jump-table entry for <code>zone62chk_3</code></td></tr>
+<tr><td>567</td><td><code>;スクロールのタガを外す。</code></td><td>“Take the hoops off the scroll” (idiom: remove the restraint)</td><td><code>zone62chk_3</code> label: the same routine described with the opposite idea from line 528. The code keeps locking the left edge until x ≥ $2050, then stops.</td></tr>
+<tr><td>588</td><td><code>;戻れなくする。</code></td><td>“Make it impossible to go back.”</td><td><code>zone63chk_0</code> (FZ)</td></tr></tbody></table></div>
+<h3 id="SCROLL.ASM_(20)">SCROLL.ASM (20)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th><th>Annotates</th></tr>
+<tr><td>357 / 362</td><td><code>*山１</code> / <code>*山２</code></td><td>“Mountains 1” / “Mountains 2”</td><td>BG layer calls in <code>zone1set</code> = <code>Deform_GHZ</code> (<code>scrollz_h</code>/<code>scrollc_h</code> = <code>BGScroll_Block3/2</code>)</td></tr>
+<tr><td>563 / 569 / 574</td><td><code>*壁＆雲</code> / <code>*山</code> / <code>*森</code></td><td>“Wall & clouds” / “Mountains” / “Forest”</td><td><code>zone3set</code> = <code>Deform_MZ</code> (Block1/3/2)</td></tr>
+<tr><td>826 / 832 / 841</td><td><code>*建物Ｃ</code> / <code>*建物Ａ</code> / <code>*建物Ｂ</code></td><td>“Building C / A / B”</td><td><code>zone6set</code> = <code>Deform_SBZ</code></td></tr>
+<tr><td>1015</td><td><code>*普通　$60 上　$08　下　$c8</code></td><td>“Normal $60, up $08, down $c8”</td><td><code>scroll_v</code>, see §0 #23</td></tr>
+<tr><td>1026</td><td><code>*プレイヤー歩き</code></td><td>“Player walking”</td><td><code>sv_move_main</code> (<code>scra_vline == $60</code>)</td></tr>
+<tr><td>1040</td><td><code>*上や下を見たとき</code></td><td>“When looking up or down”</td><td><code>sv_move_main1</code></td></tr>
+<tr><td>1049</td><td><code>*プレイヤージャンプ</code></td><td>“Player jumping”</td><td><code>sv_move_main2</code> (also used when |mspeed| ≥ $800)</td></tr>
+<tr><td>1443</td><td><code>*ＺＯＮＥ４＆ＺＯＮＥ５</code></td><td>“ZONE4 & ZONE5” (SLZ & SYZ)</td><td>live</td></tr>
+<tr><td>1467</td><td><code>*ＺＯＮＥ３＆ＺＯＮＥ６</code></td><td>“ZONE3 & ZONE6”</td><td>inside <code>comment @</code> 1466-1517 (dead)</td></tr>
+<tr><td>1528 / 1674</td><td><code>*ＺＯＮＥ１　山２</code> / <code>*ＺＯＮＥ１　山１</code></td><td>“ZONE1 mountains 2 / 1”</td><td>live redraw paths</td></tr>
+<tr><td>1551 / 1697</td><td><code>*ＺＯＮＥ３　森</code> / <code>*ＺＯＮＥ３　山</code></td><td>“ZONE3 forest / mountains”</td><td>headers of dead blocks 1552-1605 / 1698-1751</td></tr>
+<tr><td>1609 / 1755</td><td><code>*ＺＯＮＥ６</code> / <code>*ＺＯＮＥ３</code></td><td>“ZONE6” / “ZONE3”</td><td><code>zone6wrttbl</code> / <code>zone3wrttbl</code> (live)</td></tr></tbody></table></div>
+<h3 id="SISOO.ASM_(124)_—_sisoo_(シーソー_seesaw)_=_Seesaw">SISOO.ASM (124) — <code>sisoo</code> (シーソー seesaw) = <code>Seesaw</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>English</th></tr>
+<tr><td>14-15</td><td><code>;1:左下０，水平１，右下２</code> / <code>;　パターンナンバーとイコールになる。</code></td><td>“1 byte: left-down 0, level 1, right-down 2 — equal to the pattern number.” (<code>sisoo_flag equ $3a</code>)</td></tr>
+<tr><td>28</td><td><code>;横位置からフレームアウトを判断。</code></td><td>“Decide frame-out from the horizontal position.”</td></tr>
+<tr><td>38-44</td><td><code>; 0 シーソーイニシアル。</code> <code>; 1 通常動作。</code> <code>; 2 ソニック搭載時の動作。</code> <code>; 3 スパイクイニシアル。</code> <code>; 4 止まっているとき。</code> <code>; 5 飛んでいるとき。</code></td><td>“0 seesaw init. 1 normal behaviour. 2 behaviour with Sonic aboard. 3 spike[ball] init. 4 while stationary. 5 while flying.”</td></tr>
+<tr><td>46, 160, 210</td><td><code>;アクションを進める。</code></td><td>“Advance the action.”</td></tr>
+<tr><td>47 / 161</td><td><code>;パターンベースアドレス。</code> / <code>;マップアドレス。</code></td><td>“Pattern base address” / “Map address”</td></tr>
+<tr><td>48 / 162</td><td><code>;スプライトオフセット。</code> / <code>;オフセットデータ。</code></td><td>“Sprite offset” / “Offset data”</td></tr>
+<tr><td>49, 163</td><td><code>;スクロールに乗る。</code></td><td>“Rides the scroll.”</td></tr>
+<tr><td>50 / 164</td><td><code>;プライオリティをセット。</code> / <code>;内部的なプライオリティ。</code></td><td>“Set priority” / “Internal priority”</td></tr>
+<tr><td>51 / 166</td><td><code>;横サイズ。</code> / <code>;横の大きさ。</code></td><td>“Horizontal size”</td></tr>
+<tr><td>52 / 167</td><td><code>;基本位置。</code> / <code>;中心ポジションを保持。</code></td><td>“Base position” / “Keep the centre position”</td></tr>
+<tr><td>54-55</td><td><code>;ボス４用の物か？</code> / <code>;そうだ。</code></td><td>“Is this one for Boss 4?” / “Yes, it is.” (SLZ boss seesaws, no ball)</td></tr>
+<tr><td>57</td><td><code>;鉄球を産む。</code></td><td>“Give birth to the iron ball.” (spawn)</td></tr>
+<tr><td>59</td><td><code>;鉄球のステータス。</code></td><td>“Iron ball’s status.”</td></tr>
+<tr><td>64</td><td><code>;シーソーのアドレスを鉄球に記録。</code></td><td>“Record the seesaw’s address in the iron ball.”</td></tr>
+<tr><td>66</td><td><code>;向きを設定する。</code></td><td>“Set the orientation.”</td></tr>
+<tr><td>70, 171</td><td><code>;パターンナンバーをセット。</code></td><td>“Set the pattern number.”</td></tr>
+<tr><td>74</td><td><code>;	シーソーの動き。</code></td><td>“Seesaw movement.”</td></tr>
+<tr><td>78</td><td><code>;傾いている方向を取り出す。</code></td><td>“Fetch the tilt direction.”</td></tr>
+<tr><td>80-81</td><td><code>;コリジョンテーブルのアドレス。</code> / <code>;　但し、横２ドットおき。</code></td><td>“Address of the collision table — at 2-pixel horizontal steps, though.”</td></tr>
+<tr><td>83, 101</td><td><code>;水平の場合のコリジョンテーブル。</code> / <code>;水平の場合のコリジョン。</code></td><td>“Collision (table) for the level case.”</td></tr>
+<tr><td>86</td><td><code>;プレイヤーのスピードをコピー。</code></td><td>“Copy the player’s speed.”</td></tr>
+<tr><td>87</td><td><code>;コリジョンをとる横幅の大きさ。</code></td><td>“Width over which collision is taken.”</td></tr>
+<tr><td>93</td><td><code>;	シーソーにプレイヤーが乗った。</code></td><td>“The player has got on the seesaw.”</td></tr>
+<tr><td>98</td><td><code>;コリジョンテーブル。</code></td><td>“Collision table.”</td></tr>
+<tr><td>99</td><td><code>;傾いているのか？</code></td><td>“Is it tilted?”</td></tr>
+<tr><td>104</td><td><code>;のってるか～い。</code></td><td>“Ya ridin’~?” (§0 #15)</td></tr>
+<tr><td>112-113</td><td><code>;	シーソー共通部分。①</code> / <code>; sisooride だけからコールされるのでプレイヤーは乗っている。</code></td><td>“Seesaw shared part ①. Called only from sisooride, so the player is on it.” (verified: only call is line 97)</td></tr>
+<tr><td>116-117</td><td><code>;デフォルトのsisoo_flag(右に傾いている)</code> / <code>;　　 ・・・・・</code></td><td>“Default sisoo_flag (tilted right)”. The dots on 117 are emphasis marks (傍点) placed under 右に傾いて.</td></tr>
+<tr><td>118</td><td><code>;プレイヤーと横位置の差の大きさをとる。</code></td><td>“Take the magnitude of the horizontal offset to the player.”</td></tr>
+<tr><td>124-125</td><td><code>;シーソーの中心から、プレイヤーまでの距離が</code> / <code>;８を越えなければ、d1=01</code></td><td>“If the distance from the seesaw’s centre to the player doesn’t exceed 8, d1 = 01.”</td></tr>
+<tr><td>127-128</td><td><code>;ここまでに、ソニックが乗っている場合の傾きが</code> / <code>;決まる。</code></td><td>“By here, the tilt for when Sonic is on board has been decided.”</td></tr>
+<tr><td>131</td><td><code>;	シーソー共通部分。②</code></td><td>“Seesaw shared part ②.”</td></tr>
+<tr><td>133-134</td><td><code>;sisoo_flag は、鉄球に操作される。・・・①</code> / <code>;sisoo_flag は、patno と比較され、それより優先される。</code></td><td>“sisoo_flag is manipulated by the iron ball … (see ①). sisoo_flag is compared with patno and takes precedence over it.”</td></tr>
+<tr><td>138-139</td><td><code>;sisoo_flag と patno を比較する。</code> / <code>;同じならば問題ない。</code></td><td>“Compare sisoo_flag and patno. If equal, no problem.”</td></tr>
+<tr><td>141</td><td><code>;ここを通ると、0 か 1 になる。</code></td><td>“Coming through here it becomes 0 or 1.”</td></tr>
+<tr><td>143</td><td><code>;新しい傾きを計算する。</code></td><td>“Compute the new tilt.”</td></tr>
+<tr><td>145</td><td><code>;sisoo_flag は 記録しておく。</code></td><td>“Keep a record of sisoo_flag.”</td></tr>
+<tr><td>146</td><td><code>;patno から左右反転を判断する。</code></td><td>“Decide the horizontal flip from patno.”</td></tr>
+<tr><td>147 / 149</td><td><code>;左に傾いたのか？</code> / <code>;左に傾いた場合。</code></td><td>“Did it tilt left?” / “If it tilted left.”</td></tr>
+<tr><td>156-157</td><td><code>;	シーソーに付随する鉄球のアクション。</code> / <code>;	イニシャル。</code></td><td>“Action of the iron ball that comes with the seesaw. Initial.”</td></tr>
+<tr><td>165</td><td><code>;コリジョンのデータ。</code></td><td>“Collision data.” (<code>colino #$8b</code>)</td></tr>
+<tr><td>172 / 174 / 175</td><td><code>;左に傾いているのか。</code> / <code>;左に傾いている。</code> / <code>;フラグも再設定。</code></td><td>“Is it tilted left?” / “Tilted left.” / “Reset the flag too.”</td></tr>
+<tr><td>180</td><td><code>;	シーソーに乗っている。</code></td><td>“Sitting on the seesaw.” (ball waiting)</td></tr>
+<tr><td>184</td><td><code>;本体のワークアドレス。</code></td><td>“Work address of the body (parent seesaw).”</td></tr>
+<tr><td>186-190</td><td><code>;本体とシーソーフラグを比較して、</code> <code>;①水平→傾き</code> <code>;②傾き→反転</code> <code>;③変化せず ?jump4</code> <code>;を求める。</code></td><td>“Compare the body’s seesaw flag with ours to find ① level→tilted, ② tilted→reversed, ③ unchanged (?jump4).”</td></tr>
+<tr><td>192-193</td><td><code>;①水平→傾きの場合のＹスピード。</code> / <code>;　　　　〃　　　　　Ｘ</code></td><td>“Y speed for case ① level→tilted; ditto for X.”</td></tr>
+<tr><td>196</td><td><code>*a10	以下②傾き→反転の場合。</code></td><td>“(old value a10) From here: case ② tilted→reversed.” (§0 #14)</td></tr>
+<tr><td>198</td><td><code>;本体が持っているソニックのyspeed。</code></td><td>“Sonic’s yspeed as stored by the body.”</td></tr>
+<tr><td>203</td><td><code>;①②の共通部分。</code></td><td>“Shared by ① and ②.”</td></tr>
+<tr><td>207-208</td><td><code>;横の位置を中心と比べて、必要ならば</code> / <code>;横向きのスピードを符号反転する。</code></td><td>“Compare horizontal position with the centre and, if needed, negate the horizontal speed.”</td></tr>
+<tr><td>213</td><td><code>;本体と sisoo_flag が同じ場合。</code></td><td>“When body and sisoo_flag agree.”</td></tr>
+<tr><td>216-217</td><td><code>;　　 傾き： 左　平　右</code> / <code>;本体のpatno　0 , 1 & 2</code></td><td>“Tilt: left, level, right = body’s patno 0, 1 & 2.”</td></tr>
+<tr><td>218</td><td><code>;中心からの距離の大きさ。</code></td><td>“Distance from the centre.”</td></tr>
+<tr><td>220 / 222</td><td><code>;中心からみてどちら側にいるのか。</code> / <code>;左側の場合。</code></td><td>“Which side of the centre is it on?” / “Left-side case.”</td></tr>
+<tr><td>226-228</td><td><code>;中心位置。</code> / <code>;縦位置オフセット。</code> / <code>;新縦位置。</code></td><td>“Centre position. / Vertical offset. / New vertical position.”</td></tr>
+<tr><td>231-232</td><td><code>;小数点以下を切り捨てる。</code> / <code>;ずれるのは困る。</code></td><td>“Truncate the fraction. — It’d be a pain if it drifted.”</td></tr>
+<tr><td>237</td><td><code>;	飛び上がっている。</code></td><td>“Flying up.”</td></tr>
+<tr><td>243 / 252</td><td><code>;上昇</code> / <code>;降下</code></td><td>“Ascent” / “Descent”</td></tr>
+<tr><td>247</td><td><code>;もとの位置から$30以上あがったか？</code></td><td>“Has it risen $30 or more above where it started?”</td></tr>
+<tr><td>249</td><td><code>;まだ上がってないからもう一回移動。</code></td><td>“Not up yet, so move once more.”</td></tr>
+<tr><td>253</td><td><code>;移動。</code></td><td>“Move.”</td></tr>
+<tr><td>254</td><td><code>;シーソーのアドレス。</code></td><td>“Seesaw’s address.”</td></tr>
+<tr><td>265</td><td><code>;基本縦位置にオフセットを加える。</code></td><td>“Add the offset to the base vertical position.”</td></tr>
+<tr><td>267</td><td><code>;まだシーソーにとどかない。</code></td><td>“Hasn’t reached the seesaw yet.”</td></tr>
+<tr><td>273</td><td><code>;シーソーについた。</code></td><td>“Reached the seesaw.”</td></tr>
+<tr><td>275-277</td><td><code>;どちらを向いているのか。</code> <code>;左</code> <code>;右</code></td><td>“Which way is it facing? Left / Right.”</td></tr>
+<tr><td>279</td><td><code>;sisoo_fjagを統一する。</code></td><td>“Unify sisoo_f[l]ag.” (typo)</td></tr>
+<tr><td>281-282</td><td><code>;パターンナンバーと比較。</code> / <code>;同じならば問題はない。</code></td><td>“Compare with the pattern number. If equal, no problem.”</td></tr>
+<tr><td>284-285</td><td><code>;ソニックは乗っていたのか？？</code> / <code>;いなかった。</code></td><td>“Was Sonic on it??” / “He wasn’t.”</td></tr>
+<tr><td>286</td><td><code>;本体のアクションを操作。①</code></td><td>“Manipulate the body’s action. ①”</td></tr>
+<tr><td>289-291</td><td><code>;ソニックを打ち上げる。</code> / <code>;自分のＹスピードを反転して</code> / <code>;ソニックに入れてやる。</code></td><td>“Launch Sonic: negate our Y speed and give it to Sonic.”</td></tr>
+<tr><td>292-294</td><td><code>;ソニックはジャンプ中だ。</code> / <code>;ソニックは何にも乗っていない。</code> / <code>;jumpflagをクリア。</code></td><td>“Sonic is jumping. / Sonic isn’t standing on anything. / Clear jumpflag.”</td></tr>
+<tr><td>295-297</td><td><code>;ジャンプ時のmstno</code> / <code>;アクションのモードを変更。</code> / <code>;サウンド。</code></td><td>“mstno for jumping. / Change the action mode. / Sound.”</td></tr>
+<tr><td>300 / 302</td><td><code>;スピードを０クリア。</code> / <code>;ウエイトに変更。</code></td><td>“Clear speed to 0.” / “Change to wait.”</td></tr></tbody></table></div>
+<h3 id="SPACT.ASM_(4)_—_special-stage_Sonic:_headers_copied_from_PLAYER.ASM">SPACT.ASM (4) — special-stage Sonic: headers copied from PLAYER.ASM</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>105 <code>*プレイヤーの歩き</code> “Player walking” (<code>play01walk</code>); 119 <code>*プレイヤーのジャンプ</code> “Player jumping” (<code>play01jump</code>); 153 <code>*プレイヤーが歩き状態のレバーのチェック</code> “Lever check while walking” (<code>splevermove</code>); 255 <code>*ジャンプのチェック</code> “Jump check” (<code>spjumpchk</code>).</th></tr></tbody></table></div>
+<h3 id="SWITCH2.ASM_(1)">SWITCH2.ASM (1)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>56</th><th><code>*乗ったかどうかのチェック</code></th><th>“Check whether something is standing on it”</th><th><code>tst.b r_no1(a0)</code></th></tr></tbody></table></div>
+<h3 id="TOGE.ASM_(3)_—_toge_=_Spikes">TOGE.ASM (3) — <code>toge</code> = <code>Spikes</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>60</th><th><code>*横のとげ</code></th><th>“Sideways spikes”</th></tr>
+<tr><td>72</td><td><code>*縦のとげ</code></td><td>“Upright spikes”</td></tr>
+<tr><td>85</td><td><code>*プレイヤーダメージ</code></td><td>“Player damage” (<code>tst.b plpower_m *player power muteki</code>)</td></tr></tbody></table></div>
+<h3 id="ZONE4ACT.LIB_(3)_/_ZONE5ACT.LIB_(1)_/_ZONESCD.LIB_(1)">ZONE4ACT.LIB (3) / ZONE5ACT.LIB (1) / ZONESCD.LIB (1)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>ZONE4ACT.LIB:2007, 2011, 2015</th><th><code>;sisoo	ボス用 1</code> / <code>2</code> / <code>3</code></th><th>“seesaw for the boss 1 / 2 / 3” (SLZ3, flag <code>$ff</code>)</th></tr>
+<tr><td>ZONE5ACT.LIB:1805</td><td><code>;dai2_3	…	９１／５／１４　中</code></td><td>“dai2 #3 — 91/5/14 — 中” (§0 #1)</td></tr>
+<tr><td>ZONESCD.LIB:3</td><td><code>;ブロックナンバーに対するｓｃｄナンバーテーブル</code></td><td>“Table of scd numbers for each block number” (collision index; English line 5: <code>$300: block coltion</code>)</td></tr></tbody></table></div>
+<h3 id="Generic_headers_(5):_ADVASP.ASM:239,_BROBO.ASM:208,_ENEMY.ASM:345,_573,_UNI.ASM:203">Generic headers (5): ADVASP.ASM:239, BROBO.ASM:208, ENEMY.ASM:345, 573, UNI.ASM:203</h3>
+<p><code>;	マップ　テーブル</code> = “Map table”. It’s always framed by bare <code>;</code> lines and immediately followed by size-lined frames. The full-width space and fixed form suggest the same converter output as §2. <em>Inference.</em></p>
+<hr>
+<h2 id="4._Japanese_vs_English_commenting:_per-file_counts_and_style_clusters" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">4. Japanese vs English commenting: per-file counts and style clusters</span></h2>
+<p>Method: a comment is the text after <code>;</code>, or a line starting with <code>*</code>. “English comment lines” is a heuristic: comment text with ≥2 ASCII letters that doesn’t parse as an instruction (so commented-out code is excluded). In ZONEnACT.LIB the “English” lines are object-name tags (<code>;kani</code>, <code>;ring</code>), not prose.</p>
+<h3 id="4.1_Files_with_hand-written_Japanese" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">4.1 Files with hand-written Japanese</span></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>lines</th><th>JP hand-written</th><th><code>;</code> / <code>*</code></th><th>ending in 。</th><th>full-width digits</th><th>full-width Latin</th><th>half-width kana</th><th>JP tool size-lines</th><th>English comment lines (heuristic)</th></tr>
+<tr><td>SISOO.ASM</td><td>425</td><td>124</td><td>124 / 0</td><td>98</td><td>5</td><td>3</td><td>0</td><td>5</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SISOO.ASM has 6 English comment lines under the stated heuristic, not 5.">5</span></td></tr>
+<tr><td>FRIEND.ASM</td><td>610</td><td>111</td><td>111 / 0</td><td>68</td><td>5</td><td>4</td><td>0</td><td>16</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN FRIEND.ASM has 47 English comment lines under the stated heuristic, not 42.">42</span></td></tr>
+<tr><td>PLAYER.ASM</td><td>2508</td><td>95</td><td>10 / 85</td><td>0</td><td>35</td><td>0</td><td>25</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN PLAYER.ASM has 119 English comment lines under the stated heuristic, not 92.">92</span></td></tr>
+<tr><td>FIRE.ASM</td><td>565</td><td>48</td><td>48 / 0</td><td>32</td><td>3</td><td>2</td><td>0</td><td>82</td><td>10</td></tr>
+<tr><td>IO.ASM</td><td>1105</td><td>23</td><td>19 / 4</td><td>8</td><td>5</td><td>9</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN IO.ASM has 212 English comment lines under the stated heuristic, not 106.">106</span></td></tr>
+<tr><td>SCROLL.ASM</td><td>2354</td><td>20</td><td>0 / 20</td><td>0</td><td>10</td><td>11</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SCROLL.ASM has 224 English comment lines under the stated heuristic, not 90.">90</span></td></tr>
+<tr><td>SCRCHK.ASM</td><td>627</td><td>12</td><td>12 / 0</td><td>11</td><td>0</td><td>3</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SCRCHK.ASM has 35 English comment lines under the stated heuristic, not 19.">19</span></td></tr>
+<tr><td>BREAK.ASM</td><td>578</td><td>6</td><td>0 / 6</td><td>0</td><td>6</td><td>6</td><td>0</td><td>12</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BREAK.ASM has 1 English comment lines under the stated heuristic, not 2.">2</span></td></tr>
+<tr><td>COLI.ASM</td><td>350</td><td>5</td><td>0 / 5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN COLI.ASM has 40 English comment lines under the stated heuristic, not 20.">20</span></td></tr>
+<tr><td>SPACT.ASM</td><td>833</td><td>4</td><td>0 / 4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SPACT.ASM has 14 English comment lines under the stated heuristic, not 10.">10</span></td></tr>
+<tr><td>ENDING.ASM</td><td>607</td><td>3</td><td>0 / 3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>17</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ENDING.ASM has 29 English comment lines under the stated heuristic, not 14.">14</span></td></tr>
+<tr><td>FCOL.ASM</td><td>774</td><td>3</td><td>1 / 2</td><td>0</td><td>2</td><td>3</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN FCOL.ASM has 108 English comment lines under the stated heuristic, not 55.">55</span></td></tr>
+<tr><td>TOGE.ASM</td><td>229</td><td>3</td><td>0 / 3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6</td><td>0</td></tr>
+<tr><td>ZONE4ACT.LIB</td><td>2029</td><td>3</td><td>3 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>(656 tags)</td></tr>
+<tr><td>DEVTBL.ASM</td><td>518</td><td>2</td><td>2 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN DEVTBL.ASM has 135 English comment lines under the stated heuristic, not 67.">67</span></td></tr>
+<tr><td>ENEMY.ASM</td><td>599</td><td>2</td><td>2 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>21</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ENEMY.ASM has 9 English comment lines under the stated heuristic, not 8.">8</span></td></tr>
+<tr><td>MAWARU.ASM</td><td>404</td><td>2</td><td>0 / 2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>18</td><td>1</td></tr>
+<tr><td>ADVASP.ASM</td><td>422</td><td>1</td><td>1 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>11</td><td>2</td></tr>
+<tr><td>BOX.ASM</td><td>389</td><td>1</td><td>0 / 1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>5</td></tr>
+<tr><td>BROBO.ASM</td><td>313</td><td>1</td><td>1 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>26</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BROBO.ASM has 9 English comment lines under the stated heuristic, not 10.">10</span></td></tr>
+<tr><td>ETC.ASM</td><td>382</td><td>1</td><td>1 / 0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ETC.ASM has 24 English comment lines under the stated heuristic, not 6.">6</span></td></tr>
+<tr><td>MDICE.ASM</td><td>295</td><td>1</td><td>1 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN MDICE.ASM has 26 English comment lines under the stated heuristic, not 7.">7</span></td></tr>
+<tr><td>OCHI.ASM</td><td>269</td><td>1</td><td>0 / 1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td></tr>
+<tr><td>RIDECHK.ASM</td><td>296</td><td>1</td><td>0 / 1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6</td></tr>
+<tr><td>SWITCH2.ASM</td><td>187</td><td>1</td><td>0 / 1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1</td></tr>
+<tr><td>UNI.ASM</td><td>231</td><td>1</td><td>1 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN UNI.ASM has 3 English comment lines under the stated heuristic, not 7.">7</span></td></tr>
+<tr><td>ZONE5ACT.LIB</td><td>2079</td><td>1</td><td>1 / 0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>(678 tags)</td></tr>
+<tr><td>ZONESCD.LIB</td><td>304</td><td>1</td><td>1 / 0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ZONESCD.LIB has 6 English comment lines under the stated heuristic, not 0.">0</span></td></tr>
+<tr><td>AL.BAT</td><td>242</td><td>1 (<code>rem</code>)</td><td>—</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>—</td></tr></tbody></table></div>
+<h3 id="4.2_Files_whose_only_Japanese_is_converter_output_(English_otherwise)" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">4.2 Files whose only Japanese is converter output (English otherwise)</span></h3>
+<p>Format: file (tool lines / English comment lines). <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ACT.ASM has 0 English comment lines under the stated heuristic, not 2.">ACT (15/2)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ARUMA.ASM has 6 English comment lines under the stated heuristic, not 7.">ARUMA (7/7)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN AWA.ASM has 10 English comment lines under the stated heuristic, not 9.">AWA (22/9)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BALL.ASM has 2 English comment lines under the stated heuristic, not 6.">BALL (10/6)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BAT.ASM has 7 English comment lines under the stated heuristic, not 6.">BAT (9/6)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BELT.ASM has 3 English comment lines under the stated heuristic, not 1.">BELT (1/1)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BGSPR.ASM has 4 English comment lines under the stated heuristic, not 0.">BGSPR (1/0)</span>, BOBIN (3/4), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BRKABE.ASM has 1 English comment lines under the stated heuristic, not 2.">BRKABE (3/2)</span>, BRYUKA (2/1), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BTEN.ASM has 0 English comment lines under the stated heuristic, not 2.">BTEN (3/2)</span>, BURANKO (6/1), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BUTA.ASM has 5 English comment lines under the stated heuristic, not 8.">BUTA (17/8)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN CONT.ASM has 17 English comment lines under the stated heuristic, not 4.">CONT (18/4)</span>, DAI (6/0), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN DAI2.ASM has 3 English comment lines under the stated heuristic, not 4.">DAI2 (8/4)</span>, DAI3 (4/3), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN DAI4.ASM has 4 English comment lines under the stated heuristic, not 5.">DAI4 (3/5)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN DOOR.ASM has 2 English comment lines under the stated heuristic, not 4.">DOOR (9/4)</span>, ELE (18/2), ELEV (1/1), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ENDDEMO.ASM has 34 English comment lines under the stated heuristic, not 23.">ENDDEMO (27/23)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ETCSPR.ASM has 5 English comment lines under the stated heuristic, not 3.">ETCSPR (12/3)</span>, FBLOCK (1/0), FETAMA (3/0), FHOLE (2/0), FISH (6/4), FUN (3/0), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN GOLE.ASM has 7 English comment lines under the stated heuristic, not 5.">GOLE (10/5)</span>, HACHI (18/7), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN HAGURUMA.ASM has 3 English comment lines under the stated heuristic, not 1.">HAGURUMA (1/1)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN HASHI.ASM has 6 English comment lines under the stated heuristic, not 5.">HASHI (3/5)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN IMO.ASM has 1 English comment lines under the stated heuristic, not 7.">IMO (24/7)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ITEM.ASM has 23 English comment lines under the stated heuristic, not 22.">ITEM (12/22)</span>, JYAMA (2/0), KAGEB (4/0), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN KAMERE.ASM has 10 English comment lines under the stated heuristic, not 11.">KAMERE (14/11)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN KANI.ASM has 11 English comment lines under the stated heuristic, not 12.">KANI (7/12)</span>, KASSYA (5/2), KAZARI (3/2), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN LOGO.ASM has 19 English comment lines under the stated heuristic, not 7.">LOGO (2/7)</span>, MIZU (12/1), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN MOGURA.ASM has 8 English comment lines under the stated heuristic, not 10.">MOGURA (7/10)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN MUSI.ASM has 5 English comment lines under the stated heuristic, not 6.">MUSI (6/6)</span>, NOKO (5/0), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN PATA.ASM has 4 English comment lines under the stated heuristic, not 5.">PATA (8/5)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN PEDAL.ASM has 0 English comment lines under the stated heuristic, not 1.">PEDAL (2/1)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN PLAYSUB.ASM has 28 English comment lines under the stated heuristic, not 27.">PLAYSUB (21/27)</span>, RING (20/9), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SAVE.ASM has 1 English comment lines under the stated heuristic, not 2.">SAVE (6/2)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SCORE.ASM has 28 English comment lines under the stated heuristic, not 21.">SCORE (4/21)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SHIMA.ASM has 0 English comment lines under the stated heuristic, not 1.">SHIMA (6/1)</span>, SIGNAL (6/0), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SJUMP.ASM has 3 English comment lines under the stated heuristic, not 2.">SJUMP (6/2)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SPRSCR.ASM has 15 English comment lines under the stated heuristic, not 8.">SPRSCR (14/8)</span>, STAFF (22/0), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN STEP.ASM has 1 English comment lines under the stated heuristic, not 2.">STEP (1/2)</span>, SWITCH (1/0), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN TEKYU.ASM has 1 English comment lines under the stated heuristic, not 2.">TEKYU (4/2)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN THASHI.ASM has 1 English comment lines under the stated heuristic, not 4.">THASHI (15/4)</span>, TURI (21/5), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN USA.ASM has 0 English comment lines under the stated heuristic, not 1.">USA (2/1)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN YADO.ASM has 3 English comment lines under the stated heuristic, not 4.">YADO (12/4)</span>, YARI (6/4), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN YOGAN.ASM has 12 English comment lines under the stated heuristic, not 14.">YOGAN (28/14)</span>, YUKA (15/3), YUKAE (3/2), YUKAI (1/0), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ZONE.ASM has 47 English comment lines under the stated heuristic, not 29.">ZONE (180/29)</span>.</p>
+<h3 id="4.3_No_Japanese_at_all" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">4.3 No Japanese at all</span></h3>
+<p><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ACTION.ASM has 85 English comment lines under the stated heuristic, not 34.">ACTION (34)</span>, ACTSET (4), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ADVA.ASM has 50 English comment lines under the stated heuristic, not 17.">ADVA (17)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN BELTC.ASM has 3 English comment lines under the stated heuristic, not 4.">BELTC (4)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN COLOR.ASM has 119 English comment lines under the stated heuristic, not 40.">COLOR (40)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN DIRCOL.ASM has 60 English comment lines under the stated heuristic, not 19.">DIRCOL (19)</span>, EDIT (1), EFECT (1), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN EQU.LIB has 233 English comment lines under the stated heuristic, not 67.">EQU.LIB (67)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN GAME.ASM has 53 English comment lines under the stated heuristic, not 31.">GAME (31)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ICD_BLK4.PRG has 79 English comment lines under the stated heuristic, not 36.">ICD_BLK4.PRG (36)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN INT.ASM has 69 English comment lines under the stated heuristic, not 39.">INT (39)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN MACRO.LIB has 51 English comment lines under the stated heuristic, not 3.">MACRO.LIB (3)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN MAIN.ASM has 18 English comment lines under the stated heuristic, not 8.">MAIN (8)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN MAPTBL.LIB has 1 English comment lines under the stated heuristic, not 9.">MAPTBL.LIB (9)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN PHOTO.ASM has 17 English comment lines under the stated heuristic, not 10.">PHOTO (10)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ROT.ASM has 36 English comment lines under the stated heuristic, not 1.">ROT (1)</span>, SCDTBL.LIB (1), <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SHOOTER.ASM has 1 English comment lines under the stated heuristic, not 2.">SHOOTER (2)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SPGAME.ASM has 71 English comment lines under the stated heuristic, not 49.">SPGAME (49)</span>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN SPRSCR.LIB has 0 English comment lines under the stated heuristic, not 1.">SPRSCR.LIB (1)</span>, ZONE1/2/3/6ACT.LIB (tags only), and EFECTTBL/RINGCG/ACTEQU/ACTTBL/TBL and the other .BAT files (no comments to speak of).</p>
+<h3 id="4.4_Style_clusters_(observations;_the_authorship_reading_is_inference)">4.4 Style clusters (observations; the authorship reading is inference)</h3>
+<ol><li><strong>Sentence-style <code>;</code> + 。 cluster: FIRE, FRIEND, SISOO, SCRCHK (the zone43/62/63 handlers).</strong> It has the most Japanese by far. Comments are full sentences ending in 。, column-aligned after the code. Some explanations run across several lines, each line finishing the previous one’s sentence (FIRE:32-33, 80-82, 94-97; SISOO:124-125). Circled numbers ①② and 〃 (ditto marks) appear, the voice is colloquial (のってるか～い, ずれるのは困る, シュボッ), and onomatopoeia shows up. The same stock phrases recur in all four files: <code>アクションを進める。</code>, <code>パターンベースアドレス。</code>, <code>スクロールに乗る。</code>, <code>ワークが空いているか？</code> with <code>?worknai</code> labels. Code layout: indented local labels (<code>\t?worknai:</code>, <code>\tzone62chk_0:</code>) and double-tab bodies in FRIEND’s ending code. The BOSS files (out of scope) share these phrases, e.g. <code>BOSS3.ASM:539 ;パターンベースアドレス	。</code>. <em>Inference: one object/boss programmer.</em></li><li><strong>Terse <code>*</code> noun-phrase cluster: PLAYER, SPACT, COLI, SCROLL, TOGE, BOX, OCHI, RIDECHK, SWITCH2, MAWARU, ENDING, BREAK, FCOL (425/560).</strong> Headers sit on their own <code>*</code> line directly above a label, with no 。. <code>*</code> also opens <strong>end-of-line</strong> comments (<code>*左側</code>, <code>*しゃがみパターン</code>), which no other cluster does. Zone names are written in full-width Latin (<code>ＺＯＮＥ３</code>), and the PLAYER/SCROLL tables use full-width digits (<code>１０</code>, <code>２７</code>). PLAYER uses half-width katakana <code>ﾟ</code> as a degree sign, the only half-width kana in the scope. Next to them sit English/romaji label comments with idiosyncratic spelling (<code>nomal</code>, <code>barans</code>, <code>baund</code>, <code>sukebo</code>, <code>tukamu</code>). <em>Inference: the engine/player programmer; same hand across player, scroll, collision and simple gimmicks.</em></li><li><strong>Library cluster: IO (bitdev/divdev/mapdevr), FCOL:690, ZONESCD, MDICE.</strong> Boxed <code>;----</code> headers carry a one- or two-line Japanese title with full-width Latin (<code>ＶＲＡＭ</code>, <code>ＲＡＭ</code>, <code>ＸＯＲ</code>, <code>＄２００</code>, <code>ｓｃｄ</code>), then an <strong>English</strong> <code>in / out / break</code> interface block. The Nemesis decoder’s register map (IO.ASM:401-413) is entirely English, in a different voice (“accumulate 8 color nibbles”). <em>Inference: a Japanese title over an English-documented routine, possibly of outside origin.</em></li><li><strong>Imported/foreign blocks inside IO.ASM.</strong> <code>unlze</code> (<code>*****</code> banner, <code>*	XDEF</code>, label without colon, LZEXE/dellze note) and the pause note (polite です/ます, <code>80h</code> hex style, mid-word wrap) are written differently from everything else (§0 #2, #19).</li><li><strong>Converter output</strong> (§2): 982 lines in 76 files, mechanically identical. It tells you who made the art pipeline, not who wrote the code.</li><li><strong>One-offs:</strong> DEVTBL’s exclamations (<code>だ！！</code>, full-width <code>！</code>); ZONE5ACT’s dated note (full-width digits and slashes <code>９１／５／１４</code>); AL.BAT’s polite request (<code>ください</code>).</li></ol>
+<p><strong>Language split by area (observation):</strong> gameplay objects written by cluster 1 are Japanese-heavy. Core engine files (GAME, INT, ACTION, COLOR, DIRCOL, SPGAME, EQU.LIB) are English-only. PLAYER and SCROLL mix cluster-2 Japanese headers with English inline comments. Most simple object files have only English comments plus converter lines.</p>
+<hr>
+<h2 id="5._ICD_BLK4.PRG_(not_Japanese,_but_a_dev_note)">5. ICD_BLK4.PRG (not Japanese, but a dev note)</h2>
+<p>It’s pure ASCII. Its header reads <code>MEGA DRIVE hard initial program</code> / <code>1990 6/6</code> / <code>R/D 5</code>, i.e. the standard Sega hardware-init block dated <strong>6 June 1990</strong> from “R/D 5” (<em>inference: Sega R&D department 5</em>). It has English cautions about the Z80 reset state when the program ends, and notes that <code>ICD_END</code> is the game program’s start address.</p>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

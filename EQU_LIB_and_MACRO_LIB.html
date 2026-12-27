@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EQU.LIB and MACRO.LIB — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link active">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/EQU_LIB_and_MACRO_LIB.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading tainted-page-title">EQU.LIB and MACRO.LIB</h1>
+      <div class="page-meta"><span class="badge-tainted">2 false claims · 2 headers</span></div>
+    </div>
+    <p><em>Appendix C</em><br><em>Equates and macros, line by line</em></p>
+<p><code>EQU.LIB</code> and <code>MACRO.LIB</code> line by line, against the disassembly’s <code>Constants.asm</code> and <code>Macros.asm</code>. Line numbers are original-tree lines. In the tables, the first column is the line, then the original name, then the disassembly’s name.</p>
+<p>The RAM variables themselves, all 395 of them, are in <a href="The_RAM_Map.html">the RAM map</a>. This page has everything else in <code>EQU.LIB</code>, plus the notes on what the original RAM names add.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>EQU.LIB: the whole RAM map</strong></p>
+<div class="mw-collapsible-content">
+<p><code>EQU.LIB</code> is 910 lines: the RAM map, the object field (SST) layout, bit names, game modes and VBlank IDs. Its conventions make it easy to read once you know them.</p>
+<ul><li><strong>Every variable is an offset from a named page.</strong> <code>ram00…ram70</code> cover <code>$FF0000…</code>, and <code>ramf0…ramff</code> are the 256-byte pages of <code>$FFF000-$FFFFFF</code>. So you write <code>ramf6+$4c</code>, not <code>$FFF64C</code>.</li><li><strong>The comment starts with the size</strong>: <code>;2:</code> for a word, <code>;$400:</code> for a buffer.</li><li><a href="The_RAM_Map.html#row-ramfe"><code>ramfe</code></a> / <a href="The_RAM_Map.html#row-ramff"><code>ramff</code></a> are commented “<strong>just power_on clear</strong>”. They’re the disassembly’s <code>v_crossresetram</code>, the RAM that survives a soft reset.</li><li><em>gamen</em> (画面, “screen”) is the word for a 256×256 chunk: “<code>82 gamen max</code>”.</li><li><code>*_s</code> marks a lamppost-save copy, after <a href="Symbol_Cross-Reference.html#row-save"><code>save</code></a>, the lamppost object.</li><li><code>scra/scrb/scrc/scrz</code> are FG, BG1, BG2 and BG3.</li><li><a href="Symbol_Cross-Reference.html#row-bitdev"><code>bitdev</code></a> (“bit development”) is the Nemesis decoder. Its <a href="The_RAM_Map.html#row-bitdev_a3"><code>bitdev_a3/d0/…</code></a> fields are the saved registers of an interrupted decode.</li><li><code>divdev</code> (“division development”) is the PLC queue.</li><li><code>kakure</code> (隠れ, “hidden”) is the cheat state: <a href="The_RAM_Map.html#row-kakureflag"><code>kakureflag</code></a>, <a href="The_RAM_Map.html#row-kakurecnt"><code>kakurecnt</code></a>.</li></ul>
+<p><a href="The_Dictionary.html#EQU.LIB:_the_whole_RAM_map">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>Chapter 18 is the guided tour. This page adds the line numbers, values and per-line detail.</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#Hardware_and_Z80_EQUs">Hardware and Z80 EQUs</a></li><li style="margin-left:0.0em"><a href="#Game_modes_and_VBlank_routine_IDs">Game modes and VBlank routine IDs</a></li><li style="margin-left:1.1em"><a href="#Game_modes">Game modes</a></li><li style="margin-left:1.1em"><a href="#VBlank_routine_IDs">VBlank routine IDs</a></li><li style="margin-left:0.0em"><a href="#VRAM_layout" class="tainted-toc">VRAM layout</a></li><li style="margin-left:0.0em"><a href="#The_object_status_table">The object status table</a></li><li style="margin-left:1.1em"><a href="#cddat_bits">cddat bits</a></li><li style="margin-left:1.1em"><a href="#actflg_bits">actflg bits</a></li><li style="margin-left:1.1em"><a href="#pc_%2A_animation_flags">pc_* animation flags</a></li><li style="margin-left:0.0em"><a href="#Object_IDs">Object IDs</a></li><li style="margin-left:0.0em"><a href="#Sound-driver_addresses">Sound-driver addresses</a></li><li style="margin-left:0.0em"><a href="#Naming_conventions_in_the_RAM_map" class="tainted-toc">Naming conventions in the RAM map</a></li><li style="margin-left:0.0em"><a href="#Commented-out_EQUs">Commented-out EQUs</a></li><li style="margin-left:0.0em"><a href="#What_the_original_names_add">What the original names add</a></li><li style="margin-left:1.1em"><a href="#System%2C_VDP_and_PLC_%28%24FFF6xx%29">System, VDP and PLC ($FFF6xx)</a></li><li style="margin-left:1.1em"><a href="#Scrolling_and_level_state_%28%24FFF7xx%29">Scrolling and level state ($FFF7xx)</a></li><li style="margin-left:1.1em"><a href="#Object_state_and_game_state_%28%24FFFCxx%E2%80%93%24FFFFxx%29">Object state and game state ($FFFCxx–$FFFFxx)</a></li><li style="margin-left:0.0em"><a href="#MACRO.LIB">MACRO.LIB</a></li><li style="margin-left:1.1em"><a href="#Details_only_the_source_shows">Details only the source shows</a></li><li style="margin-left:1.1em"><a href="#Macros_outside_MACRO.LIB">Macros outside MACRO.LIB</a></li></ul></nav>
+<h2 id="Hardware_and_Z80_EQUs">Hardware and Z80 EQUs</h2>
+<p><code>EQU.LIB:9-32</code>. The disassembly’s names are from <code>Constants.asm</code>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>Value</th><th>Disassembly</th><th>Note</th></tr>
+<tr><td><code>:9</code></td><td><code>vdp_data</code></td><td><code>$C00000</code></td><td><code>vdp_data_port</code></td><td></td></tr>
+<tr><td><code>:10</code></td><td><code>vdp_cmd</code></td><td><code>$C00004</code></td><td><code>vdp_control_port</code></td><td></td></tr>
+<tr><td><code>:11</code></td><td><code>v_read</code></td><td><code>$C00008</code></td><td><code>vdp_counter</code></td><td>The HV counter. Unreferenced.</td></tr>
+<tr><td><code>:13</code></td><td><code>vdpstatus</code></td><td><code>$A10001</code></td><td><code>z80_version</code></td><td>“vdp status (version no,etc…)”: the console version register.</td></tr>
+<tr><td><code>:14-16</code></td><td><code>port_a/b/c</code></td><td><code>$A10003/5/7</code></td><td><code>z80_port_1_data</code>+1 (…)</td><td>Byte addresses of the data ports. Only <code>port_a</code> is used.</td></tr>
+<tr><td><code>:17-19</code></td><td><code>cont_a/b/c</code></td><td><code>$A10009/B/D</code></td><td><code>z80_port_1_control</code>+1, <code>z80_port_2_control</code>+1, <code>z80_expansion_control</code>+1</td><td></td></tr>
+<tr><td><code>:21-22</code></td><td><code>z80busreq</code>, <code>z80reset</code></td><td><code>$A11100</code>, <code>$A11200</code></td><td><code>z80_bus_request</code>, <code>z80_reset</code></td><td></td></tr>
+<tr><td><code>:24</code></td><td><code>mdprotect</code></td><td><code>$A14000</code></td><td><code>security_addr</code></td><td>“mega drive protect” (TMSS). Unreferenced.</td></tr>
+<tr><td><code>:29</code></td><td><code>z80sram</code></td><td><code>$A00000</code></td><td><code>z80_ram</code></td><td></td></tr>
+<tr id="row--soundram"><td><code>:31</code></td><td><code>*soundram equ z80sram+$1c00</code><sup><a href="The_Dictionary.html#ref--soundram">18</a></sup></td><td><code>$A01C00</code></td><td>—</td><td>Commented out: sound work RAM used to live in Z80 RAM.</td></tr>
+<tr><td><code>:32</code></td><td><code>*kyflag equ soundram+10</code></td><td><code>$A01C0A</code></td><td>—</td><td>Commented out: the sound request byte was in Z80 RAM.</td></tr></tbody></table></div>
+<p>The live <code>kyflag</code> is now <code>kyflag equ ramf0+$0a</code> (<code>EQU.LIB:509</code>), the disassembly’s <code>v_soundqueue0</code>.</p>
+<h2 id="Game_modes_and_VBlank_routine_IDs">Game modes and VBlank routine IDs</h2>
+<h3 id="Game_modes">Game modes</h3>
+<p><code>EQU.LIB:38-45</code>, the values of <code>gmmode</code>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Value</th><th>Original</th><th>Disassembly</th></tr>
+<tr><td><code>:38</code></td><td><code>$00</code></td><td><code>logomd</code></td><td><code>id_Sega</code></td></tr>
+<tr id="row-id_Title"><td><code>:39</code></td><td><code>$04</code></td><td><code>advamd</code> (“advertise”, inference)<sup><a href="The_Dictionary.html#ref-id_Title">18</a></sup></td><td><code>id_Title</code></td></tr>
+<tr id="row-demomd"><td><code>:40</code></td><td><code>$08</code></td><td><code>demomd</code><sup><a href="The_Demo_Recorder.html#ref-demomd" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td><code>id_Demo</code></td></tr>
+<tr><td><code>:41</code></td><td><code>$0C</code></td><td><code>gamemd</code></td><td><code>id_Level</code></td></tr>
+<tr><td><code>:42</code></td><td><code>$10</code></td><td><code>spgamemd</code></td><td><code>id_Special</code></td></tr>
+<tr><td><code>:43</code></td><td><code>$14</code></td><td><code>continuemd</code></td><td><code>id_Continue</code></td></tr>
+<tr><td><code>:44</code></td><td><code>$18</code></td><td><code>endingmd</code></td><td><code>id_Ending</code></td></tr>
+<tr><td><code>:45</code></td><td><code>$1C</code></td><td><code>enddemomd</code> (“end demo”)</td><td><code>id_Credits</code></td></tr></tbody></table></div>
+<h3 id="VBlank_routine_IDs">VBlank routine IDs</h3>
+<p><code>EQU.LIB:50-61</code>, the <code>intflg</code> values. They’re written to <code>int_flg</code>, the disassembly’s <code>v_vbla_routine</code>. The last column is the routine’s comment in the disassembly’s <code>VBla_Index</code>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Value</th><th>Original</th><th>Disassembly routine</th></tr>
+<tr id="row-logoint_fl"><td><code>:50</code></td><td>2</td><td><code>logoint_fl</code><sup><a href="The_Dictionary.html#ref-logoint_fl">18</a></sup></td><td>VBla_02, Sega screen</td></tr>
+<tr id="row-advaint_fl"><td><code>:51</code></td><td>4</td><td><code>advaint_fl</code><sup><a href="The_Dictionary.html#ref-advaint_fl">18</a></sup></td><td>VBla_04, Title/Credits</td></tr>
+<tr id="row-demoint_fl"><td><code>:52</code></td><td>6</td><td><code>demoint_fl</code><sup><a href="Mysteries_Solved.html#ref-demoint_fl" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="The_Dictionary.html#ref-demoint_fl">18</a></sup></td><td>VBla_06 “(unused)”: originally the demo interrupt. No <code>demoint_fl</code> reference in the tree.</td></tr>
+<tr><td><code>:53</code></td><td>8</td><td><code>gameint1_fl</code></td><td>VBla_08, Levels</td></tr>
+<tr><td><code>:54</code></td><td><code>$A</code></td><td><code>gameint2_fl</code></td><td>VBla_0A, Special Stage</td></tr>
+<tr><td><code>:55</code></td><td><code>$C</code></td><td><code>gameint3_fl</code></td><td>VBla_0C, Title cards</td></tr>
+<tr><td><code>:56</code></td><td><code>$E</code></td><td><code>gameint4_fl</code><sup><a href="What_s_in_the_Box.html#ref-INT.ASM">3</a></sup><sup><a href="The_Prototype.html#ref-INT.ASM" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Cut_Engine_Features.html#ref-INT.ASM" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Mysteries_Solved.html#ref-INT.ASM" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="Fossils.html#ref-INT.ASM">15</a></sup><sup><a href="The_Demo_Recorder.html#ref-INT.ASM" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td><td>VBla_0E “(unused)”. <code>INT.ASM:241-242</code> is the routine: <code>addq.b #1,intcnt</code>, then it re-arms itself.</td></tr>
+<tr id="row-pauseint_fl"><td><code>:57</code></td><td><code>$10</code></td><td><code>pauseint_fl</code><sup><a href="The_Dictionary.html#ref-pauseint_fl">18</a></sup></td><td>VBla_10, Paused</td></tr>
+<tr id="row-fadeint_fl"><td><code>:58</code></td><td><code>$12</code></td><td><code>fadeint_fl</code><sup><a href="The_Dictionary.html#ref-fadeint_fl">18</a></sup></td><td>VBla_12, Palette fade</td></tr>
+<tr id="row-stopint_fl"><td><code>:59</code></td><td><code>$14</code></td><td><code>stopint_fl</code><sup><a href="What_s_in_the_Box.html#ref-LOGO.ASM">3</a></sup><sup><a href="The_Calendar.html#ref-LOGO.ASM">7</a></sup><sup><a href="Cut_Engine_Features.html#ref-LOGO.ASM" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="The_Dictionary.html#ref-stopint_fl">18</a></sup></td><td>VBla_14 “Sega screen PCM”. <code>LOGO.ASM:76</code> sets it while the SEGA chant plays.</td></tr>
+<tr id="row-contint_fl"><td><code>:60</code></td><td><code>$16</code></td><td><code>contint_fl</code><sup><a href="The_Dictionary.html#ref-contint_fl">18</a></sup></td><td>VBla_16, Continue</td></tr>
+<tr id="row-endingint_fl"><td><code>:61</code></td><td><code>$18</code></td><td><code>endingint_fl</code><sup><a href="The_Dictionary.html#ref-endingint_fl">18</a></sup></td><td>VBla_18, Ending</td></tr></tbody></table></div>
+<h2 id="VRAM_layout" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">VRAM layout</span></h2>
+<p><code>EQU.LIB:67-72</code>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>Value</th><th>Disassembly</th><th>Note</th></tr>
+<tr><td><code>:67</code></td><td><code>cgptbase</code></td><td><code>$0000</code></td><td>—</td><td>Patterns.</td></tr>
+<tr id="row-windbase"><td><code>:68</code></td><td><code>windbase</code><sup><a href="Cut_Engine_Features.html#ref-windbase" class="tainted-link"><span style="color:#c00000;">13</span></a></sup></td><td><code>$a000</code></td><td>—</td><td>The <strong>window plane</strong>. Used only in the comment block <code>SCROLL.ASM:2263-2290</code>, the 2-player “player-1 & player-2” HUD.</td></tr>
+<tr><td><code>:69</code></td><td><code>sprbbase</code></td><td><code>$f800</code></td><td><code>vram_sprites</code></td><td></td></tr>
+<tr><td><code>:70</code></td><td><code>hscrbase</code></td><td><code>$fc00</code></td><td><code>vram_hscroll</code></td><td></td></tr>
+<tr><td><code>:71</code></td><td><code>scrabase</code></td><td><code>$c000</code></td><td><code>vram_fg</code></td><td></td></tr>
+<tr><td><code>:72</code></td><td><code>scrbbase</code></td><td><code>$e000</code></td><td><code>vram_bg</code></td><td></td></tr></tbody></table></div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 13: Cut Engine Features</strong><br><strong>Two players and a window plane</strong></p>
+<div class="mw-collapsible-content">
+<p><a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:2260-2309</code></a> is a <a href="#row-comment"><code>comment</code></a> block that draws <strong>lives for “player-1 & player-2”</strong> on the VDP’s <strong>window plane</strong> (<code>windbase $A000</code>), up to four icons each. It’s keyed on a variable whose comment asks the question directly:</p>
+<pre>	tst.b	play_status			;1P or 2P &#32;?</pre>
+<p>Level init once opened that window and cleared a <strong>dual mode</strong>: <code>* move.w #0,dualmode</code> and <code>* move.w #$92*256+$02,(a6) ;window set</code> (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:73-75</code></a>, <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN ENDING.ASM has no dualmode reference anywhere; line 43 is only &#x27;* move.w #$92*256+$02,(a6) ;window set&#x27;.">and again at <a href="Module_Map.html#row-ENDING.ASM"><code style="color:#c00000;">ENDING.ASM:43</code></a></span>). In dual mode, the old VBlank DMAs a <strong>second sprite table</strong>, <a href="The_RAM_Map.html#row-sprbuf2"><code>sprbuf2</code></a>, to <code>$F000</code>.</p>
+<p><a href="Cut_Engine_Features.html#Two_players_and_a_window_plane" class="tainted-link"><span style="color:#c00000;">Go to Chapter 13: Cut Engine Features →</span></a></p>
+</div>
+</div>
+<p><code>windbase</code> is one of the 2-player remnants. The others are in <a href="The_RAM_Map.html">the RAM map</a>.</p>
+<h2 id="The_object_status_table">The object status table</h2>
+<p><code>EQU.LIB:78-118</code>, the object field (SST) layout. “Size/comment” is the original’s comment, which starts with the field’s size.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>What the names add</strong></p>
+<div class="mw-collapsible-content">
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Field / variable</th><th>Original</th><th>Note</th></tr>
+<tr><td><a href="#row-mstno"><code>obAnim</code></a> + <a href="#row-mstno"><code>obPrevAni</code></a></td><td><a href="#row-mstno"><code>mstno</code></a> (one word, “master no”)</td><td>the “previous” byte is the low half of one field (<code>mstno+1</code>)</td></tr>
+<tr><td><a href="#row-obRender"><code>obRender</code></a> bits 2-3</td><td><a href="#row-af_nomal"><code>af_nomal/af_scra/af_scrb/af_scrz</code></a></td><td>a 2-bit “scroll ride mode”: screen, FG, BG, plane z</td></tr>
+<tr><td><a href="#row-obRender"><code>obRender</code></a> bit 6</td><td><a href="#row-af_loop"><code>af_loop</code></a> “0 = loop left 1 = loop right”</td><td>the disasm’s high/low plane bit (“return Sonic to high plane”)</td></tr>
+<tr><td><a href="#row-cddat"><code>obStatus</code></a> bits</td><td><a href="#row-cd_right"><code>cd_right</code></a>, <a href="#row-cd_jump"><code>cd_jump</code></a>, <a href="#row-cd_ball"><code>cd_ball</code></a>, <a href="#row-cd_rideon"><code>cd_rideon</code></a>, <a href="#row-cd_ballj"><code>cd_ballj</code></a> (roll-jump), <a href="#row-cd_push"><code>cd_push</code></a>, <a href="#row-cd_water"><code>cd_water</code></a>, <a href="#row-cd_die"><code>cd_die</code></a></td><td>unnamed in the disasm</td></tr>
+<tr><td>animation-script flags</td><td><a href="#row-pc_lrrev"><code>pc_lrrev/pc_udrev/pc_alrev</code></a> <code>$20/$40/$60</code></td><td>OR-ed into frame bytes</td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_vdp_buffer1"><code>v_vdp_buffer1</code></a>, <a href="#row-v_vdp_buffer2"><code>v_vdp_buffer2</code></a></td><td><a href="The_RAM_Map.html#row-reg1"><code>reg1</code></a> “reg.1 data save”, <a href="The_RAM_Map.html#row-dmastack"><code>dmastack</code></a> “dma write address stack”</td><td></td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_plc_buffer"><code>v_plc_buffer</code></a></td><td><a href="The_RAM_Map.html#row-v_plc_buffer"><code>divdevwk</code></a> “(16-1)*6”</td><td>15 entries, not 16</td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_oscillate"><code>v_oscillate</code></a> + 16 pairs</td><td><a href="The_RAM_Map.html#row-v_oscillate"><code>sysdirflag</code></a>, <code>sysdirec0-15</code> / <code>sysdirspd0-15</code></td><td></td></tr>
+<tr><td><code>v_lani0-5</code></td><td><a href="The_RAM_Map.html#row-takicnt"><code>takicnt</code></a> (waterfall), <a href="The_RAM_Map.html#row-himacnt"><code>himacnt</code></a> (<em>himawari</em>, sunflower), <a href="The_RAM_Map.html#row-hanacnt"><code>hanacnt</code></a> (flower), <a href="The_RAM_Map.html#row-yogancnt"><code>yogancnt</code></a> (lava), <a href="The_RAM_Map.html#row-bakyuracnt"><code>bakyuracnt</code></a>, <a href="The_RAM_Map.html#row-bomcnt"><code>bomcnt</code></a></td><td>the animation counters, named per zone</td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_objstate"><code>v_objstate</code></a></td><td><a href="The_RAM_Map.html#row-v_objstate"><code>flagworkcnt</code></a>, <a href="The_RAM_Map.html#row-flagworkcnt2"><code>flagworkcnt2</code></a>, <code>flagwork ;126:</code></td><td>“event flag work”</td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_debugspeedtimer"><code>v_debugspeedtimer</code></a></td><td><a href="The_RAM_Map.html#row-v_debugspeedtimer"><code>edittimer</code></a></td><td>“edit” means debug mode</td></tr>
+<tr><td><code>v_communication_byte</code></td><td><a href="The_RAM_Map.html#row-t_flg"><code>t_flg</code></a> “timing flag”</td><td></td></tr>
+<tr><td><a href="#row-id_Title"><code>id_Title</code></a></td><td><a href="#row-id_Title"><code>advamd</code></a> (“advertise”, inference)</td><td>game modes <code>logomd advamd demomd gamemd spgamemd continuemd endingmd enddemomd</code></td></tr>
+<tr><td>VBlank routines</td><td><a href="#row-logoint_fl"><code>logoint_fl</code></a>, <a href="#row-advaint_fl"><code>advaint_fl</code></a>, <a href="#row-demoint_fl"><code>demoint_fl</code></a>, <code>gameint1-4_fl</code>, <a href="#row-pauseint_fl"><code>pauseint_fl</code></a>, <a href="#row-fadeint_fl"><code>fadeint_fl</code></a>, <a href="#row-stopint_fl"><code>stopint_fl</code></a>, <a href="#row-contint_fl"><code>contint_fl</code></a>, <a href="#row-endingint_fl"><code>endingint_fl</code></a></td><td><code>VBla_06</code> is the demo’s, <code>VBla_0E</code> (<code>gameint4</code>) the load meter’s</td></tr></tbody></table></div>
+<p><a href="The_Dictionary.html#What_the_names_add">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>Chapter 18 picks out the fields and bits whose names say something new.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>Offset</th><th>Size/comment</th><th>Disassembly</th></tr>
+<tr id="row-actcnt"><td><code>:78</code></td><td><code>actcnt equ 64</code><sup><a href="Mysteries_Solved.html#ref-actcnt" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="The_Dictionary.html#ref-actcnt">18</a></sup></td><td></td><td>Unreferenced. The RAM has 128 slots (<code>EQU.LIB:430</code> “128 action”).</td><td>—</td></tr>
+<tr><td><code>:79</code></td><td><code>actwide equ $40</code></td><td></td><td>Slot size.</td><td><code>object_size</code></td></tr>
+<tr><td><code>:81-82</code></td><td><code>byte equ 1</code>, <code>word equ 2</code></td><td></td><td>Routine-number units: <code>cmpi.b #word*3,playerwk+r_no0</code> (<code>ACTION.ASM:44</code>) is routine 6.</td><td>—</td></tr>
+<tr><td><code>:84</code></td><td><code>actno</code></td><td><code>$00</code></td><td>1: action jump number</td><td><code>obID</code></td></tr>
+<tr id="row-obRender"><td><code>:85</code></td><td><code>actflg</code><sup><a href="The_Dictionary.html#ref-obRender">18</a></sup></td><td><code>$01</code></td><td>1: action flag</td><td><code>obRender</code></td></tr>
+<tr id="row-sproffset"><td><code>:86</code></td><td><code>sproffset</code><sup><a href="Cut_Gameplay.html#ref-sproffset">12</a></sup></td><td><code>$02</code></td><td>2: color & priority set</td><td><code>obGfx</code></td></tr>
+<tr><td><code>:87</code></td><td><code>patbase</code></td><td><code>$04</code></td><td>4: pattern base address</td><td><code>obMap</code></td></tr>
+<tr id="row-hposi"><td><code>:89</code></td><td><code>hposi</code><sup><a href="Never_Linked.html#ref-hposi">11</a></sup></td><td><code>$08</code></td><td>2: h_position (screen-space)</td><td><code>obX</code> (screen-fixed objects)</td></tr>
+<tr id="row-vposi"><td><code>:90</code></td><td><code>vposi</code><sup><a href="Never_Linked.html#ref-vposi">11</a></sup></td><td><code>$0A</code></td><td>2: v_position</td><td><code>obScreenY</code></td></tr>
+<tr><td><code>:91</code></td><td><code>xposi</code></td><td><code>$08</code></td><td>4: x_position</td><td><code>obX</code></td></tr>
+<tr id="row-obY"><td><code>:92</code></td><td><code>yposi</code><sup><a href="Cut_Gameplay.html#ref-obY">12</a></sup></td><td><code>$0C</code></td><td>4: y_position</td><td><code>obY</code></td></tr>
+<tr id="row-xspeed"><td><code>:93</code></td><td><code>xspeed</code><sup><a href="Cut_Gameplay.html#ref-xspeed">12</a></sup></td><td><code>$10</code></td><td>2</td><td><code>obVelX</code></td></tr>
+<tr id="row-yspeed"><td><code>:94</code></td><td><code>yspeed</code><sup><a href="Foot_Collision.html#ref-yspeed">17</a></sup></td><td><code>$12</code></td><td>2</td><td><code>obVelY</code></td></tr>
+<tr><td><code>:95</code></td><td><code>mspeed</code></td><td><code>$14</code></td><td>2: “my_speed”</td><td><code>obInertia</code></td></tr>
+<tr id="row-sprvs"><td><code>:97</code></td><td><code>sprvs</code><sup><a href="Fossils.html#ref-sprvs">15</a></sup><sup><a href="Foot_Collision.html#ref-sprvs">17</a></sup></td><td><code>$16</code></td><td>1: v_size</td><td><code>obHeight</code></td></tr>
+<tr id="row-sprhs"><td><code>:98</code></td><td><code>sprhs</code><sup><a href="Foot_Collision.html#ref-sprvs">17</a></sup></td><td><code>$17</code></td><td>1: h_size</td><td><code>obWidth</code></td></tr>
+<tr id="row-sprpri"><td><code>:99</code></td><td><code>sprpri</code><sup><a href="The_Prototype.html#ref-sprpri" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td><code>$18</code></td><td>1: priority</td><td><code>obPriority</code></td></tr>
+<tr id="row-sprhsize"><td><code>:100</code></td><td><code>sprhsize</code><sup><a href="The_Prototype.html#ref-sprhsize" class="tainted-link"><span style="color:#c00000;">8</span></a></sup></td><td><code>$19</code></td><td>1: sprite hsize</td><td><code>obActWid</code></td></tr>
+<tr><td><code>:101</code></td><td><code>sprvsize</code><sup><a href="Foot_Collision.html#ref-obHeight">17</a></sup></td><td><code>$16</code></td><td>1: sprite vsize (alias of <code>sprvs</code>)</td><td><code>obHeight</code></td></tr>
+<tr><td><code>:103</code></td><td><code>patno</code></td><td><code>$1A</code></td><td>1: pattern no</td><td><code>obFrame</code></td></tr>
+<tr><td><code>:104</code></td><td><code>patcnt</code></td><td><code>$1B</code></td><td>1: pattern change counter</td><td><code>obAniFrame</code></td></tr>
+<tr id="row-mstno"><td><code>:105</code></td><td><code>mstno</code><sup><a href="Never_Linked.html#ref-mstno">11</a></sup><sup><a href="The_Dictionary.html#ref-obAnim">18</a></sup></td><td><code>$1C</code></td><td><strong>2</strong>: master no</td><td><code>obAnim</code> + <code>obPrevAni</code> (one word in the original)</td></tr>
+<tr><td><code>:106</code></td><td><code>pattim</code></td><td><code>$1E</code></td><td>1: pattern timer</td><td><code>obTimeFrame</code></td></tr>
+<tr><td><code>:107</code></td><td><code>pattimm</code></td><td><code>$1F</code></td><td>1: pattern timer master</td><td><code>obDelayAni</code></td></tr>
+<tr><td><code>:108</code></td><td><code>colino</code></td><td><code>$20</code></td><td>1: collision no</td><td><code>obColType</code></td></tr>
+<tr><td><code>:109</code></td><td><code>colicnt</code></td><td><code>$21</code></td><td>1: collision counter (boss hit count etc.)</td><td><code>obColProp</code></td></tr>
+<tr id="row-cddat"><td><code>:110</code></td><td><code>cddat</code><sup><a href="Mysteries_Solved.html#ref-cddat" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="The_Dictionary.html#ref-obStatus">18</a></sup></td><td><code>$22</code></td><td>1: condition data</td><td><code>obStatus</code></td></tr>
+<tr><td><code>:111</code></td><td><code>cdsts</code></td><td><code>$23</code></td><td>1: condition status (respawn-table index)</td><td><code>obRespawnNo</code></td></tr>
+<tr><td><code>:113</code></td><td><code>r_no0</code></td><td><code>$24</code></td><td>1: routin no 0</td><td><code>obRoutine</code></td></tr>
+<tr><td><code>:114</code></td><td><code>r_no1</code></td><td><code>$25</code></td><td>1: routin no 1</td><td><code>ob2ndRout</code> (<code>obSolid</code>)</td></tr>
+<tr id="row-direc"><td><code>:115</code></td><td><code>direc</code><sup><a href="Foot_Collision.html#ref-direc">17</a></sup></td><td><code>$26</code></td><td><strong>2</strong>: direction</td><td><code>obAngle</code></td></tr>
+<tr id="row-userflag"><td><code>:116</code></td><td><code>userflag</code><sup><a href="Who_Wrote_What.html#ref-userflag">10</a></sup><sup><a href="Cut_Gameplay.html#ref-userflag">12</a></sup></td><td><code>$28</code></td><td><strong>2</strong>: userflag</td><td><code>obSubtype</code></td></tr>
+<tr><td><code>:118</code></td><td><code>;$2a~$3f free</code></td><td></td><td>Object-private scratch.</td><td><code>objoff_2A..3F</code></td></tr></tbody></table></div>
+<h3 id="cddat_bits"><code>cddat</code> bits</h3>
+<p><code>EQU.LIB:120-133</code>, the bits of <code>cddat</code> (<code>obStatus</code>). The disassembly names none of them in <code>Constants.asm</code>.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Bit</th><th>Original</th><th>Comment</th><th>Meaning</th></tr>
+<tr id="row-cd_right"><td><code>:121-122</code></td><td>0</td><td><code>cd_right</code>, <code>cd_left</code><sup><a href="The_Dictionary.html#ref-cd_right">18</a></sup></td><td>“0 = right 1 = left”</td><td></td></tr>
+<tr id="row-cd_jump"><td><code>:123-124</code></td><td>1</td><td><code>cd_walk</code>, <code>cd_jump</code><sup><a href="The_Dictionary.html#ref-cd_jump">18</a></sup></td><td>“0 = walk 1 = jump”</td><td>in the air</td></tr>
+<tr id="row-cd_ball"><td><code>:125</code></td><td>2</td><td><code>cd_ball</code><sup><a href="Cut_Gameplay.html#ref-cd_ball">12</a></sup><sup><a href="The_Dictionary.html#ref-cd_ball">18</a></sup></td><td>“0 = walk 1 = ball”</td><td></td></tr>
+<tr id="row-cd_rideon"><td><code>:126</code></td><td>3</td><td><code>cd_rideon</code><sup><a href="The_Dictionary.html#ref-cd_rideon">18</a></sup></td><td>“sprite ride on”</td><td>standing on an object</td></tr>
+<tr id="row-cd_ballj"><td><code>:127</code></td><td>4</td><td><code>cd_ballj</code><sup><a href="The_Dictionary.html#ref-cd_ballj">18</a></sup></td><td>“ball jump”</td><td>roll-jump</td></tr>
+<tr id="row-cd_push"><td><code>:128</code></td><td>5</td><td><code>cd_push</code><sup><a href="The_Dictionary.html#ref-cd_push">18</a></sup></td><td></td><td></td></tr>
+<tr id="row-cd_water"><td><code>:129</code></td><td>6</td><td><code>cd_water</code><sup><a href="The_Dictionary.html#ref-cd_water">18</a></sup></td><td></td><td></td></tr>
+<tr id="row-cd_die"><td><code>:130</code></td><td>7</td><td><code>cd_die</code><sup><a href="The_Prototype.html#ref-cd_die" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Cut_Gameplay.html#ref-cd_die">12</a></sup><sup><a href="Mysteries_Solved.html#ref-cd_die" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="The_Dictionary.html#ref-cd_die">18</a></sup></td><td></td><td></td></tr>
+<tr><td><code>:132-133</code></td><td>1</td><td><code>cd_down</code>, <code>cd_up</code></td><td>(none)</td><td>used by <code>BOSS3.ASM</code></td></tr></tbody></table></div>
+<h3 id="actflg_bits"><code>actflg</code> bits</h3>
+<p><code>EQU.LIB:135-147</code>, the bits of <code>actflg</code> (<code>obRender</code>).</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Bit</th><th>Original</th><th>Comment</th><th>Note</th></tr>
+<tr><td><code>:136</code></td><td>7</td><td><code>af_screen</code></td><td>“on screen”</td><td></td></tr>
+<tr id="row-af_loop"><td><code>:137</code></td><td>6</td><td><code>af_loop</code><sup><a href="Cut_Gameplay.html#ref-af_loop">12</a></sup><sup><a href="Foot_Collision.html#ref-af_loop">17</a></sup><sup><a href="The_Dictionary.html#ref-af_loop">18</a></sup></td><td><strong>“0 = loop left 1 = loop right”</strong></td><td>See below.</td></tr>
+<tr><td><code>:138</code></td><td>5</td><td><code>af_onespr</code></td><td>“one sprite”</td><td></td></tr>
+<tr><td><code>:139</code></td><td>—</td><td><code>af_onespr_d equ 32</code></td><td></td><td>The same bit, as a value.</td></tr>
+<tr><td><code>:140</code></td><td>4</td><td><code>af_sprvsize</code></td><td>“sprvsize check”</td><td></td></tr>
+<tr><td><code>:141</code></td><td>1</td><td><code>af_udrev</code></td><td></td><td></td></tr>
+<tr><td><code>:142</code></td><td>0</td><td><code>af_lrrev</code></td><td></td><td></td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt><code>af_loop</code></dt><dd><code>FCOL.ASM:397</code> tests it as the “loop flag check”. <code>PLAYER.ASM:1717-1748</code> sets and clears it.</dd><dd>The disassembly clears it with the comment “return Sonic to high plane” (<code>_incObj/01 Sonic.asm:1623-1648</code>).</dd></dl>
+<p>Bits 2-3 are a 2-bit <strong>“scroll ride mode”</strong>. Its four values are the four entries of the disassembly’s <code>BldSpr_ScrPos</code>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Value</th><th>Original</th><th>Comment</th><th><code>BldSpr_ScrPos</code> entry</th></tr>
+<tr id="row-af_nomal"><td><code>:144</code></td><td>0</td><td><code>af_nomal</code><sup><a href="The_Dictionary.html#ref-af_nomal">18</a></sup></td><td>screen-fixed</td><td>0</td></tr>
+<tr><td><code>:145</code></td><td>4</td><td><code>af_scra</code><sup><a href="The_Dictionary.html#ref-af_nomal">18</a></sup></td><td>FG</td><td><code>v_screenposx</code></td></tr>
+<tr><td><code>:146</code></td><td>8</td><td><code>af_scrb</code><sup><a href="The_Dictionary.html#ref-af_nomal">18</a></sup></td><td>BG</td><td><code>v_bgscreenposx</code></td></tr>
+<tr id="row-af_scrz"><td><code>:147</code></td><td>12</td><td><code>af_scrz</code><sup><a href="Cut_Engine_Features.html#ref-af_scrz" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="The_Dictionary.html#ref-af_nomal">18</a></sup></td><td>“3_scrollz”</td><td><code>v_bg3screenposx</code></td></tr></tbody></table></div>
+<p><code>af_scrb</code> and <code>af_scrz</code> appear only after <code>end</code> in the unlinked <code>ACT.ASM:340-396</code>.</p>
+<h3 id="pc_*_animation_flags"><code>pc_*</code> animation flags</h3>
+<p><code>EQU.LIB:149-151</code>. Flip flags OR-ed into the frame bytes of animation scripts (<code>BELTC.ASM:226-228</code>, <code>FIRE.ASM:215</code>, <code>KANI.ASM:197</code>).</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>Value</th></tr>
+<tr id="row-pc_lrrev"><td><code>:149</code></td><td><code>pc_lrrev</code><sup><a href="The_Dictionary.html#ref-pc_lrrev">18</a></sup></td><td><code>$20</code></td></tr>
+<tr><td><code>:150</code></td><td><code>pc_udrev</code><sup><a href="The_Dictionary.html#ref-pc_lrrev">18</a></sup></td><td><code>$40</code></td></tr>
+<tr><td><code>:151</code></td><td><code>pc_alrev</code><sup><a href="The_Dictionary.html#ref-pc_lrrev">18</a></sup></td><td><code>$60</code></td></tr></tbody></table></div>
+<p>The disassembly has no name for them, only <code>afEnd/afBack…</code>. The original writes those two as literal <code>-1</code>, <code>-2</code>.</p>
+<h2 id="Object_IDs">Object IDs</h2>
+<p><code>EQU.LIB:157-296</code> is identical, line for line, to <code>ACTEQU.LIB:5-144</code> (<code>diff</code> clean). The full list, translated, is in <a href="Object_IDs.html" class="tainted-link"><span style="color:#c00000;">the object-ID appendix</span></a>.</p>
+<h2 id="Sound-driver_addresses">Sound-driver addresses</h2>
+<p><code>EQU.LIB:302-304</code>. Note the <code>0…h</code> hex notation, unlike the rest of the file.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Original</th><th>Value</th><th>Disassembly</th><th>Note</th></tr>
+<tr id="row-sound"><td><code>:302</code></td><td><code>sound equ 0071b4ch</code><sup><a href="Five_Images__One_Cartridge.html#ref-sound">6</a></sup><sup><a href="The_Calendar.html#ref-sound">7</a></sup><sup><a href="The_Dictionary.html#ref-sound">18</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-sound">19</a></sup></td><td><code>$71B4C</code></td><td><code>UpdateMusic</code></td><td>The separately built driver’s entry, called from the interrupts.</td></tr>
+<tr id="row-pcm_end"><td><code>:303</code></td><td><code>pcm_end equ 00745dch</code><sup><a href="Five_Images__One_Cartridge.html#ref-pcm_end">6</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-pcm_end">19</a></sup></td><td><code>$745DC</code></td><td><code>Music81</code></td><td>The end of the DAC driver block. Used only in a <code>comment \</code> copy loop, <code>IO.ASM:162-170</code>.</td></tr>
+<tr id="row-pcm_top"><td><code>:304</code></td><td><code>pcm_top equ 0072e7ch</code><sup><a href="Five_Images__One_Cartridge.html#ref-pcm_top">6</a></sup><sup><a href="Reading_the_Symbol_Files.html#ref-pcm_top">19</a></sup></td><td><code>$72E7C</code></td><td><code>DACDriver</code></td><td>The compressed Z80 program. <code>IO.ASM:158-160</code> unpacks it with <code>unlze</code> into <code>z80sram</code>.</td></tr></tbody></table></div>
+<h2 id="Naming_conventions_in_the_RAM_map" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">Naming conventions in the RAM map</span></h2>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>EQU.LIB: the whole RAM map</strong></p>
+<div class="mw-collapsible-content">
+<p><code>EQU.LIB</code> is 910 lines: the RAM map, the object field (SST) layout, bit names, game modes and VBlank IDs. Its conventions make it easy to read once you know them.</p>
+<ul><li><strong>Every variable is an offset from a named page.</strong> <code>ram00…ram70</code> cover <code>$FF0000…</code>, and <code>ramf0…ramff</code> are the 256-byte pages of <code>$FFF000-$FFFFFF</code>. So you write <code>ramf6+$4c</code>, not <code>$FFF64C</code>.</li><li><strong>The comment starts with the size</strong>: <code>;2:</code> for a word, <code>;$400:</code> for a buffer.</li><li><a href="The_RAM_Map.html#row-ramfe"><code>ramfe</code></a> / <a href="The_RAM_Map.html#row-ramff"><code>ramff</code></a> are commented “<strong>just power_on clear</strong>”. They’re the disassembly’s <code>v_crossresetram</code>, the RAM that survives a soft reset.</li><li><em>gamen</em> (画面, “screen”) is the word for a 256×256 chunk: “<code>82 gamen max</code>”.</li><li><code>*_s</code> marks a lamppost-save copy, after <a href="Symbol_Cross-Reference.html#row-save"><code>save</code></a>, the lamppost object.</li><li><code>scra/scrb/scrc/scrz</code> are FG, BG1, BG2 and BG3.</li><li><a href="Symbol_Cross-Reference.html#row-bitdev"><code>bitdev</code></a> (“bit development”) is the Nemesis decoder. Its <a href="The_RAM_Map.html#row-bitdev_a3"><code>bitdev_a3/d0/…</code></a> fields are the saved registers of an interrupted decode.</li><li><code>divdev</code> (“division development”) is the PLC queue.</li><li><code>kakure</code> (隠れ, “hidden”) is the cheat state: <a href="The_RAM_Map.html#row-kakureflag"><code>kakureflag</code></a>, <a href="The_RAM_Map.html#row-kakurecnt"><code>kakurecnt</code></a>.</li></ul>
+<p><a href="The_Dictionary.html#EQU.LIB:_the_whole_RAM_map">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>Chapter 18 lists the conventions. Below are the line numbers and the detail.</p>
+<dl class="wiki-dl"><dt>Base pages</dt><dd><code>ram00…ram70</code> are <code>$FF0000…$FF7000</code>, and <code>ram80…rame0</code> are <code>$FF8000…$FFE000</code>: 4 KB pages (plus <code>ram68</code> at <code>$FF6800</code>). <code>ramf0…ramff</code> are the 256-byte pages of <code>$FFF000-$FFFFFF</code> (<code>EQU.LIB:312-364</code> and on). Every variable is <code>ramXX+$nnn</code>.</dd><dd>A comment above each group gives its page span, e.g. <code>;	ramc8 ~ ramcb	player cg work  (DMA send buffer)</code>.</dd><dd>The <code>$FF8000-$FFFFFF</code> half sits in <code>word_adr .section high32k</code> (<code>EQU.LIB:342</code>), the absolute-short addressable half.</dd><dt>Comment = size</dt><dd><code>;2:</code>, <code>;4:</code>, <code>;$400:</code> gives the variable’s byte size before the description.</dd><dt><code>ramfe</code>, <code>ramff</code>, <code>ramfc</code>, <code>ramfd</code></dt><dd><code>ramfe</code>/<code>ramff</code> are “<strong>just power_on clear</strong>” (<code>EQU.LIB:365-366</code>): the disassembly’s <code>v_crossresetram</code> (“only cleared on a cold-boot”).</dd><dd><code>ramfc</code>/<code>ramfd</code> are “stack”.</dd><dt><em>gamen</em> (画面, “screen”)</dt><dd>The original word for a 256×256 chunk. <code>82 gamen max</code> (<code>EQU.LIB:333/369</code>): the chunk buffer holds <code>$52</code> = 82 of them (disasm <code>v_256x256 ds.b $52*$200</code>).</dd><dd><code>EQU.LIB:376</code>, <code>*4e 4f 50 51 52		$9a00-$a3ff	$a00</code>, notes that chunks <code>$4E-$52</code> (1-based) occupy <code>$FF9A00-$FFA3FF</code>.</dd><dt><code>*_s</code>, <code>*_w</code></dt><dd><code>*_s</code> is a lamppost-save copy (“save” is the lamppost, object <code>save_act</code>).</dd><dd><code>*_w</code> (<code>scra_h_posiw</code> …) are the copies the disassembly calls <code>*_dup</code>.</dd><dt><code>pl_*</code>, <code>suu</code>, <code>_f</code></dt><dd><code>pl_*</code> is the player. <code>suu</code> (数) is a number: <code>pl_suu</code> (lives), <code>continue_suu</code>. <code>_f</code> is an update flag.</dd><dt><code>scra/scrb/scrc/scrz</code></dt><dd>FG / BG1 / BG2 / BG3 in disassembly terms (<code>EQU.LIB:579-586</code>). <code>scrz</code> is the disassembly’s <code>bg3</code>.</dd><dt><code>bitdev</code>, <code>divdev</code></dt><dd><code>bitdev</code> (“bit development”) is the Nemesis decoder state.</dd><dd><code>divdev</code> (“division development”) is the PLC queue. <code>IO.ASM:661-662</code>: <code>分割してデーターをＶＲＡＭにライトする</code>, “write data to VRAM in pieces”.</dd><dt><code>kakure</code> (隠れ, “hidden”)</dt><dd><code>kakureflag</code> (4 bytes) is the four cheat flags. <code>kakurecnt/2</code> are the title button counters.</dd><dt><code>sysdirec0-15</code>, <code>sysdirspd0-15</code></dt><dd>At <code>ramfe+$60…$9e</code>: 16 oscillator (value, speed) pairs. They’re the disassembly’s unnamed <code>ds.b $40</code>, “values which oscillate”. <code>sysdirflag</code> is <code>v_oscillate</code>.</dd><dt><code>actwk00…actwk41</code> (<code>EQU.LIB:433-498</code>)</dt><dd>One EQU per slot, <code>actwk+$40*n</code>, but only up to <code>$41</code> (66 slots), although the work area is 128 slots.</dd><dd><code>actwk40/41</code> are referenced only by the unlinked <code>PHOTO.ASM</code>.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 13: Cut Engine Features</strong><br><strong>Plane “z”: a third scroll layer</strong></p>
+<div class="mw-collapsible-content">
+<p>The Mega Drive has two scroll planes. Sonic Team planned for a third.</p>
+<p>In the original, scroll positions come in four sets: <code>scra</code>, <code>scrb</code>, <code>scrc</code> and <strong><code>scrz</code></strong>, for the foreground, BG1, BG2 and <strong>BG3</strong>. <code>scrz</code> is the disassembly’s <code>bg3</code>. Layer z had its own everything:</p>
+<ul><li><strong>Its own layouts.</strong> <code>MAPTBL.LIB</code> defines every act’s layout as a triple, <code>zoneN_Ma</code>, <code>zoneN_Mb</code>, <code>zoneN_Mz</code>. A third layout buffer, <a href="The_RAM_Map.html#row--mapwkz"><code>*mapwkz equ rama0+$800 ;128*8 gamen</code></a>, is commented out of <code>EQU.LIB:381</code>, and <a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:2324-2326</code></a> keeps the commented-out code that loaded it.</li><li><strong>Its own object lists.</strong> <code>ACTTBL.ASM</code> pairs every act’s list <code>asettblNM</code> with an <code>asettblNz</code>. The loader for them, <code>actsetz</code> (<a href="Module_Map.html#row-ACTSET.ASM"><code>ACTSET.ASM:169-182</code></a>, in a <a href="#row-comment"><code>comment</code></a> block), spawns objects from layer z’s scroll position (<code>scrz_h_posit + $200</code>) rather than the camera’s.</li><li><strong>Its own render mode.</strong> An object’s “scroll ride mode” (render-flag bits 2–3) can be screen, FG, BG, or <span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN EQU.LIB:147 is &#x27;af_scrz equ 12 * scroll ride mode   3_scrollz&#x27; (* comment, not &#x27;;3_scrollz&#x27;)."><a href="#row-af_scrz"><code style="color:#c00000;">af_scrz equ 12 ;3_scrollz</code></a></span> (<code>EQU.LIB:147</code>): an object that scrolls with plane z.</li><li><strong>Its own raster split.</strong> After <a href="Module_Map.html#row-INT.ASM"><code>INT.ASM</code></a>’s first <code>end</code> is <code>h_int2</code> (<code>:422-443</code>), an HBlank handler that <strong>moves plane B to <code>$A000</code> and swaps the sprite table at a chosen scan line</strong>. Above the line you see one background; below it, another, with its own sprites.</li><li><strong>A test tool.</strong> <code>zscrtestmv</code> (“z-scroll test move”, <a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:1156</code></a>) moves the split line up and down with the D-pad.</li></ul>
+<p><a href="Cut_Engine_Features.html#Plane_%E2%80%9Cz%E2%80%9D:_a_third_scroll_layer" class="tainted-link"><span style="color:#c00000;">Go to Chapter 13: Cut Engine Features →</span></a></p>
+</div>
+</div>
+<p><code>scrz</code>, <code>af_scrz</code>, <code>*mapwkz</code> and <code>asetadrz/asetadrz2</code> (<code>EQU.LIB:643-644</code>) are plane z’s leftovers.</p>
+<h2 id="Commented-out_EQUs">Commented-out EQUs</h2>
+<p>Removed variables and old addresses, kept as <code>*</code> lines.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>Commented-out EQUs: things that moved</strong></p>
+<div class="mw-collapsible-content">
+<ul><li>Sound RAM and the sound-request byte once lived in Z80 RAM (<a href="#row--soundram"><code>*soundram equ z80sram+$1c00</code></a>).</li><li><a href="The_RAM_Map.html#row--mapwkz"><code>*mapwkz</code></a> was a third layout buffer, for plane z (<a href="Cut_Engine_Features.html" class="tainted-link"><span style="color:#c00000;">Chapter 13</span></a>).</li><li><a href="The_RAM_Map.html#row--rotbuf"><code>*rotbuf</code></a> was <code>ROT.ASM</code>’s buffer (<a href="Never_Linked.html">Chapter 11</a>).</li><li><a href="The_RAM_Map.html#row--scdtblwk"><code>*scdtblwk</code></a> / <a href="The_RAM_Map.html#row--scdtblwk2"><code>*scdtblwk2</code></a> were the RAM homes of the collision arrays (<a href="Foot_Collision.html">Chapter 17</a>).</li><li><a href="The_RAM_Map.html#row-v_scorelife"><code>*hiscore</code></a> was a high score. The slot became <a href="The_RAM_Map.html#row-extrascore"><code>extrascore</code></a>.</li><li><a href="The_RAM_Map.html#row--gametype"><code>*gametype</code></a> became <a href="The_RAM_Map.html#row-gametimer"><code>gametimer</code></a>.</li><li><a href="The_RAM_Map.html#row--plleverspd"><code>*plleverspd/*plmovespd/*plmvcond</code></a> are the old names of the speed registers.</li><li><a href="The_RAM_Map.html#row--swbuffer"><code>*swbuffer equ rama0+$000&#32;;$400:</code></a> is the demo recorder’s first home in work RAM (<a href="The_Demo_Recorder.html" class="tainted-link"><span style="color:#c00000;">Chapter 16</span></a>).</li></ul>
+<p>The sound driver’s three entry points are hard-coded in an unusual notation, <a href="#row-sound"><code>sound equ 0071b4ch</code></a>. That fits a sound bank built somewhere else and delivered finished (<a href="Five_Images__One_Cartridge.html">Chapter 6</a>).</p>
+<p><a href="The_Dictionary.html#Commented-out_EQUs:_things_that_moved">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>Chapter 18 tells what moved. The table adds the lines and what replaced each one.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Text</th><th>Meaning</th></tr>
+<tr><td><code>:31-32</code></td><td><code>*soundram equ z80sram+$1c00</code>, <code>*kyflag equ soundram+10</code></td><td>Sound work RAM and the request byte were once in Z80 RAM.</td></tr>
+<tr><td><code>:374</code></td><td><code>*swbuffer equ rama0+$000&#32;;$400:</code></td><td>The demo-record buffer (<a href="The_Demo_Recorder.html" class="tainted-link"><span style="color:#c00000;">Chapter 16</span></a>).</td></tr>
+<tr><td><code>:376</code></td><td><code>*4e 4f 50 51 52 $9a00-$a3ff $a00</code></td><td>A note on the last 5 chunk slots.</td></tr>
+<tr><td><code>:381</code></td><td><code>*mapwkz equ rama0+$800 ;128*8 gamen</code></td><td>Third (“z”) layout buffer, 128×8 chunks. Replaced by <code>hscrollwork</code> at the same address.</td></tr>
+<tr><td><code>:405</code></td><td><code>*rotbuf equ ramc0+$400 ;256*4:</code></td><td>Rotation buffer (special stage).</td></tr>
+<tr><td><code>:410-411</code></td><td><code>*scdtblwk equ ram80+$000&#32;;$1000</code>, <code>*scdtblwk2 equ ram90+$000</code></td><td>The collision arrays used to be built in RAM (<a href="Foot_Collision.html#2._The_collision_arrays_used_to_be_generated_at_boot">Chapter 17</a>).</td></tr>
+<tr><td><code>:519</code></td><td><code>*vscrbufadr equ ramf6+$0c ;4: v scroll buffer address</code></td><td>Replaced by <code>reg1</code>.</td></tr>
+<tr><td><code>:522</code></td><td><code>*cellno equ ramf6+$12 ;2: cell no</code></td><td>Replaced by <code>sprpage</code>.</td></tr>
+<tr><td><code>:619</code></td><td><code>*scrhithz equ ramf7+$52</code></td><td>Replaced by <code>scrb_vz</code>.</td></tr>
+<tr><td><code>:632-634</code></td><td><code>*plleverspd</code>, <code>*plmovespd</code>, <code>*plmvcond</code>: “player lever speed / move speed / move condition”</td><td>Old names of <code>plmaxspdwk/pladdspdwk/plretspdwk</code> = <code>v_sonspeedmax/acc/dec</code>.</td></tr>
+<tr><td><code>:698-703</code></td><td><code>*takicnt … *hanatimer ;1: zone7</code></td><td>The ending (zone 7) once had its own copies of the GHZ waterfall/flower counters. See below.</td></tr>
+<tr><td><code>:765</code></td><td><code>*gametype equ ramfe+$04 ;2: game type</code></td><td>Replaced by <code>gametimer</code> (= <code>v_framecount</code>).</td></tr>
+<tr><td><code>:888</code></td><td><code>*hiscore equ ramff+$c0 ;4: high score</code></td><td><strong>A high score was planned.</strong> See below.</td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt><code>:698-703</code></dt><dd>Only <code>hanaa/hanab/hanac*</code> remain: the three ending flower sets, <code>v_lani3..5</code>.</dd><dt><code>:888</code></dt><dd>The slot became <code>extrascore</code>: REV01’s <code>v_scorelife</code>, the points needed for the next extra life (<a href="Cut_Engine_Features.html#The_high_score" class="tainted-link"><span style="color:#c00000;">Chapter 13</span></a>).</dd></dl>
+<h2 id="What_the_original_names_add">What the original names add</h2>
+<p>Notes on <a href="The_RAM_Map.html">the RAM map</a>, by address. Facts unless marked.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>What the names add</strong></p>
+<div class="mw-collapsible-content">
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Field / variable</th><th>Original</th><th>Note</th></tr>
+<tr><td><a href="#row-mstno"><code>obAnim</code></a> + <a href="#row-mstno"><code>obPrevAni</code></a></td><td><a href="#row-mstno"><code>mstno</code></a> (one word, “master no”)</td><td>the “previous” byte is the low half of one field (<code>mstno+1</code>)</td></tr>
+<tr><td><a href="#row-obRender"><code>obRender</code></a> bits 2-3</td><td><a href="#row-af_nomal"><code>af_nomal/af_scra/af_scrb/af_scrz</code></a></td><td>a 2-bit “scroll ride mode”: screen, FG, BG, plane z</td></tr>
+<tr><td><a href="#row-obRender"><code>obRender</code></a> bit 6</td><td><a href="#row-af_loop"><code>af_loop</code></a> “0 = loop left 1 = loop right”</td><td>the disasm’s high/low plane bit (“return Sonic to high plane”)</td></tr>
+<tr><td><a href="#row-cddat"><code>obStatus</code></a> bits</td><td><a href="#row-cd_right"><code>cd_right</code></a>, <a href="#row-cd_jump"><code>cd_jump</code></a>, <a href="#row-cd_ball"><code>cd_ball</code></a>, <a href="#row-cd_rideon"><code>cd_rideon</code></a>, <a href="#row-cd_ballj"><code>cd_ballj</code></a> (roll-jump), <a href="#row-cd_push"><code>cd_push</code></a>, <a href="#row-cd_water"><code>cd_water</code></a>, <a href="#row-cd_die"><code>cd_die</code></a></td><td>unnamed in the disasm</td></tr>
+<tr><td>animation-script flags</td><td><a href="#row-pc_lrrev"><code>pc_lrrev/pc_udrev/pc_alrev</code></a> <code>$20/$40/$60</code></td><td>OR-ed into frame bytes</td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_vdp_buffer1"><code>v_vdp_buffer1</code></a>, <a href="#row-v_vdp_buffer2"><code>v_vdp_buffer2</code></a></td><td><a href="The_RAM_Map.html#row-reg1"><code>reg1</code></a> “reg.1 data save”, <a href="The_RAM_Map.html#row-dmastack"><code>dmastack</code></a> “dma write address stack”</td><td></td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_plc_buffer"><code>v_plc_buffer</code></a></td><td><a href="The_RAM_Map.html#row-v_plc_buffer"><code>divdevwk</code></a> “(16-1)*6”</td><td>15 entries, not 16</td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_oscillate"><code>v_oscillate</code></a> + 16 pairs</td><td><a href="The_RAM_Map.html#row-v_oscillate"><code>sysdirflag</code></a>, <code>sysdirec0-15</code> / <code>sysdirspd0-15</code></td><td></td></tr>
+<tr><td><code>v_lani0-5</code></td><td><a href="The_RAM_Map.html#row-takicnt"><code>takicnt</code></a> (waterfall), <a href="The_RAM_Map.html#row-himacnt"><code>himacnt</code></a> (<em>himawari</em>, sunflower), <a href="The_RAM_Map.html#row-hanacnt"><code>hanacnt</code></a> (flower), <a href="The_RAM_Map.html#row-yogancnt"><code>yogancnt</code></a> (lava), <a href="The_RAM_Map.html#row-bakyuracnt"><code>bakyuracnt</code></a>, <a href="The_RAM_Map.html#row-bomcnt"><code>bomcnt</code></a></td><td>the animation counters, named per zone</td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_objstate"><code>v_objstate</code></a></td><td><a href="The_RAM_Map.html#row-v_objstate"><code>flagworkcnt</code></a>, <a href="The_RAM_Map.html#row-flagworkcnt2"><code>flagworkcnt2</code></a>, <code>flagwork ;126:</code></td><td>“event flag work”</td></tr>
+<tr><td><a href="The_RAM_Map.html#row-v_debugspeedtimer"><code>v_debugspeedtimer</code></a></td><td><a href="The_RAM_Map.html#row-v_debugspeedtimer"><code>edittimer</code></a></td><td>“edit” means debug mode</td></tr>
+<tr><td><code>v_communication_byte</code></td><td><a href="The_RAM_Map.html#row-t_flg"><code>t_flg</code></a> “timing flag”</td><td></td></tr>
+<tr><td><a href="#row-id_Title"><code>id_Title</code></a></td><td><a href="#row-id_Title"><code>advamd</code></a> (“advertise”, inference)</td><td>game modes <code>logomd advamd demomd gamemd spgamemd continuemd endingmd enddemomd</code></td></tr>
+<tr><td>VBlank routines</td><td><a href="#row-logoint_fl"><code>logoint_fl</code></a>, <a href="#row-advaint_fl"><code>advaint_fl</code></a>, <a href="#row-demoint_fl"><code>demoint_fl</code></a>, <code>gameint1-4_fl</code>, <a href="#row-pauseint_fl"><code>pauseint_fl</code></a>, <a href="#row-fadeint_fl"><code>fadeint_fl</code></a>, <a href="#row-stopint_fl"><code>stopint_fl</code></a>, <a href="#row-contint_fl"><code>contint_fl</code></a>, <a href="#row-endingint_fl"><code>endingint_fl</code></a></td><td><code>VBla_06</code> is the demo’s, <code>VBla_0E</code> (<code>gameint4</code>) the load meter’s</td></tr></tbody></table></div>
+<p><a href="The_Dictionary.html#What_the_names_add">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>Chapter 18’s tables give the headline renames. These are the details behind them.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>RAM</strong></p>
+<div class="mw-collapsible-content">
+<p><a href="Mysteries_Solved.html#RAM" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<p>The disassembly’s “unused” RAM (<code>v_unused1</code>, <code>yu2</code>, <code>$FFF784-$FFF78F</code>, <code>f_water</code>, <code>intcnt</code> …), solved case by case.</p>
+<h3 id="System,_VDP_and_PLC_($FFF6xx)">System, VDP and PLC (<code>$FFF6xx</code>)</h3>
+<dl class="wiki-dl"><dt><code>$FFF60C</code> · <code>reg1</code> “reg.1 data save” (= <code>v_vdp_buffer1</code>)</dt><dd>The shadow of VDP <strong>mode register 1</strong> (<code>$81xx</code>). The <code>tv_on</code>/<code>tv_off</code> macros (<code>MACRO.LIB:15-27</code>) OR/AND bit 6 (display enable) into it.</dd><dt><code>$FFF640</code> · <code>dmastack</code> “dma write address stack” (= <code>v_vdp_buffer2</code>)</dt><dd>The RAM copy of the last DMA command word that <code>ravdma</code>/<code>racdma</code> write from RAM (<code>MACRO.LIB:160-161</code>, <code>186-187</code>).</dd><dt><code>$FFF628</code> · <code>intcnt</code> “int counter” (= <code>v_vbla_0e_counter</code>)</dt><dd>Incremented only by the <code>gameint4_fl</code> routine (<code>INT.ASM:241</code>).</dd><dt><code>$FFF64C</code> · <code>waterspeed</code> (= <code>f_water</code>)</dt><dd>Set to <code>$01</code> (<code>GAME.ASM:92</code>), and read as the step size of the water level (<code>GAME.ASM:392</code>; disasm <code>LZWaterFeatures.asm:67</code>, <code>move.b (f_water).w,d1</code>).</dd><dd>The disassembly’s “flag set for water” is a misnomer.</dd><dt><code>$FFF650-$FFF665</code> (inside disasm <code>v_pal_buffer</code>)</dt><dd><code>clchgcnt1</code> is the LZ conveyor palette counter (<code>COLOR.ASM:83-94</code>). <code>clchgcnt2/3</code> and <code>clchgflag1-3</code> are never named in code, but their bytes are used: SBZ’s palette cycle (<code>clchgst6</code>, <code>COLOR.ASM:164-196</code>) walks an array of (timer, counter) byte pairs from <code>clchgcnt1</code>, nine pairs in act 1 and seven in act 2.</dd><dd><code>logotimer/logocnt</code> (= <code>v_pal_buffer+$10/+$12</code>) are cleared by <code>GM_Sega</code> (<code>LOGO.ASM:60-61</code>).</dd><dd><code>sprflip</code> appears only in a <code>*</code> line (<code>SPRSCR.ASM:89</code>): a planned double-buffered sprite table, with <code>sprbuf2</code>.</dd><dt><code>$FFF680</code> · <code>divdevwk</code> “(16-1)*6&#58; division development work” (= <code>v_plc_buffer</code>)</dt><dd>15 PLC entries of 6 bytes. The disassembly sizes it <code>6*16</code>.</dd><dt><code>$FFF6E0-$FFF6FA</code> · <code>bitdev_a3/d0/d1/d2/d5/d6/bitdevcnt/bitdevcnt2</code></dt><dd>The disassembly’s <code>v_plc_ptrnemcode … v_plc_framepatternsleft</code>.</dd><dd>The original names say what they are: the saved registers <code>a3, d0, d1, d2, d5, d6</code> of the interrupted Nemesis decoder (<code>IO.ASM:689-695</code>).</dd></dl>
+<h3 id="Scrolling_and_level_state_($FFF7xx)">Scrolling and level state (<code>$FFF7xx</code>)</h3>
+<dl class="wiki-dl"><dt><code>$FFF720-$FFF726</code> · <code>scralim_n_*</code> (= <code>v_limitleft1…btm1</code>)</dt><dd>The “n” (next?) limits. The disassembly marks left/right/top “unused”.</dd><dd><code>scralim_n_down</code> has 38 live references, <code>scralim_n_left/up</code> one write each (<code>SCROLL.ASM:40/47</code>), <code>scralim_n_right</code> none.</dd><dt><code>$FFF732-$FFF739</code> · <code>scra_h_keep</code>, <code>scra_v_keep</code>, <code>scra_v_moving</code>, <code>scra_v_speed</code></dt><dd>Only <code>scra_h_keep</code> (= <code>v_limitleft3</code>) is used. The three V ones are unreferenced (a disasm gap).</dd><dt><code>$FFF770-$FFF77F</code> · <code>asetadr</code>, <code>asetadr2</code>, <code>asetadrz</code>, <code>asetadrz2</code></dt><dd>The 16-byte <code>v_opl_data</code>: right/left pointers into the main list and into the “z” list (<code>ACTSET.ASM:31-34</code>).</dd><dt><code>$FFF784-$FFF78F</code> · <code>zoomsize</code>, <code>screenx</code>, <code>screeny</code>, <code>rottimer</code></dt><dd>The disasm gap after <code>v_ssrotate</code>. Only the unlinked <code>ROT.ASM</code> uses them: a zoom/rotation feature for the rotating stage that was not linked.</dd><dt><code>$FFF7A2</code> · <code>photoflag</code>, <code>$FFF7A6</code> · <code>clearflag</code></dt><dd><code>photoflag</code> is unreferenced (cf. the unlinked <code>PHOTO.ASM</code>). <code>clearflag</code> appears only in the <code>*</code>-commented <code>MASIN.ASM:205</code>.</dd><dt><code>$FFF7A4</code>, <code>$FFF7C0</code>–<code>$FFF7D0</code>&#58; object flags</dt><dd><code>rideposi</code> = <code>v_obj31ypos</code>.</dd><dd><code>sekichyuflag</code> (石柱 <em>sekichū</em>, “stone pillar”) = <code>v_obj6B</code> (<code>$FFF7CB</code>).</dd><dd><code>dai2rmvflag</code> (“dai2 remove flag”) = <code>f_obj56</code> (<code>$FFF7CE</code>).</dd><dd><code>kassyaflag(0)</code> and <code>beltcflag(0)</code> (aliases) = <code>f_conveyrev</code>/<code>v_obj63</code> (<code>$FFF7C0/1</code>).</dd><dd><code>specflag</code> = <code>f_bigring</code> (<code>$FFF7CD</code>). <code>emyscorecnt</code> (“enemy score count”, the chain counter) = <code>v_itembonus</code> (<code>$FFF7D0</code>).</dd><dt><code>$FFF7B0-$FFF7BB</code> · level-art animation counters</dt><dd>Named per zone, all = disasm <code>v_lani0..5</code>. GHZ: <code>takicnt/himacnt/hanacnt</code> (waterfall / <em>himawari</em>, sunflower / <em>hana</em>, flower).</dd><dd>MZ: <code>yogancnt/yoganposi/bakyuracnt/efirecnt</code>. SBZ: <code>bomcnt/bomcnt2/bomtimer_m</code>. Ending: <code>hanaa/hanab/hanac</code>.</dd><dd><code>bakyura</code> is unclear.</dd><dt><code>$FFF7F0</code> · <code>hscrollwk</code> (16) (= <code>v_scroll_block_1_size…</code>)</dt><dd>Its only writer, <code>hscrollset</code> (<code>SCROLL.ASM:191-201</code>), is inside a <code>comment @</code> block in this REV01 tree.</dd><dd>That’s consistent with only the REV00 <code>Level Drawing.asm</code> (not the JP1 one) reading <code>v_scroll_block_1_size</code>.</dd></dl>
+<h3 id="Object_state_and_game_state_($FFFCxx–$FFFFxx)">Object state and game state (<code>$FFFCxx</code>–<code>$FFFFxx</code>)</h3>
+<dl class="wiki-dl"><dt><code>$FFFC00</code> · <code>flagworkcnt</code> / <code>+1 flagworkcnt2</code> / <code>+2 flagwork ;126:</code> (= <code>v_objstate</code>)</dt><dd>The “event flag work buffer”: 2 counters + 126 flag bytes (<code>$80</code>; the disassembly reserves <code>$C0</code>).</dd><dt><code>$FFFE0A</code> · <code>edittimer</code> (word)</dt><dd>= <code>v_debugspeedtimer</code> + <code>v_debugspeed</code>.</dd><dd><code>editstack/editstack2</code> “edit stack” = <code>v_limittopdb/btmdb</code>. “Edit” is debug mode (<code>EDIT.ASM</code>).</dd><dt><code>$FFFE31</code> · <code>plflag_s</code> (= <code>v_lastlamp+1</code>, disasm <code>ds.b 2</code>)</dt><dd>The lamppost save of <code>plflag</code> (<code>SAVE.ASM:152</code>, <code>173</code>).</dd><dt><code>$FFFFEA</code> · <code>yu2</code> (= <code>v_unused2</code>)</dt><dd>Only cleared (<code>ADVA.ASM:80</code>). Meaning unknown.</dd></dl>
+<h2 id="MACRO.LIB">MACRO.LIB</h2>
+<p><code>MACRO.LIB</code> is 268 lines.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 18: The Dictionary</strong><br><strong>MACRO.LIB: the Z80 accent</strong></p>
+<div class="mw-collapsible-content">
+<p><code>MACRO.LIB</code> holds the VDP plumbing every module uses:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Macro</th><th>Does</th></tr>
+<tr><td><a href="#row-di"><code>di</code></a>, <a href="#row-ei"><code>ei</code></a></td><td>disable / enable interrupts</td></tr>
+<tr><td><a href="#row-tv_on"><code>tv_on</code></a>, <a href="#row-tv_off"><code>tv_off</code></a></td><td>display on / off</td></tr>
+<tr><td><code>boxset</code></td><td>tilemap → VRAM</td></tr>
+<tr><td><code>memclr</code></td><td>clear memory</td></tr>
+<tr><td><code>ravdma</code>, <a href="#row-racdma"><code>racdma</code></a></td><td>DMA to VRAM / CRAM, through the <a href="The_RAM_Map.html#row-dmastack"><code>dmastack</code></a> trick the disasm reproduces as <a href="#row-v_vdp_buffer2"><code>writeVRAM</code></a></td></tr>
+<tr><td><code>filldma</code>, <a href="#row-copydma"><code>copydma</code></a></td><td>VRAM fill and copy</td></tr>
+<tr><td><code>svram</code>, <code>svreg</code>, <code>scram</code>, <code>svsram</code></td><td>set a VRAM / register / CRAM / VSRAM address</td></tr>
+<tr><td><code>ldirvm</code>, <code>ldircm</code>, <code>filvram</code>, <code>memcopy</code>, <code>boxfil</code></td><td>defined, never used</td></tr></tbody></table></div>
+<table style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> An MSX programmer’s macros</th></tr>
+<tr><td style="padding:0 1.2em .4em;">The names come from the Z80 and MSX world. <code>ldir</code> is the Z80 block-copy instruction, and <code>ldirvm</code> / <code>filvram</code> echo the MSX BIOS calls <code>LDIRVM</code> and <code>FILVRM</code>. <a href="#row-di"><code>di</code></a> / <a href="#row-ei"><code>ei</code></a> are Z80 mnemonics too. Whoever named them had written Z80 code before (inference).</td></tr></tbody></table>
+<p><a href="The_Dictionary.html#MACRO.LIB:_the_Z80_accent">Go to Chapter 18: The Dictionary →</a></p>
+</div>
+</div>
+<p>Chapter 18 tells where the names come from. The table adds the lines, arguments, use counts and disassembly equivalents.</p>
+<p>Every macro uses <code>loop defl $</code> to re-define a backward-branch target on each expansion (x68k has no macro-local labels). VDP addresses are encoded inline as:</p>
+<pre>(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14)</pre>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Line</th><th>Macro (args)</th><th>What it does</th><th>Uses in tree</th><th>Disassembly</th></tr>
+<tr id="row-di"><td><code>:4</code></td><td><code>di</code><sup><a href="The_Dictionary.html#ref-di">18</a></sup></td><td><code>move.w #$2700,sr</code></td><td>19</td><td><code>disable_ints</code></td></tr>
+<tr id="row-ei"><td><code>:8</code></td><td><code>ei</code><sup><a href="The_Dictionary.html#ref-ei">18</a></sup></td><td><code>move.w #$2300,sr</code></td><td>12</td><td><code>enable_ints</code></td></tr>
+<tr id="row-tv_on"><td><code>:15</code></td><td><code>tv_on</code><sup><a href="The_Dictionary.html#ref-tv_on">18</a></sup></td><td><code>reg1</code> → set bit 6 → VDP (display on). A commented fixed-value variant is on line 19.</td><td>6</td><td>none (inline in the disasm)</td></tr>
+<tr id="row-tv_off"><td><code>:22</code></td><td><code>tv_off</code><sup><a href="The_Dictionary.html#ref-tv_off">18</a></sup></td><td>The same, clearing bit 6.</td><td>5</td><td>none</td></tr>
+<tr><td><code>:36</code></td><td><code>boxset xx,yy,zz,nn</code></td><td>ROM tilemap <code>xx</code> → VRAM <code>yy</code>, <code>zz</code>×<code>nn</code> cells, via <code>bsr boxwrt</code> (<code>IO.ASM:307</code>).</td><td>24</td><td><code>copyTilemap</code> (+ <code>TilemapToVRAM</code>)</td></tr>
+<tr><td><code>:51</code></td><td><code>boxfil xx,yy,zz,nn</code></td><td>Fill a VRAM box with word <code>xx</code> (<code>bsr boxfill</code>, <code>IO.ASM:351</code>).</td><td>0</td><td>—</td></tr>
+<tr><td><code>:66</code></td><td><code>ldirvm xx,yy,zz</code></td><td>CPU copy RAM→VRAM, <code>zz</code> words (“ldir” is the Z80 block-copy mnemonic).</td><td>1 (<code>ADVA.ASM:75</code>)</td><td>—</td></tr>
+<tr><td><code>:83</code></td><td><code>ldircm xx,yy,zz</code></td><td>CPU copy → CRAM.</td><td>0</td><td>—</td></tr>
+<tr><td><code>:100</code></td><td><code>filvram xx,yy,zz</code></td><td>CPU fill VRAM.</td><td>0</td><td>—</td></tr>
+<tr><td><code>:116</code></td><td><code>memclr xx,yy</code></td><td>Clear longwords. Loop count <code>#yy</code> with <code>dbra</code>, i.e. <code>yy+1</code> longs.</td><td>25</td><td><code>clearRAM</code> (computes <code>length/4-1</code>)</td></tr>
+<tr><td><code>:132</code></td><td><code>memcopy xx,yy,zz</code></td><td>Copy longwords.</td><td>0</td><td>—</td></tr>
+<tr id="row-v_vdp_buffer2"><td><code>:148</code></td><td><code>ravdma xx,yy,zz,nn</code></td><td>DMA RAM→VRAM. See below.</td><td>17</td><td><code>writeVRAM</code> (the same <code>v_vdp_buffer2</code> trick)<sup><a href="The_Dictionary.html#ref-v_vdp_buffer2">18</a></sup></td></tr>
+<tr id="row-racdma"><td><code>:175</code></td><td><code>racdma</code><sup><a href="The_Dictionary.html#ref-racdma">18</a></sup></td><td>DMA RAM→CRAM.</td><td>11</td><td><code>writeCRAM</code></td></tr>
+<tr><td><code>:201</code></td><td><code>filldma xx,yy,zz,nn</code></td><td>DMA fill. Waits on status bit 1.</td><td>5</td><td><code>fillVRAM</code></td></tr>
+<tr id="row-copydma"><td><code>:226</code></td><td><code>copydma</code><sup><a href="The_Dictionary.html#ref-copydma">18</a></sup></td><td>DMA VRAM→VRAM copy.</td><td>0</td><td>—</td></tr>
+<tr><td><code>:253</code></td><td><code>svram xx</code></td><td>Set the VRAM write address.</td><td>56</td><td><code>locVRAM</code></td></tr>
+<tr><td><code>:257</code></td><td><code>svreg xx,yy</code></td><td>The same, into register/address <code>yy</code>.</td><td>15</td><td><code>locVRAM loc,dN</code></td></tr>
+<tr><td><code>:261</code></td><td><code>scram xx</code></td><td><code>move.l #($c000+xx)*$10000,vdp_cmd</code>: the CRAM write address.</td><td>3</td><td>none (literal <code>$C0000000</code>)</td></tr>
+<tr><td><code>:265</code></td><td><code>svsram xx</code></td><td>The VSRAM write address (<code>+$10</code>).</td><td>2</td><td>none (literal <code>$40000010</code>)</td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt><code>ravdma</code></dt><dd><code>nn</code> is the auto-increment. Register 15 is set and restored only if <code>nn≠2</code>.</dd><dd>The last command word is written from <code>dmastack</code>.</dd></dl>
+<h3 id="Details_only_the_source_shows">Details only the source shows</h3>
+<dl class="wiki-dl"><dt>Mixed notation</dt><dd><code>ravdma</code> line 156 mixes notations (<code>(80h+21)*100h</code>) where its twin <code>racdma</code> line 182 has <code>($80+21)*$100</code>: a copy that was hand-edited.</dd><dt>The older <code>tv_on</code>/<code>tv_off</code></dt><dd>Both keep the older fixed-register version as <code>;</code> comments (<code>#($80+01)*256+01110100b</code>).</dd><dd>So mode 1 was once written as a constant, before <code>reg1</code> existed.</dd><dt><code>blkl</code>, <code>blkb</code></dt><dd>No <code>MACRO.LIB</code> macro has these names. They’re <strong>x68k directives</strong>: “<code>blkl = assembler's macro (size,value)</code>” (<code>MAIN.ASM:19</code>).</dd><dd>They build the vector table (<code>blkl 13,error_pro</code>, <code>blkl 16,trap</code>) and the header memo field (<code>blkb $40,' '</code>, <code>MAIN.ASM:40</code>). The disassembly writes them out as explicit <code>dc.l</code> / <code>dc.b</code> lines.</dd><dt>Disassembly-only macros</dt><dd><code>jhi…jmi</code>, <code>out_of_range</code>, <code>zonewarning</code>, <code>make_art_tile</code>, <code>gotoSRAM</code>… have no original counterpart. <code>MacroSetup.asm</code> is AS-compatibility.</dd><dd><code>out_of_range</code> stands for a check the original types out by hand about 60 times, besides the ~38 calls to <code>frameoutchk</code> (<code>MUSI.ASM:57-67</code>, <code>RememberState</code>). See <code>TOGE.ASM:106-113</code>.</dd><dd>The data-table macros (<code>dbug</code>, <code>plcm</code>, <code>lhead</code>…) <em>do</em> have counterparts, defined in the modules that use them (below).</dd></dl>
+<h3 id="Macros_outside_MACRO.LIB">Macros outside MACRO.LIB</h3>
+<p>Eight more macros are defined inside the modules that use them, all data-table helpers. Uses count live lines only.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Defined at</th><th>Macro (args)</th><th>Builds</th><th>Uses</th><th>Disassembly</th></tr>
+<tr id="row-_inc"><td><code>EDIT.ASM:200-204</code></td><td><code>dcblw x,y,z,zz,zzz</code></td><td>A debug-list entry: ID, mappings, VRAM word, frame, subtype.</td><td>120</td><td><code>dbug</code> (<code>_inc/DebugList.asm:14</code>)<sup><a href="The_Demo_Recorder.html#ref-_inc" class="tainted-link"><span style="color:#c00000;">16</span></a></sup></td></tr>
+<tr><td><code>DEVTBL.ASM:52-55</code></td><td><code>dco x,y</code></td><td>A PLC entry: art, VRAM address.</td><td>189</td><td><code>plcm</code></td></tr>
+<tr><td><code>DEVTBL.ASM:57-63</code></td><td><code>dcn</code> (10 args)</td><td>A level header (<code>mapinittbl</code>).</td><td>7</td><td><code>lhead</code></td></tr>
+<tr><td><code>COLOR.ASM:743-746</code></td><td><code>cdat x,y,z</code></td><td>A palette-index entry (<code>colortbl</code>).</td><td>20</td><td><code>makePalEntry</code></td></tr>
+<tr><td><code>SPRSCR.ASM:553-556</code></td><td><code>dclw x,y,z</code></td><td>A special-stage mapping entry (<code>scrpattbl</code>).</td><td>78</td><td><code>specialStageData</code></td></tr>
+<tr><td><code>BGSPR.ASM:53-57</code></td><td><code>dclwb</code> (6 args)</td><td>A scenery entry (<code>bgsprtbl</code>).</td><td>4</td><td>plain <code>dc</code> lines</td></tr>
+<tr><td><code>FRIEND.ASM:19-22</code></td><td><code>dcwwl x,y,z</code></td><td>An animal entry.</td><td>7</td><td>plain <code>dc</code> lines</td></tr>
+<tr id="row-comment"><td><code>SPGAME.ASM:263-265</code></td><td><code>spmap xx,yy</code></td><td>—</td><td>0</td><td>none: all 7 uses are in the <code>comment</code> block it opens<sup><a href="What_s_in_the_Box.html#ref-comment">3</a></sup><sup><a href="The_Prototype.html#ref-comment" class="tainted-link"><span style="color:#c00000;">8</span></a></sup><sup><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#ref-comment">9</a></sup><sup><a href="Never_Linked.html#ref-comment">11</a></sup><sup><a href="Cut_Gameplay.html#ref-comment">12</a></sup><sup><a href="Cut_Engine_Features.html#ref-comment" class="tainted-link"><span style="color:#c00000;">13</span></a></sup><sup><a href="Mysteries_Solved.html#ref-comment" class="tainted-link"><span style="color:#c00000;">14</span></a></sup><sup><a href="Fossils.html#ref-comment">15</a></sup><sup><a href="Foot_Collision.html#ref-comment">17</a></sup></td></tr></tbody></table></div>
+<p><code>dcblw</code> expands to <code>dc.l x*$1000000+y</code> / <code>dc.w zz+zzz*$100</code> / <code>dc.w z</code>, as in <code>EDIT.ASM:215</code>, <code>dcblw ring_act,ringpat,$27b2,0,$00</code>. The names spell the directives they emit (<strong>dc</strong> <strong>b</strong>yte+<strong>l</strong>ong, <strong>w</strong>ord) <em>(inference)</em>.</p>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

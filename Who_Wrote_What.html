@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Wrote What — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html" class="active">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Who_Wrote_What.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading">Who Wrote What</h1>
+      <div class="page-meta"><span class="badge-clean">0 verified false claims</span></div>
+    </div>
+    <p><em>Chapter 10</em><br><em>The people in the comments</em></p>
+<p>No file in the tree has an author line. Apart from Naka’s initials (<a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Chapter 9</a>), nobody signs anything. And yet you can <em>hear</em> people in this source. One writes <code>*</code> headers in clipped noun phrases. Another writes whole sentences, cracks jokes, and shouts at the objects (“Fall!!”). One misspells “regular” the same way every time.</p>
+<p>This chapter is about them: who commented how, what they called things, and what the boss files reveal about the people who wrote them at the very end of the schedule. Authorship here is always <strong>inference</strong>. The styles cluster clearly; the names behind them aren’t written down.</p>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#Where_the_Japanese_is">Where the Japanese is</a></li><li style="margin-left:0.0em"><a href="#Four_styles">Four styles</a></li><li style="margin-left:0.0em"><a href="#The_old_man_in_the_airship">The old man in the airship</a></li><li style="margin-left:0.0em"><a href="#Bosses_by_zone_number%2C_not_by_play_order">Bosses by zone number, not by play order</a></li><li style="margin-left:0.0em"><a href="#A_holiday_spent_on_bosses">A holiday spent on bosses</a></li><li style="margin-left:0.0em"><a href="#The_bosses%2C_as_their_authors_described_them">The bosses, as their authors described them</a></li><li style="margin-left:0.0em"><a href="#Habits_you_can_recognise">Habits you can recognise</a></li></ul></nav>
+<h2 id="Where_the_Japanese_is">Where the Japanese is</h2>
+<p>Japanese is unevenly spread. Outside the bosses, 1,464 lines contain Japanese or full-width characters. But 982 of those are tool output: the sprite editor writes a size header above every mapping frame, <code>; U01 Ｈサイズ 024 Ｖサイズ 040</code> (“H size 24, V size 40”). Take those out and you’re left with <strong>about 480 hand-written lines in 29 files</strong>. Four files hold most of them: <code>SISOO</code> (the seesaw), <code>FRIEND</code> (the animals), <code>PLAYER</code> and <code>FIRE</code>.</p>
+<p>The nine boss files are a different world: about 1,685 lines with Japanese, roughly 1,600 of them written by hand once the size headers and box banners are gone. They’re the most heavily annotated files in the tree.</p>
+<p>And the <strong>core engine has none at all</strong>: <code>GAME</code>, <code>INT</code>, <code>ACTION</code>, <code>COLOR</code>, <code>DIRCOL</code>, <code>SPGAME</code> and <code>EQU.LIB</code> are pure ASCII. The demo and attract code is English too.</p>
+<h2 id="Four_styles">Four styles</h2>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Cluster</th><th>Files</th><th>Marks</th></tr>
+<tr><td><strong>Sentence style</strong></td><td>BOSS2-7, B7ETC, FIRE, FRIEND, SISOO, SCRCHK’s zone handlers</td><td>full <code>;</code> sentences ending in 。, colloquial and playful (<code>のってるか～い</code> “ya ridin’?”, <code>シュボッ</code> “fwoosh”, <code>ぜってーまじー</code> “seriously no good”, <code>いないっぴょーん</code> “not here~”), loanwords in hiragana (<code>えっぐまん</code>, <code>こりじょん</code>), circled numbers, <code>?worknai</code> labels, the misspelling <code>reguler</code>, ASCII message words (<code>"SP"</code>, <code>"SW"</code>, <code>"GO"</code>), PC-98 <code>ＥＸＩＴ</code> banners, graded “shouldn’t happen” comments</td></tr>
+<tr><td><strong>Terse <code>*</code> style</strong></td><td>PLAYER, SPACT, SCROLL, COLI, FCOL, TOGE, BOX, OCHI, RIDECHK, MAWARU, BREAK</td><td>noun-phrase <code>*</code> headers above labels, full-width digits, <code>ﾟ</code> as a degree sign, romaji label comments (<code>nomal</code>, <code>barans</code>, <code>baund</code>, <code>sukebo</code> = skateboard, <code>tukamu</code> = grab). Naka’s <code>*</code>-style signed notes sit in this cluster’s files (PLAYER, RIDECHK) and in PLAYSUB</td></tr>
+<tr><td><strong>English + library</strong></td><td>GAME, INT, ACTION, COLOR, DIRCOL, SPGAME, EQU.LIB, IO, most small objects</td><td>terse English. IO and FCOL put a Japanese title over an English <a href="Symbol_Cross-Reference.html#row-break"><code id="ref-break">in/out/break</code></a> block</td></tr>
+<tr><td><strong>Older boss style</strong></td><td>BOSS1, MASIN (the oldest boss file, 04-21)</td><td>column-1 labels, <code>*</code> state comments. BOSS1’s fall routine (<code>boss1_5</code>) was rewritten in the sentence style, and BOSS2-5 copy BOSS1’s comments verbatim</td></tr></tbody></table></div>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Two people, or one person who changed?</th></tr>
+<tr><td style="padding:0 1.2em .4em;">BOSS1 and MASIN use column-1 labels, <code>*</code> state comments, <code>?worknai</code> (“no work”) labels and <code>;z=0:ok z=1:no</code>. BOSS2-7 and B7ETC use indented <code>?jt:</code> jump tables, <code>;----</code> section rules, <code>ワークアサイン</code> / <code>ヴァリューアサイン</code> (“work assign”, “value assign”) blocks, the misspellings <code>reguler</code> and <code>distination</code>, and a lot of exclamation marks. BOSS1’s own <code>boss1_5</code> was later rewritten in the second style. That might be a second programmer taking over the bosses, or one programmer whose habits changed. The same hand shows up elsewhere: <code>reguler</code> in <a href="Module_Map.html#row-FRIEND.ASM"><code id="ref-FRIEND.ASM">FRIEND.ASM</code></a>, <code>?jt:</code> in <a href="Module_Map.html#row-SCRCHK.ASM"><code id="ref-SCRCHK.ASM">SCRCHK.ASM</code></a>, dense Japanese in <a href="Module_Map.html#row-SISOO.ASM"><code id="ref-SISOO.ASM">SISOO.ASM</code></a> (which is BOSS4’s seesaw). The files can’t settle it.</td></tr></tbody></table>
+<h2 id="The_old_man_in_the_airship">The old man in the airship</h2>
+<p>The boss notes never once say “Robotnik”. Eggman is <code>Ｍｒ．エッグマン</code> in section headers, <code>エッグマン</code> in face names, <code>えっぐまん</code> in hiragana in BOSS7 and B7ETC, and <code>おやじ</code>, “the old man” or “pops”, in labels (<a href="Symbol_Cross-Reference.html#row-boss1oyaji"><code id="ref-boss1oyaji">boss1oyaji</code></a>, <code>bossoyaji</code>, <a href="Symbol_Cross-Reference.html#row-b7oyaji"><code id="ref-b7oyaji">b7oyaji</code></a>).</p>
+<p>His things have plain names too:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Reading</th><th>What it is</th></tr>
+<tr><td>飛行船</td><td><em>hikōsen</em>, “airship”</td><td>the Egg Mobile</td></tr>
+<tr><td>飛行機</td><td><em>hikōki</em>, “aeroplane”</td><td>the FZ escape craft</td></tr>
+<tr><td>鬼火</td><td><em>onibi</em>, “will-o’-wisps”</td><td>the FZ plasma balls (from the “lamp”, ランプ)</td></tr>
+<tr><td>エネミー製造機</td><td>“enemy-making machine”</td><td>the prison capsule</td></tr>
+<tr><td>絆創膏</td><td>“sticking plaster”</td><td>the boss-items frame the disassembly calls <code>.cross</code></td></tr>
+<tr><td>針 / 鉄球</td><td>“needle” / “iron ball”</td><td>the SYZ boss’s spike, the GHZ wrecking ball</td></tr></tbody></table></div>
+<p>And his faces each have a name: 笑う (laughing), びっくり (startled), 汗かき (sweating), 黒こげ (charred), 怒ってる (angry), 驚く (surprised) and どっひゃー (shocked, roughly “whoa-ho!”).</p>
+<div class="wiki-gallery"><figure class="gallery-item"><a href="https://files.hiddenpalace.org/5/5c/Sonic_Source_Code_Notes_eggman_normal.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/5/5c/Sonic_Source_Code_Notes_eggman_normal.png" alt="Sonic_Source_Code_Notes_eggman_normal.png" loading="lazy"></a><figcaption>alt=Eggman, normal|ノーマル · normal</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/9/96/Sonic_Source_Code_Notes_eggman_laugh_1.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/9/96/Sonic_Source_Code_Notes_eggman_laugh_1.png" alt="Sonic_Source_Code_Notes_eggman_laugh_1.png" loading="lazy"></a><figcaption>alt=Eggman laughing, frame 1|笑う① · laughing</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/3/38/Sonic_Source_Code_Notes_eggman_laugh_2.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/3/38/Sonic_Source_Code_Notes_eggman_laugh_2.png" alt="Sonic_Source_Code_Notes_eggman_laugh_2.png" loading="lazy"></a><figcaption>alt=Eggman laughing, frame 2|笑う②</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/2/24/Sonic_Source_Code_Notes_eggman_surprised.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/2/24/Sonic_Source_Code_Notes_eggman_surprised.png" alt="Sonic_Source_Code_Notes_eggman_surprised.png" loading="lazy"></a><figcaption>alt=Eggman surprised|驚く③ · surprised</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/2/22/Sonic_Source_Code_Notes_eggman_sweat.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/2/22/Sonic_Source_Code_Notes_eggman_sweat.png" alt="Sonic_Source_Code_Notes_eggman_sweat.png" loading="lazy"></a><figcaption>alt=Eggman sweating|汗 · sweat</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/3/39/Sonic_Source_Code_Notes_eggman_charred.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/3/39/Sonic_Source_Code_Notes_eggman_charred.png" alt="Sonic_Source_Code_Notes_eggman_charred.png" loading="lazy"></a><figcaption>alt=Eggman charred|黒こげ · charred</figcaption></figure></div>
+<p><strong>The GHZ boss's faces, under the names <code>BOSS1.ASM</code> gives them</strong> in its frame table (<code>boss1pat</code>, frames 2–7). These mappings are live code in the original, drawn over <code>boss1cg</code> (<code>Nem_Eggman</code>). The face object plays them by animation: <code>boss1chg5</code> alternates "surprised" with the normal face for a hit, and <code>boss1chg6</code> is commented 汗かきエッグマン, "sweating Eggman".</p>
+<p>The ship’s own frame remembers when it carried its pilot. <code>boss1sp0</code>, the Egg Mobile, has two pieces commented out at the top (<a href="Module_Map.html#row-BOSS1.ASM"><code id="ref-BOSS1.ASM">BOSS1.ASM:596-597</code></a>), and they’re byte for byte the two pieces of <code>boss1sp1</code>, Eggman’s head and face. Ship and pilot were one sprite before Eggman became an object of his own that could pull faces.</p>
+<div class="wiki-gallery"><figure class="gallery-item"><a href="https://files.hiddenpalace.org/4/4b/Sonic_Source_Code_Notes_eggman_ship_with_pilot.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/4/4b/Sonic_Source_Code_Notes_eggman_ship_with_pilot.png" alt="Sonic_Source_Code_Notes_eggman_ship_with_pilot.png" loading="lazy"></a><figcaption>alt=Egg Mobile with Eggman in it|with the two commented lines</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/b/be/Sonic_Source_Code_Notes_eggman_ship.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/b/be/Sonic_Source_Code_Notes_eggman_ship.png" alt="Sonic_Source_Code_Notes_eggman_ship.png" loading="lazy"></a><figcaption>alt=Egg Mobile, empty|as shipped</figcaption></figure></div>
+<p><strong>The Egg Mobile frame, then and now.</strong> Left: <code>boss1sp0</code> with its two commented-out pieces restored. Right: as assembled. The ship's body is in palette line 1, shown with Green Hill's colours.</p>
+<h2 id="Bosses_by_zone_number,_not_by_play_order">Bosses by zone number, not by play order</h2>
+<p>Boss files are numbered by <strong>internal zone ID + 1</strong>, not by the order you meet them. BOSS7 is the exception: Final Zone is zone ID 5 (stage <code>$0502</code>, Scrap Brain act 3), the same as BOSS6, so it simply takes the next number.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>File</th><th>Zone</th><th>Disassembly object</th></tr>
+<tr><td>BOSS1</td><td>Green Hill</td><td>Obj3D, Obj48 (the ball)</td></tr>
+<tr><td>BOSS2</td><td>Labyrinth</td><td>Obj77</td></tr>
+<tr><td>BOSS3</td><td>Marble</td><td>Obj73, Obj74 (fire)</td></tr>
+<tr><td>BOSS4</td><td>Star Light</td><td>Obj7A, Obj7B (spikeball)</td></tr>
+<tr><td>BOSS5</td><td>Spring Yard</td><td>Obj75, Obj76 (blocks)</td></tr>
+<tr><td>BOSS6</td><td>Scrap Brain 2 Eggman</td><td>Obj82, Obj83 (crumbling floor)</td></tr>
+<tr><td>BOSS7 + B7ETC</td><td>Final Zone</td><td>Obj85; Obj84 (pistons), Obj86 (lamp and plasma)</td></tr></tbody></table></div>
+<p>BOSS6 even calls itself “boss 1 of ZONE 6”, and BOSS7 opens with <code>最後の大ボスだーっ！！</code>, “It’s the last big boss!!”. The same 1-based zone numbering runs through <code>SONIC.DOC</code> (<a href="The_Paper_Trail.html">Appendix M</a>) and the <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code> file names.</p>
+<h2 id="A_holiday_spent_on_bosses">A holiday spent on bosses</h2>
+<p>BOSS1, 3, 4 and 5 were last saved between <strong>14:35 and 15:46 on 1991-04-29</strong>. BOSS6 and B7ETC were saved at <strong>02:05 and 03:00 the same day</strong>. That was a Monday, and a Japanese public holiday (Greenery Day, the start of Golden Week). BOSS2 and BOSS7 kept going until the final REV01 day, 15 May. MASIN, the capsule, is the oldest boss file, from 21 April.</p>
+<h2 id="The_bosses,_as_their_authors_described_them">The bosses, as their authors described them</h2>
+<p>The boss comments are design notes as much as code comments. Read in order, they tell you what each fight was meant to be. (Full tables in <a href="Boss_Comments__Translated.html" class="tainted-link"><span style="color:#c00000;">Appendix O</span></a>.)</p>
+<p><strong>Green Hill (BOSS1).</strong> A seven-state airship: “slowly comes down from above, advances to its set position, waits, moves left and right, explodes, falls, flees”. On arrival it lowers a chain, link by link (<code>鎖を降ろす</code>). The ball is “the chain’s main body”, and the links only watch for the body’s death. Eggman laughs when Sonic gets hurt. The ship mapping still has Eggman’s head pieces commented out (<code>:596-597</code>): ship and pilot were one sprite before his face became its own object.</p>
+<p><strong>Labyrinth (BOSS2).</strong> The states are “wait ①, escape ①–⑥, wait ②”. This boss never attacks. It waits for Sonic to pass X <code>$1DA0</code>, then climbs to tuned waypoints, swaying on the way (<code>左右に揺れるはず</code>, “it <em>should</em> sway”). It rubber-bands, too: the climb slows when Sonic falls more than 9 cells behind, slows again past 14, and past 19 the comment says <code>止まってていいよ</code>, “you can stay stopped”.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> The charred face that never shows</th></tr>
+<tr><td style="padding:0 1.2em .4em;">In <code>bossoyaji</code>, <code>tst.b bomb_flag(a0)</code> (<a href="Module_Map.html#row-BOSS2.ASM"><code id="ref-BOSS2.ASM">BOSS2.ASM:385</code></a>) tests the <em>face</em> object’s own field, but only the body (<code>a1</code>) ever sets <code>bomb_flag</code>. So the “charred Eggman” frame (<code>黒こげエッグマン</code>, <code>:387</code>) can’t appear in this fight. The disassembly keeps the test as <code>tst.b objoff_3D(a0)</code> without flagging it. Nearby, the moving-flame code sits behind a <code>?pass</code> label that nothing branches to (<code>:429-432</code>), so the LZ ship never shows its moving flame either.</td></tr></tbody></table>
+<p><strong>Marble (BOSS3).</strong> A “pendulum” (振り子): swing between X <code>$1910</code> and <code>$1830</code>, rise at each end, hold 80 frames at the top while Eggman laughs, drop a fireball. The dropped fire is a “running flame” (the mother) that splits into a “double” (分身) and leaves “spreading flames” (children) every 16 px. The author doubts themself in writing: <code>要らないかもしれない</code> “might not be needed”, on an <code>and</code> that is in fact required, and <code>恐らく要らない</code> “probably unneeded”. And the lava-fireball spawner computes a random 0 or 1 that it then throws away (<code>:256</code>).</p>
+<p><strong>Star Light (BOSS4).</strong> “Find the seesaws!! There should be three!” The boss scans the object list for them, stops for 40 frames over a seesaw end and drops a spiked bomb, but never onto the seesaw Sonic is standing on, or one that already holds a ball. The bomb is a 240-frame time bomb that blinks faster as it runs down. It launches Sonic with its own inverted Y speed, can hit the boss on the way up, and splits into four shards (the <code>"SP"</code> marker) only if the timer expires. This is the loosest file in the set: <code>ぜってーまじー</code> (“jumping here is seriously no good”), <code>ばっふぁ</code> (a hiragana “buffer”), and an Engrish label comment, <code>?There_are_no_balls_Then_go_ATTACK!!</code>.</p>
+<p><strong>Spring Yard (BOSS5).</strong> “Place 10 blocks in one go!” The floor is ten objects, and each stores its index in <em>both</em> bytes of <a href="EQU_LIB_and_MACRO_LIB.html#row-userflag" class="tainted-link"><span style="color:#c00000;"><code id="ref-userflag" style="color:#c00000;">userflag</code></span></a> (“We’re using both digits! That’s why $0101”), so the boss can signal one block by writing the high byte. “First, follow me” (<code>まず、ついてこい</code>) is −1. The boss attacks only at a block’s centre ±1 (“so it’s a little off”), only when Sonic is under the same block, and never twice before turning round. When Sonic isn’t there: <code>いないっぴょーん</code>, “not here~”.</p>
+<p><strong>Scrap Brain 2 (BOSS6).</strong> Eggman waits until Sonic is within <code>$80</code> px, laughs for three seconds, crouches, jumps to the switch, and writes <code>"SW"</code> into its <a href="EQU_LIB_and_MACRO_LIB.html#row-userflag" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">userflag</code></span></a> (<code>;スイッチにスイッチ（？？）</code>, “switch to the switch (??)”). Then he tells the floor <code>"GO"</code>: <code>;落ちろ！！</code>, “Fall!!”. He has 16 HP that are set and never used. The standing-Eggman animations that the Final Zone reuses live here, with poses named standing, laughing, crouching-jumping, angry, fleeing, jumping-aboard, and “arms-spread old man”.</p>
+<p><strong>Final Zone (BOSS7 + B7ETC).</strong> “It’s the last big boss!!” Six parts, four pistons and a lamp. Eggman doesn’t move until the art queue is empty and the camera reaches <code>$2450</code>, and he stirs the random-number generator while he waits. Each round picks a piston pair (“bottom two / outer two / top two / middle two”) and one of the two to ride: <code>いくぜ！</code>, “Here we go!”. At zero HP: <code>ＯＨ　ＭＹ 　ＧＯＤ！！</code>, he runs, jumps into the waiting aeroplane and flies off, <code>鳥になって・・・</code>, “becoming a bird…”. And the escaping ship can still be hit: “What, he’s even going to fight?!”</p>
+<p><strong>The capsule (MASIN).</strong> The “enemy-making machine” with a “detonation switch”. Eight animals ride inside. Its release routine counts them with a joke:</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> <code>MASIN.ASM:167</code></th></tr>
+<tr><td style="padding:0 1.2em .4em;"><p><code>（ウサギは１羽２羽です。念のため。）</code></p>
+<p>“(Rabbits are counted <em>ichi-wa, ni-wa</em>. Just in case.)”</p>
+<p>Japanese counts birds with 羽 (<em>wa</em>), and by an old tradition rabbits too. The capsule releases rabbits and birds, so the programmer explains why the rabbit count uses the bird counter.</p></td></tr></tbody></table>
+<h2 id="Habits_you_can_recognise">Habits you can recognise</h2>
+<p><strong>Talking to the objects.</strong> Imperatives and cheers aimed at sprites: いくぜ！ (here we go), 落ちろ！！ (fall!!), もう一度落ちろ！ (fall once more), まず、ついてこい (first, follow me), 攻撃していいよ (you can attack now), さようなら (goodbye), エンディングだぜ！！ (it’s the ending!!).</p>
+<p><strong>Graded alarm.</strong> Branches that “should never happen” get a severity: 少し困る “a bit of a problem” (a failed <a href="Symbol_Cross-Reference.html#row-actwkchk2"><code id="ref-actwkchk2">actwkchk2</code></a>, in BOSS2-6), 好ましくない “undesirable”, 非常に困る “very troublesome”, and at the top, ぜってーまじー, “seriously, seriously bad”. And sometimes しかたない, “can’t be helped”.</p>
+<p><strong>Self-doubt.</strong> 要らないかもしれない (might not be needed), 恐らく、いい加減な値が入っている (there’s probably a haphazard value in here), はず (supposedly), なにかを伝える (tells <em>something</em>), うまくいかなかったら消す (delete if it doesn’t work), <code>（？？）</code>, <code>???</code>, <code>TEST</code>.</p>
+<p><strong>Sound effects as comments.</strong> <a href="Module_Map.html#row-FIRE.ASM"><code id="ref-FIRE.ASM">FIRE.ASM:109</code></a> plays sound <code>$AE</code> with the comment <code>;シュボッ。</code>, “Fwoosh!”. <a href="Module_Map.html#row-SISOO.ASM"><code>SISOO.ASM:104</code></a> calls the ride-on check with <code>;のってるか〜い。</code>, “ya ridin’~?”, the wavy dash doing the drawl. Onomatopoeia (ちろちろ flicker, フワフワ floaty, くねくね wiggly, ぴょーん boing) turns up throughout the sentence-style files.</p>
+<p><strong>Tuning by editing in place.</strong> Old values stay as trailing comments instead of being deleted (<code>;1fc8</code>, <code>;a10</code>, <code>;-$e00</code>, <code>*b9,d0</code>), and test values stay as <code>*</code> lines (<code>$0200</code>, <code>$02c0</code>, HP 1 marked <code>;TEST</code>). <a href="Fossils.html">Chapter 15</a> turns those into a tuning history.</p>
+<p><strong>Magic words.</strong> The bosses pass messages between objects as two ASCII characters in <a href="EQU_LIB_and_MACRO_LIB.html#row-userflag" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">userflag</code></span></a>: <code>"SP"</code> (split, BOSS4), <code>"SW"</code> (switch) and <code>"GO"</code> (BOSS6). <code>"SW"</code> and <code>"GO"</code> assemble to <code>$5357</code> and <code>$474F</code>, as you’d expect. <code>"SP"</code> assembles to <strong><code>$0020</code></strong>. Nothing in the tree defines a symbol called <code>SP</code>, so why x68k does that isn’t known. Perhaps it reads <code>SP</code> as the stack pointer (inference). It’s harmless, because the writer and the tester agree.</p>
+<p><strong>Typos and romaji.</strong> Label comments in <a href="Module_Map.html#row-PLAYER.ASM"><code id="ref-PLAYER.ASM">PLAYER.ASM</code></a> are romaji with their own spelling: <code>nomal</code>, <code>barans</code>, <code>baund</code>, <code>sukebo</code> (スケボー, skateboard), <code>tukamu</code> (掴む, grab), <code>iki wo suu</code> (breathe in), <code>kieru</code> (vanish). Elsewhere: <code>MANMAKA</code> for <em>mannaka</em> (“middle”) in BURANKO, <code>B0BIN03</code> with a zero in BOBIN, <code>SWICH</code> in SWITCH and SWITCH2, <code>JAMP</code> in SJUMP, <code>Z5RIGHT</code> for “Z5 LIGHT” in SIGNAL, <code>sisoo_fjag</code> for “flag” in SISOO, and <code>スピードテーブ</code> (“speed tabl”) in FRIEND.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span></th></tr>
+<tr><td style="padding:0 1.2em .4em;"><ul><li>The core engine is commented in terse English. The Japanese lives in the player, the gimmicks, the animals and above all the bosses.</li><li>At least two comment styles run through the bosses. BOSS1 and MASIN are older, and BOSS1 was partly rewritten in the newer style.</li><li>Eggman is “the old man” and never “Robotnik”. Boss files are numbered by zone ID, not play order.</li><li>Most of the bosses were last saved on a public holiday, 29 April 1991, some of them at 2 and 3 in the morning.</li></ul></td></tr></tbody></table>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

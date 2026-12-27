@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unused Code: Player, Rings and Monitors — The Sonic Code Book (Annotated Audit)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><a href="index.html">The Sonic Code Book</a></div>
+<div style="font-size:11.5px;color:#54595d;margin-bottom:8px;">Annotated against real 1991 <code>SONIC1/JPN</code></div>
+<ul>
+<li><a href="index.html" class="">Table of Contents</a></li>
+<li><a href="audit.html" class="">Audit Summary (115 claims)</a></li>
+</ul>
+<div class="nav-group">Chapters &amp; Appendices</div>
+<ul>
+<li><a href="Before_You_Press_Start.html">Before You Press Start</a></li>
+<li><a href="Press_Start.html">Press Start</a></li>
+<li><a href="Byte_for_Byte.html">Byte for Byte</a></li>
+<li><a href="What_s_in_the_Box.html">What&#x27;s in the Box</a></li>
+<li><a href="The_Workbench.html">The Workbench</a></li>
+<li><a href="The_ICE_Age.html" class="tainted-link">The ICE Age</a></li>
+<li><a href="Five_Images__One_Cartridge.html">Five Images, One Cartridge</a></li>
+<li><a href="The_Calendar.html">The Calendar</a></li>
+<li><a href="The_Prototype.html" class="tainted-link">The Prototype</a></li>
+<li><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html">Signed, Dated, and Slightly Sleep-Deprived</a></li>
+<li><a href="Who_Wrote_What.html">Who Wrote What</a></li>
+<li><a href="Never_Linked.html">Never Linked</a></li>
+<li><a href="Cut_Gameplay.html">Cut Gameplay</a></li>
+<li><a href="Cut_Engine_Features.html" class="tainted-link">Cut Engine Features</a></li>
+<li><a href="Mysteries_Solved.html" class="tainted-link">Mysteries Solved</a></li>
+<li><a href="Fossils.html">Fossils</a></li>
+<li><a href="The_Demo_Recorder.html" class="tainted-link">The Demo Recorder</a></li>
+<li><a href="Foot_Collision.html">Foot Collision</a></li>
+<li><a href="The_Dictionary.html">The Dictionary</a></li>
+<li><a href="Reading_the_Symbol_Files.html">Reading the Symbol Files</a></li>
+<li><a href="Module_Map.html">Module Map</a></li>
+<li><a href="Symbol_Cross-Reference.html">Symbol Cross-Reference</a></li>
+<li><a href="EQU_LIB_and_MACRO_LIB.html" class="tainted-link">EQU.LIB and MACRO.LIB</a></li>
+<li><a href="The_RAM_Map.html">The RAM Map</a></li>
+<li><a href="Object_IDs.html" class="tainted-link">Object IDs</a></li>
+<li><a href="The_Table_Image.html" class="tainted-link">The Table Image</a></li>
+<li><a href="Object_Placement.html" class="tainted-link">Object Placement</a></li>
+<li><a href="Unused_Code__Engine_Files.html" class="tainted-link">Unused Code: Engine Files</a></li>
+<li><a href="Unused_Code__Player__Rings_and_Monitors.html" class="tainted-link active">Unused Code: Player, Rings and Monitors</a></li>
+<li><a href="Unused_Code__Objects__HASHI_to_MIZU.html" class="tainted-link">Unused Code: Objects, HASHI to MIZU</a></li>
+<li><a href="Unused_Code__Objects__MAWARU_to_MASIN__and_the_Bosses.html" class="tainted-link">Unused Code: Objects, MAWARU to MASIN, and the Bosses</a></li>
+<li><a href="Unused_Code__The_Unlinked_Files.html" class="tainted-link">Unused Code: The Unlinked Files</a></li>
+<li><a href="The_Paper_Trail.html">The Paper Trail</a></li>
+<li><a href="Source_Comments__Translated.html" class="tainted-link">Source Comments, Translated</a></li>
+<li><a href="Boss_Comments__Translated.html" class="tainted-link">Boss Comments, Translated</a></li>
+<li><a href="Sources.html">Sources</a></li>
+<li><a href="Questions.html" class="tainted-link">Questions</a></li>
+</ul></aside>
+<div class="main-wrap">
+  <div class="audit-banner">
+    <div class="legend">
+      <span><span class="chip-claim">Red highlight</span> = false claim vs. real 1991 <code>SONIC1/JPN</code> (hover/click for reason)</span>
+      <span><span class="chip-claim">Red header</span> = section contains a false claim</span>
+      <span><span class="chip-link">Red link</span> = target page contains a false claim</span>
+    </div>
+    <div class="banner-actions">
+      <a href="audit.html">Full Audit Index</a>
+      <a href="raw/Unused_Code__Player__Rings_and_Monitors.txt">Raw MediaWiki (.txt)</a>
+    </div>
+  </div>
+  <article class="mw-body">
+    <div class="page-header">
+      <h1 class="firstHeading tainted-page-title">Unused Code: Player, Rings and Monitors</h1>
+      <div class="page-meta"><span class="badge-tainted">1 false claim · 2 headers</span></div>
+    </div>
+    <p><em>Appendix I</em><br><em>Sonic's own leftovers</em></p>
+<p>This page is the per-line inventory of unused code in the four player-side modules: <code>PLAYER.ASM</code> (Sonic), <code>PLAYSUB.ASM</code> (drowning, shields, splash), <code>RING.ASM</code> and <code>ITEM.ASM</code> (monitors). Each file gets its original names first, then a table of finds: original-tree lines, kind, the fragment, what it was, and what shipped instead. Disassembly paths are relative to <code>s1disasm-AS_2026-02\</code>.</p>
+<p>“Before <code>end</code>” means text in the assembled part of a file: a <code>*</code> line or a <code>comment</code> block there is still a comment, but it sits in the live file. “After <code>end</code>” means never assembled. The stories are told in <a href="Cut_Gameplay.html#Sonic_himself">Chapter 12</a>; the SEE cards under each table point at them.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Kind</th><th>What it is</th></tr>
+<tr><td><strong>K1</strong></td><td>commented-out instruction line(s)</td></tr>
+<tr><td><strong>K2</strong></td><td>a <code>comment</code> block</td></tr>
+<tr><td><strong>K3</strong></td><td>text after <code>end</code>, never assembled</td></tr>
+<tr><td><strong>K4</strong></td><td>assembled but dead</td></tr></tbody></table></div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>Four kinds of unused code</strong></p>
+<div class="mw-collapsible-content">
+<p>Not all dead code is equally dead, and the difference matters when you cite it.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Kind</th><th>Looks like</th><th>In the ROM?</th></tr>
+<tr><td><strong>1. Commented-out lines</strong></td><td><code>*</code> or <code>;</code> in column 1</td><td>no</td></tr>
+<tr><td><strong>2. <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> blocks</strong></td><td><code>comment @</code> … <code>@</code> (any delimiter; nearly always <code>@</code>)</td><td>no</td></tr>
+<tr><td><strong>3. Text after <code>end</code></strong></td><td>anything below the file’s <code>end</code> directive</td><td>no: the assembler stops reading</td></tr>
+<tr><td><strong>4. Assembled but dead</strong></td><td>code after an unconditional <code>rts</code>/<code>bra</code>, a routine stubbed with <code>rts</code>, an unreferenced label</td><td><strong>yes</strong></td></tr></tbody></table></div>
+<p>Only the first three are invisible in the ROM. Kind 4 is what the disassembly finds and wonders about: <a href="Mysteries_Solved.html" class="tainted-link"><span style="color:#c00000;">Chapter 14</span></a> is mostly kind 4 explained by kinds 1–3 sitting beside it.</p>
+<p><a href="Fossils.html#Four_kinds_of_unused_code">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<nav class="wiki-toc" aria-label="Contents"><div class="wiki-toc-title">Contents</div><ul><li style="margin-left:0.0em"><a href="#PLAYER.ASM" class="tainted-toc">PLAYER.ASM</a></li><li style="margin-left:1.1em"><a href="#Comment_blocks_and_ends">Comment blocks and ends</a></li><li style="margin-left:1.1em"><a href="#Header_EQUs_%28:14-34%29">Header EQUs (:14-34)</a></li><li style="margin-left:1.1em"><a href="#Routine_names">Routine names</a></li><li style="margin-left:1.1em"><a href="#Related_RAM_names">Related RAM names</a></li><li style="margin-left:1.1em"><a href="#Animation_names_%28playchg%2C_:1982-2121%29">Animation names (playchg, :1982-2121)</a></li><li style="margin-left:1.1em"><a href="#Before_end" class="tainted-toc">Before end</a></li><li style="margin-left:1.1em"><a href="#After_end">After end</a></li><li style="margin-left:0.0em"><a href="#PLAYSUB.ASM">PLAYSUB.ASM</a></li><li style="margin-left:1.1em"><a href="#Field_and_object_names">Field and object names</a></li><li style="margin-left:1.1em"><a href="#Finds">Finds</a></li><li style="margin-left:0.0em"><a href="#RING.ASM">RING.ASM</a></li><li style="margin-left:1.1em"><a href="#Field_and_routine_names">Field and routine names</a></li><li style="margin-left:1.1em"><a href="#Finds">Finds</a></li><li style="margin-left:0.0em"><a href="#ITEM.ASM">ITEM.ASM</a></li><li style="margin-left:1.1em"><a href="#Local_EQUs_%28:11-17%29">Local EQUs (:11-17)</a></li><li style="margin-left:1.1em"><a href="#Monitor_names">Monitor names</a></li><li style="margin-left:1.1em"><a href="#Finds">Finds</a></li><li style="margin-left:0.0em"><a href="#Tuning_constants:_old_vs_shipped">Tuning constants: old vs shipped</a></li><li style="margin-left:0.0em"><a href="#Already_explained_by_the_disassembly">Already explained by the disassembly</a></li></ul></nav>
+<h2 id="PLAYER.ASM" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">PLAYER.ASM</span></h2>
+<p>Sonic himself: disassembly <code>_incObj/01 Sonic.asm</code> and <code>_anim/Sonic.asm</code>.</p>
+<h3 id="Comment_blocks_and_ends">Comment blocks and <code>end</code>s</h3>
+<p>The file’s comment blocks, told apart by their delimiter characters:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Lines</th><th>Block</th><th>Delimiter</th><th>What’s in it</th></tr>
+<tr><td><code>:776-789</code></td><td>A</td><td><code>@</code></td><td><code>ballset</code> “un-roll”</td></tr>
+<tr><td><code>:1026-1043</code></td><td>B</td><td><code>@</code></td><td><code>rollatackchk</code></td></tr>
+<tr><td><code>:1277-1488</code></td><td>C</td><td><code>\</code></td><td>the old jump collision and ball bounce</td></tr>
+<tr><td><code>:1489-1521</code></td><td>D</td><td><code>@</code></td><td>the <code>dirsprset</code>/<code>sprnumset</code> debug readout</td></tr>
+<tr><td><code>:1522-1571</code></td><td>E</td><td><code>@</code></td><td>a second debug readout + <code>numshift</code></td></tr>
+<tr><td><code>:1752-1814</code></td><td>F</td><td><code>@</code></td><td>the old <code>loopchk</code></td></tr>
+<tr><td><code>:2166</code></td><td>—</td><td><code>end</code></td><td>the first <code>end</code></td></tr>
+<tr><td><code>:2178-2440</code></td><td>G</td><td><code>\</code></td><td>after <code>end</code> (contents below)</td></tr>
+<tr><td><code>:2442</code></td><td>—</td><td><code>end</code></td><td>the second <code>end</code>; <code>:2444-2507</code> is bare post-<code>end</code> scrap</td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt>Block C</dt><dd>Contains nested <code>@</code>…<code>@</code> pairs at <code>:1305-1320</code> and <code>:1359-1383</code>. They’re only text inside the <code>\</code> block.</dd><dt>Block G</dt><dd>Contains a second <code>end</code> (<code>:2179</code>), <code>include c</code> (<code>:2181</code>), and an <code>@</code> block, <code>:2216-2437</code>: the old animation system.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The ball bounce, and the “Warp” animations</strong></p>
+<div class="mw-collapsible-content">
+<p>The biggest cut physics in the player is a <code>comment \</code> block, <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1277-1488</code></a>, with an older draft after <code>end</code> (<code>:2183-2214</code>). It resolved air collisions by <strong>reflecting the velocity vector</strong>: take the surface angle (<a href="Symbol_Cross-Reference.html#row-atan"><code>atan</code></a>), the speed’s magnitude (<code>sqr</code>), and recompose. The ball version, <code>jumpcolchk2</code> (labelled <code>*ball</code>), halves the normal component (<code>asr.l #1,d0</code>, <code>:1415</code>), giving a bounce with a <strong>restitution of ½</strong>. An even earlier stage was a perfectly elastic mirror bounce.</p>
+<p>The symbol file proves the block was really switched off. <a href="Symbol_Cross-Reference.html#row-Sonic_ResetOnFloor"><code>jumpcolsub</code></a> (<code>$13E74</code>) is followed directly by <a href="Symbol_Cross-Reference.html#row-play00damage"><code>play00damage</code></a> (<code>$13EC6</code>), and <code>jumpcolchk2</code> doesn’t appear in <code>AC.EVT</code> at all.</p>
+<p>What survived are, by their names, its animations. The shipped table still has four entries, <a href="Symbol_Cross-Reference.html#row-plchg09"><code>plchg09</code></a>–<a href="Symbol_Cross-Reference.html#row-plchg12"><code>plchg12</code></a>, labelled <code>回転バウンド</code> (“rolling bounce”) at 0°, 45°, 90° and 135° (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:2032-2047</code></a>). The disassembly, with no other clue, calls them <strong><a href="Symbol_Cross-Reference.html#row-plchg09"><code>SonAni_Warp1</code></a>–<code>Warp4</code></strong>. <code>PLAY.TST</code>, the animation spec of October 1990, lists the same “spin bounce” pattern with one frame per angle, IDs 9–12 (<a href="The_Paper_Trail.html">Appendix M</a>).</p>
+<p><a href="Cut_Gameplay.html#The_ball_bounce%2C_and_the_%E2%80%9CWarp%E2%80%9D_animations">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>How the symbol file (<code>AC.EVT</code>) proves block C was really switched off.</p>
+<h3 id="Header_EQUs_(:14-34)">Header EQUs (<code>:14-34</code>)</h3>
+<p>The original field and constant names:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Value</th><th>Disassembly</th><th>Meaning / note</th></tr>
+<tr><td><code>plmaxspd</code></td><td><code>$600</code></td><td><code>#$600</code> → <code>v_sonspeedmax</code></td><td>top speed</td></tr>
+<tr><td><code>pladdspd</code></td><td><code>$00C</code></td><td><code>v_sonspeedacc</code></td><td>acceleration</td></tr>
+<tr><td><code>*pladdspd2</code></td><td><code>$00C*2</code></td><td>—</td><td>an old separate air-acceleration constant, now <code>asl.w #1,d5</code> in <code>jumpmove</code></td></tr>
+<tr><td><code>plretspd</code></td><td><code>$080</code></td><td><code>v_sonspeeddec</code></td><td>deceleration (“ret” = return/brake)</td></tr>
+<tr><td><code>plstaspd</code></td><td><code>$080</code></td><td><code>#$80</code> in MoveLeft/Right</td><td>the speed after a turnaround (“start speed”)</td></tr>
+<tr><td><code>pljump</code></td><td><code>$680</code></td><td><code>#$680</code></td><td>jump force</td></tr>
+<tr><td><code>pljump_w</code></td><td><code>$380</code></td><td><code>#$380</code></td><td>underwater jump force</td></tr>
+<tr><td><code>nocolitimer</code></td><td><code>$30</code></td><td><code>flashtime</code></td><td>the “no collision” (post-hit) timer</td></tr>
+<tr><td><code>mutekitimer</code></td><td><code>$32</code></td><td><code>invtime</code></td><td><em>muteki</em> = invincibility</td></tr>
+<tr><td><code>speeduptimer</code></td><td><code>$34</code></td><td><code>shoetime</code></td><td></td></tr>
+<tr><td><code>footdir</code></td><td><code>$36</code> (2)</td><td><code>objoff_36/37</code> (from <code>v_anglebuffer</code>)</td><td>“foot direction”</td></tr>
+<tr><td><code>fcolflag</code></td><td><code>$38</code></td><td><code>sticktoconvex</code></td><td>“foot collision flag”</td></tr>
+<tr><td><code>*yposi_m</code></td><td><code>$38</code></td><td><code>objoff_38</code></td><td>“yposi master”: the old death height (see <a href="#After_end">after <code>end</code></a>)</td></tr>
+<tr><td><code>dietimer</code></td><td><code>$3A</code></td><td><code>objoff_3A</code></td><td></td></tr>
+<tr><td><code>jumpflag</code></td><td><code>$3C</code></td><td><code>objoff_3C</code></td><td></td></tr>
+<tr><td><code>rideactwkno</code></td><td><code>$3D</code></td><td><code>objoff_3D</code></td><td>the slot of the object being stood on</td></tr>
+<tr><td><code>falltimer</code></td><td><code>$3E</code></td><td><code>objoff_3E</code></td><td>the control lock after slipping off a slope</td></tr>
+<tr><td><code>plawacounter</code></td><td><code>$32</code></td><td>—</td><td>defined, unused in PLAYER</td></tr>
+<tr><td><code>jumpdotmax</code></td><td>-8 (<code>:1046</code>)</td><td>—</td><td>K4: an assembled EQU, referenced only by commented lines (<code>:1159</code>, <code>:1241</code>)</td></tr></tbody></table></div>
+<h3 id="Routine_names">Routine names</h3>
+<p>From <a href="Symbol_Cross-Reference.html">Appendix B</a>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Disassembly</th></tr>
+<tr><td><code>play00</code></td><td><code>SonicPlayer</code></td></tr>
+<tr><td><code>play00init</code></td><td><code>Sonic_Main</code></td></tr>
+<tr><td><code>play00move</code></td><td><code>Sonic_Control</code></td></tr>
+<tr><td><code>playpowercnt</code></td><td><code>Sonic_Display</code> (<code>plcnt_muteki</code> and <code>plcnt_speedup</code> are its sub-labels)</td></tr>
+<tr><td><code>playposiwkset</code></td><td><code>Sonic_RecordPosition</code></td></tr>
+<tr><td><code>plwaterchk</code></td><td><code>Sonic_Water</code></td></tr>
+<tr><td><code>play00walk/jump</code>, <code>ball00walk/jump</code></td><td><code>Sonic_MdNormal/MdJump/MdRoll/MdJump2</code></td></tr>
+<tr><td><code>levermove</code></td><td>unlabelled in the disassembly; inside <code>Sonic_Move</code></td></tr>
+<tr><td><code>plwalk_l/r</code></td><td><code>Sonic_MoveLeft/Right</code></td></tr>
+<tr><td><code>balllmove</code></td><td><code>Sonic_RollSpeed</code></td></tr>
+<tr><td><code>ballwalk_l/r</code></td><td><code>Sonic_RollLeft/Right</code></td></tr>
+<tr><td><code>jumpmove</code></td><td><code>Sonic_JumpDirection</code></td></tr>
+<tr><td><code>hedcolchk</code></td><td><code>Sonic_SquashUnused</code></td></tr>
+<tr><td><code>limitchk</code></td><td><code>Sonic_LevelBound</code></td></tr>
+<tr><td><code>ballchk</code></td><td><code>Sonic_Roll</code></td></tr>
+<tr><td><code>ballset</code></td><td><code>Sonic_ChkRoll</code></td></tr>
+<tr><td><code>jumpchk</code></td><td><code>Sonic_Jump</code></td></tr>
+<tr><td><code>jumpchk2</code></td><td><code>Sonic_JumpHeight</code></td></tr>
+<tr><td><code>keispd</code></td><td><code>Sonic_SlopeResist</code> (“keisya” = slope)</td></tr>
+<tr><td><code>keispd2</code></td><td><code>Sonic_RollRepel</code></td></tr>
+<tr><td><code>fallchk</code></td><td><code>Sonic_SlopeRepel</code></td></tr>
+<tr><td><code>direcchg</code></td><td><code>Sonic_JumpAngle</code></td></tr>
+<tr><td><code>jumpcolchk</code></td><td><code>Sonic_Floor</code></td></tr>
+<tr><td><code>jumpcol_d/l/u/r</code></td><td>—</td></tr>
+<tr><td><code>jumpcolsub</code></td><td><code>Sonic_ResetOnFloor</code></td></tr>
+<tr><td><code>play00damage</code></td><td><code>Sonic_Hurt</code></td></tr>
+<tr><td><code>play00die</code></td><td><code>Sonic_Death</code></td></tr>
+<tr><td><code>play00erase</code></td><td><code>Sonic_ResetLevel</code></td></tr>
+<tr><td><code>loopchk</code></td><td><code>Sonic_Loops</code></td></tr>
+<tr><td><code>patchgmain</code>/<code>playpatchg</code></td><td><code>Sonic_Animate</code> (a double label)</td></tr>
+<tr><td><code>playrunchg/2/3</code></td><td>the walk/roll/push sub-paths</td></tr>
+<tr><td><code>playchg</code></td><td><code>Ani_Sonic</code></td></tr>
+<tr><td><code>playwrt</code></td><td><code>Sonic_LoadGfx</code></td></tr></tbody></table></div>
+<h3 id="Related_RAM_names">Related RAM names</h3>
+<p>From <code>EQU.LIB</code>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Disassembly</th></tr>
+<tr><td><code>plmaxspdwk/pladdspdwk/plretspdwk</code></td><td><code>v_sonspeedmax/acc/dec</code></td></tr>
+<tr><td><code>plpower_b/m/s/a</code> (“baria, muteki, speedup, akuarangu”)</td><td><code>v_shield/v_invinc/v_shoes/v_unused1</code></td></tr>
+<tr><td><code>debugwork</code></td><td><code>v_unused3..6</code></td></tr>
+<tr><td><code>swdata</code>/<code>swdata1</code></td><td><code>v_jpadhold2/1</code></td></tr>
+<tr><td><code>plautoflag</code></td><td><code>f_lockctrl</code></td></tr>
+<tr><td><code>playerflag</code></td><td><code>f_playerctrl</code></td></tr>
+<tr><td><code>mizuflag</code> (“water flag”)</td><td><code>f_slidemode</code></td></tr>
+<tr><td><code>watercoliflag</code></td><td><code>f_wtunnelmode</code></td></tr>
+<tr><td><code>bossstart</code></td><td><code>f_lockscreen</code></td></tr>
+<tr><td><code>pl_air</code></td><td><code>v_air</code></td></tr>
+<tr><td><code>editmode</code></td><td><code>v_debuguse</code></td></tr>
+<tr><td><code>scra_vline</code></td><td><code>v_lookshift</code></td></tr>
+<tr><td><code>emyscorecnt</code></td><td><code>v_itembonus</code></td></tr>
+<tr><td><code>plflag</code></td><td><code>v_lastlamp</code></td></tr>
+<tr><td><code>playposiwk</code>/<code>plposiwkadr</code></td><td><code>v_tracksonic</code>/<code>v_trackpos</code></td></tr></tbody></table></div>
+<h3 id="Animation_names_(playchg,_:1982-2121)">Animation names (<code>playchg</code>, <code>:1982-2121</code>)</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>#</th><th>Original label and comment</th><th>Disassembly</th><th>Translation / note</th></tr>
+<tr><td>0</td><td><code>;nomal</code> 走りパターン</td><td>Walk</td><td>“running pattern”</td></tr>
+<tr><td>1</td><td><code>;fast</code> 高速走り</td><td>Run</td><td>“high-speed run”</td></tr>
+<tr><td>2/3</td><td><code>;ball nomal</code> / <code>;ball fast</code> 回転</td><td>Roll/Roll2</td><td>“rotation”</td></tr>
+<tr><td>4</td><td><code>;push walk</code> 押し歩き</td><td>Push</td><td></td></tr>
+<tr><td>5</td><td><code>;stop</code> 立ち</td><td>Wait</td><td>“standing”</td></tr>
+<tr><td>6</td><td><code>;barans</code></td><td>Balance</td><td></td></tr>
+<tr><td>7</td><td><code>;look up</code> 上向き</td><td>LookUp</td><td></td></tr>
+<tr><td>8</td><td><code>;sit down</code> しゃがみ</td><td>Duck</td><td>“crouch”</td></tr>
+<tr><td>9–12</td><td><code>;ball baund</code> 回転バウンド 0°/45°/90°/135°</td><td><strong>Warp1–4</strong></td><td>“rolling bounce” (<code>plchg09</code>–<code>plchg12</code>, <code>:2032-2047</code>)</td></tr>
+<tr><td>13</td><td><code>;move stop</code> ストップ</td><td>Stop</td><td>skid</td></tr>
+<tr><td>14/15/29</td><td><code>;fly fall</code> 空中落下</td><td>Float1/2/3</td><td>“falling in midair”</td></tr>
+<tr><td>16</td><td><code>;spring jump</code> バネジャンプ</td><td>Spring</td><td></td></tr>
+<tr><td>17</td><td><code>;tukamu</code> つかみ</td><td>Hang</td><td>“grab”</td></tr>
+<tr><td>18</td><td><code>;item get</code> アイテム取り</td><td>Leap1</td><td>the “item collected” pose</td></tr>
+<tr><td>19</td><td><code>;zone clear</code> ゾーンクリア</td><td>Leap2</td><td>the victory pose (<code>plchg19</code>)</td></tr>
+<tr><td>20</td><td><code>;sukebo</code> スケボー</td><td>Surf</td><td><strong>“skateboard”</strong> (<em>sukebō</em>)</td></tr>
+<tr><td>21</td><td><code>;iki wo suu</code> 息を吸う</td><td>GetAir</td><td>“breathing in”. The old version is commented out at <code>:2086-2087</code></td></tr>
+<tr><td>22</td><td><code>;fire damage</code> 炎のダメージ</td><td>Burnt</td><td></td></tr>
+<tr><td>23</td><td><code>;water damage</code> 水中のダメージ</td><td>Drown</td><td></td></tr>
+<tr><td>24</td><td><code>;nomal damage</code> 通常のダメージ</td><td>Death</td><td></td></tr>
+<tr><td>25</td><td><code>;damage</code> 死にパターン</td><td>Shrink</td><td>“death pattern”: the old death animation, used by the post-<code>end</code> <code>play00die</code> (<code>:2473</code>)</td></tr>
+<tr><td>26</td><td><code>;damage</code> ダメージ</td><td>Hurt</td><td></td></tr>
+<tr><td>27</td><td><code>;suberu</code> すべる</td><td>WaterSlide</td><td>“slide”</td></tr>
+<tr><td>28</td><td><code>;kieru</code></td><td>Null</td><td>“vanish”</td></tr>
+<tr><td>30</td><td><code>;continue</code></td><td>Float4</td><td></td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt>GetAir (21)</dt><dd>The old version is <code>64-1 / 74,-1</code>: the single frame 74, held. The shipped one is frames 86,86,10,11, then a change to walk.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>Case 3: SonAni_Warp1 – Warp4</strong></p>
+<div class="mw-collapsible-content">
+<p><strong>The original:</strong> <code>回転バウンド</code>, “<strong>rolling bounce</strong>”, one animation per 45° of surface angle. By name they belong to the cut ball-bounce physics, though the bounce code never sets them; the only setter is the head-bump check of Case 2 (<a href="Cut_Gameplay.html#The_ball_bounce%2C_and_the_%E2%80%9CWarp%E2%80%9D_animations">Chapter 12</a>). Nothing to do with warping.</p>
+<p><a href="Mysteries_Solved.html#Case_3:_SonAni_Warp1%E2%80%93Warp4" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>Case 4: the other guessed animation names</strong></p>
+<div class="mw-collapsible-content">
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Disassembly</th><th>Original label comment</th><th>Meaning</th></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-SonAni_Leap1"><code>SonAni_Leap1</code></a></td><td>item get</td><td>collecting an item</td></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-SonAni_Leap2"><code>SonAni_Leap2</code></a></td><td>zone clear</td><td>the cut victory jump</td></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-SonAni_Surf"><code>SonAni_Surf</code></a></td><td><code>sukebo</code></td><td><strong>skateboard</strong> (スケボー)</td></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-SonAni_Death"><code>SonAni_Death</code></a></td><td>normal damage</td><td>the hurt pose</td></tr>
+<tr><td><a href="Symbol_Cross-Reference.html#row-SonAni_Shrink"><code>SonAni_Shrink</code></a></td><td>the death animation</td><td>frames 78–82</td></tr></tbody></table></div>
+<p><code>PLAY.TST</code>, October 1990, already lists a one-frame skateboard animation, ID 20, frame 73 (<a href="The_Paper_Trail.html">Appendix M</a>).</p>
+<div class="wiki-gallery"><figure class="gallery-item"><a href="https://files.hiddenpalace.org/c/ca/Sonic_Source_Code_Notes_sonic_leap1.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/c/ca/Sonic_Source_Code_Notes_sonic_leap1.png" alt="Sonic_Source_Code_Notes_sonic_leap1.png" loading="lazy"></a><figcaption>alt=Sonic, item get pose|Leap1 · item get</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/c/c6/Sonic_Source_Code_Notes_sonic_leap2.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/c/c6/Sonic_Source_Code_Notes_sonic_leap2.png" alt="Sonic_Source_Code_Notes_sonic_leap2.png" loading="lazy"></a><figcaption>alt=Sonic, zone clear pose|Leap2 · zone clear</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/3/32/Sonic_Source_Code_Notes_sonic_surf.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/3/32/Sonic_Source_Code_Notes_sonic_surf.png" alt="Sonic_Source_Code_Notes_sonic_surf.png" loading="lazy"></a><figcaption>alt=Sonic, skateboard pose|Surf · sukebo</figcaption></figure></div>
+<p><strong>The three poses, by their original names.</strong> "Surf" is a skateboarding stance. The board itself isn't in the frame. Drawn from the disassembly's <code>Map_Sonic</code> and <code>SonicDynPLC</code> (the original keeps both in the absent data image) over <code>Art_Sonic</code>.</p>
+<p><a href="Mysteries_Solved.html#Case_4:_the_other_guessed_animation_names" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<h3 id="Before_end" class="tainted-heading"><span style="color:#c00000;background:#ffe5e5;">Before <code style="color:#c00000;">end</code></span></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Location</th><th>Kind</th><th>Fragment</th><th>What it is</th><th>Shipped instead</th></tr>
+<tr><td><code>:6</code></td><td>K1</td><td><code>*	.public	play00,playwrt,…</code></td><td>Explicit exports.</td><td><code>globals on</code> (<code>:12</code>)</td></tr>
+<tr><td><code>:14-20</code></td><td>K1</td><td><code>plmaxspd equ $600 *$c00&#32;;$800</code> etc.</td><td>Earlier constant values.</td><td>see the <a href="#Tuning_constants:_old_vs_shipped">tuning table</a></td></tr>
+<tr><td><code>:54-57</code></td><td>K1</td><td><code>*	move.w	#$0080,xposi(a0)</code> / <code>#$00a8,yposi(a0)	*#$00c0</code></td><td>A fixed start position, <code>$80,$A8</code> (earlier <code>$C0</code>), set by Sonic’s init: from before per-level start positions.</td><td>the level loader sets it</td></tr>
+<tr><td><code>:71-72</code></td><td>K1</td><td><code>*	andi.w	#$07ff,yposi(a0)</code> / <code>scra_v_posit</code></td><td>Wrapped Sonic’s Y and the camera Y at <code>$800</code> in <strong>every</strong> level: the early engine wrapped vertically everywhere.</td><td>vertical wrap only in LZ3/SBZ2, in the level and scroll code</td></tr>
+<tr><td><code>:113</code></td><td>K1</td><td><code>*	bra.w	dirsprset</code></td><td>The end of <code>play00move</code> jumped to the debug readout (block D).</td><td><code>rts</code></td></tr>
+<tr><td><code>:120</code></td><td>K1</td><td><code>*	dc.w	jumpcolchk-play00move_tbl</code></td><td>A 5th mode: “jump colition check” as its own routine.</td><td><code>jumpcolchk</code> called from the jump modes</td></tr>
+<tr><td><code>:124-127</code></td><td>K1</td><td><code>*plpower_a equ ramfe+$2f ;1: player power akuarangu</code></td><td>Local copies of the power flags, including the aqualung’s.</td><td>moved to EQU.LIB</td></tr>
+<tr><td><code>:141</code></td><td>K1</td><td><code>*	bra.b	?end</code></td><td>Skip the invincibility countdown: debug infinite invincibility.</td><td>the timer counts down</td></tr>
+<tr><td><code>:233</code></td><td>K1</td><td><code>*	bsr.w	hedcolchk</code></td><td>A head-bump stop while walking.</td><td>not called; <code>hedcolchk</code> stays as a K4 dead routine (<code>Sonic_SquashUnused</code>)</td></tr>
+<tr><td><code>:252</code></td><td>K1</td><td><code>*	bsr.w	rollatackchk</code></td><td>Curl at the top of the jump.</td><td>—</td></tr>
+<tr><td><code>:292</code></td><td>K1</td><td><code>*	bne.w	?jump2</code> → <code>bne.w ?jump4</code></td><td>During <code>falltimer</code>, looking up or down was still allowed.</td><td>the camera re-centres instead</td></tr>
+<tr><td><code>:302</code></td><td>K1</td><td><code>*	move.w	#$60,scra_vline</code></td><td>The camera was forced to the centre every frame: looking up/down was added later.</td><td>gradual re-centring at ±2/4 per frame</td></tr>
+<tr><td><code>:381</code>, <code>:388</code>, <code>:460-471</code>, <code>:499-508</code>, <code>:552</code>, <code>:563</code>, <code>:608</code>, <code>:624</code>, <code>:644-657</code></td><td>K1</td><td><code>*	subi.w	#pladdspd,d0</code> (right-hand comments)</td><td>The original immediate-constant versions.</td><td>register-held <code>plmaxspdwk/pladdspdwk/plretspdwk</code> (d4–d6)</td></tr>
+<tr><td><code>:402-403</code></td><td>K1</td><td><code>*	bsr.w	lmovecol</code> / <code>*	rts</code></td><td>The wall check, called as a subroutine.</td><td>falls through into <code>lmovecol</code></td></tr>
+<tr><td><code>:422</code></td><td>K1</td><td><code>*	move.w	#0,mspeed(a0)</code></td><td>Any wall contact zeroed ground speed.</td><td>zeroed only for side walls (<code>:434</code>, <code>:442</code>)</td></tr>
+<tr><td><span style="color:#c00000;background:#ffe5e5;" title="Audit: real SONIC1/JPN PLAYER.ASM has &#x27;move.w plmaxspdwk,d6&#x27; at line 529 and &#x27;asl.w #1,d6&#x27; at line 530 (:529-530, not :530 alone)."><code style="color:#c00000;">:530</code></span></td><td>K4</td><td><code>move.w plmaxspdwk,d6</code> / <code>asl.w #1,d6</code> in <code>balllmove</code></td><td>Computes a 2× roll top speed in d6, which <code>balllmove</code> never reads.</td><td>the ±<code>$1000</code> xspeed clamp (<code>:588-594</code>)</td></tr>
+<tr><td><code>:556-559</code>, <code>:567-570</code></td><td>K1</td><td><code>*	cmpi.w	#$0fc0,d0</code></td><td>The old roll ground-speed cap, ±<code>$FC0</code>.</td><td>the xspeed clamp, ±<code>$1000</code></td></tr>
+<tr><td><code>:757-758</code></td><td>K1</td><td><code>*	btst.b	#cd_ballj,…</code></td><td>Sonic couldn’t roll during a roll-jump.</td><td>—</td></tr>
+<tr><td><code>:776-789</code></td><td>K2 (A)</td><td><code>bclr.b #cd_ball…</code> / <code>move.b #0,mstno(a0)</code></td><td><strong>Down while rolling = stand up</strong>, if <code>dircol2</code> finds ≥6 px of headroom.</td><td><code>rts</code></td></tr>
+<tr><td><code>:785</code>, <code>:793</code></td><td>K1</td><td><code>move.b #09,sprhs(a0) ;05</code>, <code>#07 … ;05</code></td><td>The width was once 5.</td><td>9 standing, 7 as a ball</td></tr>
+<tr><td><code>:796</code></td><td>K1</td><td><code>move.w #$be,d0 *$a1,d0</code></td><td>The roll sound was <code>$A1</code>: sound IDs were renumbered.</td><td><code>$BE</code> <code>sfx_Roll</code> (<code>$A1</code> is now <code>sfx_Lamppost</code>)</td></tr>
+<tr><td><code>:807-810</code></td><td>K1 (note)</td><td><code>*$02f9~$036d $0074</code> and <code>*$f8c8 $f900 … $0118</code></td><td>A jump-arc measurement for the old <code>pljump</code> <code>$700</code>.</td><td>—</td></tr>
+<tr><td><code>:812-816</code></td><td>K1</td><td><code>*	andi.b	#$10,d0&#32;; b button check</code> / <code>*	bset.b	#cd_jump,…</code></td><td>Debug: B made Sonic airborne (the in-air flag, no velocity).</td><td>B is the debug-mode toggle (<code>:76</code>)</td></tr>
+<tr><td><code>:819</code></td><td>K1</td><td><code>*	andi.b	#$60,d0&#32;; a or c button check</code></td><td>Jump on A or C only: B was reserved at the time.</td><td>A, B or C (<code>#$70</code>)</td></tr>
+<tr><td><code>:853-861</code></td><td>K1</td><td><code>*	bclr.b #cd_ball…</code> / <code>*	bset.b #cd_ballj…</code> / <code>*	move.b #0,mstno(a0)</code></td><td>Jumping from a roll <strong>un-curled</strong> Sonic.</td><td>stays a ball, with <code>cd_ballj</code> set (<code>:878-880</code>)</td></tr>
+<tr><td><code>:864-865</code>, <code>:875-877</code></td><td>K1</td><td><code>*	tst.b	actwk17</code> / <code>*?jump3: move.b #19,mstno(a0)</code></td><td>The victory-pose jump while the act-clear card exists.</td><td>always the ball</td></tr>
+<tr><td><code>:890-891</code>, <code>:897</code></td><td>K1</td><td><code>*	cmpi.w	#-$0400,yspeed(a0)</code></td><td>A fixed jump-release cap, −<code>$400</code>. The underwater variant came later.</td><td>−<code>$400</code>, or −<code>$200</code> underwater (d1)</td></tr>
+<tr><td><code>:910-914</code></td><td>K1</td><td><code>*	andi.b	#$40,d0&#32;; a button check</code> / <code>*	bne.b	keispd2</code></td><td>Debug: holding A skipped slope gravity, and the ball state branched to the roll version.</td><td>separate modes, no A test</td></tr>
+<tr><td><code>:915-918</code></td><td>(style)</td><td>double-tab-indented <code>addi.b #$60,d0 / cmpi.b #$c0,d0</code></td><td><em>(inference)</em> The extra indent marks late insertions: here, the steep-angle guard.</td><td>—</td></tr>
+<tr><td><code>:921</code></td><td>K1</td><td><code>muls #$0020,d0 *#$002a,d0&#32;;$0038</code></td><td>The slope-factor history.</td><td><code>$20</code></td></tr>
+<tr><td><code>:929-930</code>, <code>:937-938</code></td><td>K1</td><td><code>*	bcs.b	?jump2</code> / <code>*	bset.b	#cd_jump,…</code></td><td>Set airborne depending on the carry from the slope addition. The intent is unclear (possibly launching off at overflow).</td><td>—</td></tr>
+<tr><td><code>:932-933</code>, <code>:940-941</code></td><td>K1</td><td><code>*	lea	actwk0a+actwide*$04,a1</code> / <code>*	bsr.w	sprnumset</code></td><td>A hex display of the slope speed, for the debug HUD.</td><td>—</td></tr>
+<tr><td><code>:952-953</code></td><td>K1</td><td><code>muls #$0050,d0 * muls $0020,d0</code> / <code>asr.l #8 * asr.l #7</code></td><td>The old roll slope factor, <code>$20>>7</code> (= <code>$40>>8</code>): rolling down slopes got 25% stronger.</td><td><code>$50>>8</code></td></tr>
+<tr><td><code>:974</code></td><td>K4?</td><td><code>nop</code> at the top of <code>fallchk</code></td><td>A 2-byte placeholder for a removed instruction, unknown.</td><td>the disassembly keeps it</td></tr>
+<tr><td><code>:983-988</code></td><td>K1</td><td><code>*	addi.b	#$40-1,d0</code> / <code>*	cmpi.w	#$000,d0</code></td><td>The old slip criterion: an angle band + yspeed ≥ 0.</td><td>an angle ±<code>$20</code> band + speed &lt; <code>$280</code></td></tr>
+<tr><td><code>:995</code>, <code>:1271</code></td><td>K1 / note</td><td><code>*3/12 naka</code>; <code>*	move.w	#0,falltimer(a0)	*3/12 naka</code></td><td>Naka’s 12 March change: landing no longer clears <code>falltimer</code>.</td><td>—</td></tr>
+<tr><td><code>:1026-1043</code></td><td>K2 (B)</td><td><code>rollatackchk:</code></td><td>The apex curl, with its own commented <code>*	move.w	#$a1,d0</code> (roll sound <code>$A1</code>).</td><td>—</td></tr>
+<tr><td><code>:1051-1055</code>, <code>:1079</code></td><td>K4</td><td><code>move.b d0,debugwork</code> …</td><td>Stores the atan angle and its quadrant for a debug display. Never read; the original name says “debug work”.</td><td>the disassembly’s <code>v_unused3..6</code> (known)</td></tr>
+<tr><td><code>:1056-1057</code></td><td>K1</td><td><code>*	cmpi.b	#$00,d0</code></td><td>A redundant down test.</td><td>fall-through</td></tr>
+<tr><td><code>:1128-1129</code>, <code>:1210-1211</code></td><td>K1</td><td><code>*	move.b	d3,direc(a0)</code> / <code>*	bclr.b	#cd_walk,cddat(a0)</code></td><td>An air hit on a side wall <strong>landed Sonic on the wall</strong>.</td><td>xspeed = 0, mspeed = yspeed, stays airborne</td></tr>
+<tr><td><code>:1141-1146</code>, <code>:1223-1228</code></td><td>K1</td><td><code>*	btst.b	#cd_ball,…</code> / <code>*	neg.w	mspeed(a0)</code></td><td>A <strong>rolling</strong> Sonic hitting a ceiling landed on it.</td><td>ceiling landing depends on the ceiling angle only (<code>jumpcol_u</code>)</td></tr>
+<tr><td><code>:1155-1160</code>, <code>:1237-1242</code></td><td>K1</td><td><code>*	cmpi.w	#jumpdotmax,d1</code></td><td>Ignore floors more than 8 px deep when falling past a wall.</td><td>no depth limit</td></tr>
+<tr><td><code>:1254-1258</code></td><td>K4+K1</td><td><code>nop nop nop</code> / <code>*	move.w	#0,xspeed(a0)</code> / <code>*	asr.w	xspeed(a0)</code></td><td>Landing from a roll-jump stopped or halved X speed.</td><td>3 <code>nop</code>s (the disassembly’s “Unknown removed code”)</td></tr>
+<tr><td><code>:1277-1488</code></td><td>K2 ©</td><td><code>bsr.w dircol</code> … <code>bsr.w nomove</code> … <code>bsr.w sqr</code> … <code>jumpcolchk2: *ball</code></td><td>The generic old air-collision resolver, with a ball bounce.</td><td><code>jumpcolchk</code> quadrant tests + <code>jumpcolsub</code></td></tr>
+<tr><td><code>:1489-1521</code></td><td>K2 (D)</td><td><code>dirsprset:</code> / <code>sprnumset:</code></td><td>An on-screen debug readout: <code>xposi</code>, <code>yposi</code>, <code>mspeed</code> as 4 hex digits in the <code>patno</code> of 12 objects at <code>actwk10</code>.</td><td>—</td></tr>
+<tr><td><code>:1522-1571</code></td><td>K2 (E)</td><td><code>lea actwk0a+actwide*$00,a1</code> … <code>numshift:</code></td><td>A physics-tuning readout with a scrolling history.</td><td>—</td></tr>
+<tr><td><code>:1594</code></td><td>K1</td><td><code>*	bsr.w	jumpcol_d</code></td><td>The hurt routine used only the floor check.</td><td>the full <code>jumpcolchk</code></td></tr>
+<tr><td><code>:1608-1612</code>, <code>:1616</code></td><td>K1+K4</td><td><code>*	tst.w	dietimer(a0)</code> … / orphan <code>?jump3:</code></td><td>Death waited on <code>dietimer</code> before falling. <code>?jump3</code> is now an unreferenced label.</td><td>immediate</td></tr>
+<tr><td><code>:1625</code></td><td>K4</td><td><code>move.w #-$38,yspeed(a0)</code></td><td>A dead store: a velocity that the next routine (<code>play00erase</code>) never applies.</td><td>the disassembly’s <code>Sonic_Death</code>/GameOver (<code>:1479</code>), no comment</td></tr>
+<tr><td><code>:1654-1668</code></td><td>K1</td><td><code>*	andi.b	#$40,d0&#32;; a button check</code> / <code>*	move.w	yposi_m(a0),yposi(a0)</code> / <code>*	move.b	#advamd,gmmode</code></td><td>After death: A → title screen (<code>advamd</code> = 4), B/C → <strong>revive</strong>. A debug continue.</td><td>game over / level restart</td></tr>
+<tr><td><code>:1679-1691</code></td><td>K1 (table)</td><td><code>*		vs hs hs2</code> / <code>*	dc.b	18,09,10 *00 nomal</code> … <code>*	dc.b	14,07,10 *ball</code></td><td>Per-animation collision sizes: standing height was 18, not 19.</td><td>fixed 19×9 / 14×7</td></tr>
+<tr><td><code>:1726</code>, <code>:1731</code></td><td>K1</td><td><code>cmpi.b #$2c,d2 *$10</code>, <code>#$e0,d2 *$f0</code></td><td>Old loop-side thresholds within the chunk (<code>$10</code>/<code>$F0</code>).</td><td><code>$2C</code>/<code>$E0</code></td></tr>
+<tr><td><code>:1752-1814</code></td><td>K2 (F)</td><td><code>cmpi.b #1,stageno</code> … <code>move.b #71,(a1,d0.w) *$29,(a1,d0.w)</code></td><td>The old <code>loopchk</code>: <strong>rewrote the layout byte</strong> in <code>mapwka</code>. Loops were hard-coded chunk numbers.</td><td>the <code>af_loop</code> flag + <code>loopmapno/loopmapno2/ballmapno/ballmapno2</code>, stages 0 and 3</td></tr>
+<tr><td><code>:1981</code></td><td>(note)</td><td><code>*1312551355152213551355135513551655135513666135551655513555135555  by M.Yumie</code></td><td>Not code, meaning unknown: a digit string signed “M.Yumie” above the animation table.</td><td>—</td></tr>
+<tr><td><code>:2086-2087</code></td><td>K1</td><td><code>*	dc.b	64-1</code> / <code>*	dc.b	74,-1</code></td><td>The old breathing animation: one frame, 74.</td><td>86,86,10,11</td></tr>
+<tr><td><code>:2123-2128</code></td><td>K1</td><td><code>*	dc.b	01,02,03,…,82,-1</code></td><td>A frame-viewer animation that steps through all 82 frames: debug.</td><td>—</td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt><code>:381</code> … <code>:644-657</code></dt><dd>The refactor to register-held speeds is what made the speed shoes and the underwater halving possible. It also gives the roll values: acceleration <code>pladdspd/2</code>, braking <code>plretspd/4</code>.</dd><dt><code>:530</code></dt><dd>The disassembly has the same two lines in <code>Sonic_RollSpeed</code> (<code>:596-597</code>), with no comment. The roll speed cap was removed and replaced by the ±<code>$1000</code> xspeed clamp.</dd><dt><code>:807-810</code></dt><dd>The Y range is <code>$2F9</code>–<code>$36D</code>, a height of <code>$74</code> (116 px). The y-speed trace starts at −<code>$738</code> and rises by <code>$38</code> (gravity) per frame.</dd><dd>For the old <code>pljump</code> of <code>$700</code>, v²/2g = 112 px: consistent.</dd><dt><code>:864-865</code>, <code>:875-877</code></dt><dd>The surviving <code>move.b #19,sprvs / #09,sprhs</code> (<code>:862-863</code>) is the leftover the disassembly notes.</dd><dt><code>:910-914</code></dt><dd>The A-button test itself is <code>:910-912</code>.</dd><dt><code>:915-918</code></dt><dd>The same double-tab indent is in <code>keispd2</code> (<code>:945-948</code>) and in the old <code>loopchk</code> (<code>:1778-1792</code>).</dd><dt><code>:1128-1129</code>, <code>:1210-1211</code></dt><dd><code>cd_walk</code> = <code>cd_jump</code>, bit 1. Cleared means grounded.</dd><dt><code>:1277-1488</code></dt><dd>Push out (<code>nomove</code>), speed magnitude via <code>sqr</code>, angle via <code>atan</code>. Non-ball: land and keep the speed, or stop dead if hitting within ±8 of the normal.</dd><dd>Ball (<code>jumpcolchk2</code>): split into tangential and normal parts; the normal part is halved and flipped (a bounce).</dd><dd>It contains <code>xmove.w</code> (<code>:1343</code>), a typo that wouldn’t assemble, so this text wasn’t assembled after that edit. Also <code>*	bsr.w	fcolj</code> (<code>:1485</code>).</dd><dt><code>:1522-1571</code></dt><dd>Reads out <code>mspeed</code>, <code>xspeed</code>, <code>yspeed</code>, <code>xposi</code>, <code>yposi</code>, <code>cddat</code>, the angle <code>direc>>3</code> and the motion angle (atan).</dd><dd><code>numshift</code> scrolls 24 digit objects down by 8 each frame, giving a running history, like an oscilloscope.</dd><dt><code>:1625</code></dt><dd>A leftover of the post-<code>end</code> <code>play00erase</code>, which called <code>speedset</code>.</dd><dt><code>:1654-1668</code></dt><dd>The revive puts Sonic back at the death height, with 2 s of invulnerability.</dd><dt><code>:1679-1691</code></dt><dd>Headed “コリジョンチェンジ / テーブル”, collision change / table. Height 18, width 9, third size 10 (walk: 18).</dd><dt><code>:1752-1814</code></dt><dd>On stages 0 and 1, it swapped the layout byte between chunks 71 and 79 (earlier <code>$29</code>/<code>$51</code>), depending on side and angle. The <code>loopflag</code> lines inside are commented out again.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>He used to curl up at the top of the jump</strong></p>
+<div class="mw-collapsible-content">
+<p>In the shipped game, pressing jump turns Sonic into a ball straight away (<a href="Symbol_Cross-Reference.html#row-Sonic_Jump"><code>Sonic_Jump</code></a>). The original once worked differently. <a href="Symbol_Cross-Reference.html#row-play00jump"><code>play00jump</code></a> called a routine named <code>rollatackchk</code> (<code>*	bsr.w	rollatackchk</code>, <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:252</code></a>), now inside a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block at <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1025-1043</code></a>:</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> PLAYER.ASM:1025</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><code>ジャンプ時の回転アタックチェック</code>: “rolling-attack check during a jump”.</td></tr></tbody></table>
+<p>Sonic took off upright, and <strong>curled into the spin attack only near the apex</strong>, once his rising speed had decayed past <code>-$400</code>. Two more clues back this up. The old animation table after <code>end</code> has a <code>;stand jump</code> animation (frames 08,10,10,10,10). And jumping <em>out of</em> a roll used to <strong>un-curl</strong> him: the commented-out block at <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:853-861</code></a> cleared <a href="EQU_LIB_and_MACRO_LIB.html#row-cd_ball" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">cd_ball</code></span></a>, set the roll-jump flag, restored standing size and set animation 0.</p>
+<p><a href="Cut_Gameplay.html#He_used_to_curl_up_at_the_top_of_the_jump">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p><code>:252</code>, <code>:853-861</code> and block B.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The ball bounce, and the “Warp” animations</strong></p>
+<div class="mw-collapsible-content">
+<p>The biggest cut physics in the player is a <code>comment \</code> block, <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1277-1488</code></a>, with an older draft after <code>end</code> (<code>:2183-2214</code>). It resolved air collisions by <strong>reflecting the velocity vector</strong>: take the surface angle (<a href="Symbol_Cross-Reference.html#row-atan"><code>atan</code></a>), the speed’s magnitude (<code>sqr</code>), and recompose. The ball version, <code>jumpcolchk2</code> (labelled <code>*ball</code>), halves the normal component (<code>asr.l #1,d0</code>, <code>:1415</code>), giving a bounce with a <strong>restitution of ½</strong>. An even earlier stage was a perfectly elastic mirror bounce.</p>
+<p>The symbol file proves the block was really switched off. <a href="Symbol_Cross-Reference.html#row-Sonic_ResetOnFloor"><code>jumpcolsub</code></a> (<code>$13E74</code>) is followed directly by <a href="Symbol_Cross-Reference.html#row-play00damage"><code>play00damage</code></a> (<code>$13EC6</code>), and <code>jumpcolchk2</code> doesn’t appear in <code>AC.EVT</code> at all.</p>
+<p>What survived are, by their names, its animations. The shipped table still has four entries, <a href="Symbol_Cross-Reference.html#row-plchg09"><code>plchg09</code></a>–<a href="Symbol_Cross-Reference.html#row-plchg12"><code>plchg12</code></a>, labelled <code>回転バウンド</code> (“rolling bounce”) at 0°, 45°, 90° and 135° (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:2032-2047</code></a>). The disassembly, with no other clue, calls them <strong><a href="Symbol_Cross-Reference.html#row-plchg09"><code>SonAni_Warp1</code></a>–<code>Warp4</code></strong>. <code>PLAY.TST</code>, the animation spec of October 1990, lists the same “spin bounce” pattern with one frame per angle, IDs 9–12 (<a href="The_Paper_Trail.html">Appendix M</a>).</p>
+<p><a href="Cut_Gameplay.html#The_ball_bounce%2C_and_the_%E2%80%9CWarp%E2%80%9D_animations">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Down while rolling used to stand him up</strong></p>
+<div class="mw-collapsible-content">
+<p>A <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block in <a href="Symbol_Cross-Reference.html#row-ballset"><code>ballset</code></a> (<a href="Symbol_Cross-Reference.html#row-ballset"><code>Sonic_ChkRoll</code></a>, <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:776-789</code></a>) let Sonic <strong>un-roll by pressing down</strong>: it probed the ceiling (<a href="Symbol_Cross-Reference.html#row-dircol2"><code>dircol2</code></a> with the angle flipped by <code>$80</code>), and if there were at least 6 pixels of headroom it cleared the ball flag and restored his standing size. The shipped routine is a plain <code>rts</code>.</p>
+<p><a href="Cut_Gameplay.html#Down_while_rolling_used_to_stand_him_up">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The head-bump that the disassembly calls a squash</strong></p>
+<div class="mw-collapsible-content">
+<p>The disassembly has an uncalled routine it names <strong><a href="Symbol_Cross-Reference.html#row-Sonic_SquashUnused"><code>Sonic_SquashUnused</code></a></strong>. Its real name is <a href="Symbol_Cross-Reference.html#row-Sonic_SquashUnused"><code>hedcolchk</code></a>, and its header (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:692</code></a>) says what it was for:</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> PLAYER.ASM:692</th></tr>
+<tr><td style="padding:0 1.2em .4em;"><code>プレイヤーの頭がつっかえるかどうかのチェック</code>: “check whether the player’s head is blocked”.</td></tr></tbody></table>
+<p>It was called from <a href="Symbol_Cross-Reference.html#row-play00walk"><code>play00walk</code></a> until the call was commented out (<code>*	bsr.w	hedcolchk</code>, <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:233</code></a>). On a hit it stops Sonic dead and sets animation 11, which in the shipped table is the 90° “rolling bounce” (<code>plchg11 ;ball baund</code>). The old animation table after <code>end</code> has a <code>;hed col stop</code> pose, but as ID 16 (<code>:2430</code>), not 11. The routine itself is still assembled, which is why the disassembly found it.</p>
+<p><a href="Cut_Gameplay.html#The_head-bump_that_the_disassembly_calls_a_squash">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The victory jump</strong></p>
+<div class="mw-collapsible-content">
+<p><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:864-877</code></a> once checked object slot <code>actwk17</code>, which holds <a href="Object_IDs.html#row-stclear_act" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">stclear_act</code></span></a>, the act-clear card (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:1437</code></a>, <a href="Module_Map.html#row-GOLE.ASM"><code>GOLE.ASM:128</code></a>). Jumping while that card was up played animation 19, <code>;zone clear</code> (the disassembly’s <a href="Symbol_Cross-Reference.html#row-SonAni_Leap2"><code>SonAni_Leap2</code></a>), instead of curling into a ball.</p>
+<p>The test is commented out, but the line in front of it isn’t: <code>move.b #19,sprvs(a0)</code> sets the standing hitbox height before every jump. That’s the line the disassembly annotates “a leftover from the victory animation in prototypes” (<code>_incObj/01 Sonic.asm:974</code>). The source shows exactly what it was left over from.</p>
+<p><a href="Cut_Gameplay.html#The_victory_jump">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>A two-stage death, and a debug revive</strong></p>
+<div class="mw-collapsible-content">
+<p>The death sequence was longer once (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1608-1612</code></a>, <code>:1654-1668</code>, and post-<code>end</code> <code>:2463-2507</code>). Sonic hopped, fell, and <strong>hopped again</strong> when he dropped back to the height he died at, saved in a field called <code>yposi_m</code> (offset <code>$38</code>). Then the game waited for a button: <strong>A</strong> went back to the title screen, and <strong>B or C revived him</strong> with two seconds of invulnerability.</p>
+<p>The second hop had its own animation. The post-<code>end</code> <a href="Symbol_Cross-Reference.html#row-play00die"><code>play00die</code></a> sets animation 25, labelled <code>死にパターン</code> (“death pattern”) in the live table: frames 78–82, then frame 0, which draws nothing. Those are the five frames the disassembly calls <code>Shrink1</code>–<code>Shrink5</code>. So Sonic didn’t fall off the screen. He shrank away in mid-air. The old table’s <code>;die</code> runs the death pose and all five as one animation (<code>:2434-2436</code>).</p>
+<p><a href="Cut_Gameplay.html#A_two-stage_death%2C_and_a_debug_revive">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The old loops rewrote the level</strong></p>
+<div class="mw-collapsible-content">
+<p>How does Sonic run round a GHZ loop? In the shipped game, a render flag (<a href="EQU_LIB_and_MACRO_LIB.html#row-af_loop" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">af_loop</code></span></a>) and per-zone <a href="The_RAM_Map.html#row-loopmapno"><code>loopmapno</code></a> variables pick between two chunks. The first version was blunter. The old <a href="Symbol_Cross-Reference.html#row-loopchk"><code>loopchk</code></a> (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1752-1814</code></a>, in a <a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a> block) <strong>rewrote the level layout in RAM</strong>, swapping chunk IDs 71 and 79 directly in <a href="The_RAM_Map.html#row-mapwka"><code>mapwka</code></a> as Sonic passed. Trailing comments keep the even older pair, <code>$29</code> and <code>$51</code>. It ran in stages 0 and 1; the shipped mechanism covers stages 0 and 3 (GHZ and SLZ). <a href="Module_Map.html#row-FCOL.ASM"><code>FCOL.ASM</code></a> keeps a third generation of the same idea, a single hard-coded loop pair <code>$35</code>/<code>$36</code> (<a href="Foot_Collision.html">Chapter 17</a>).</p>
+<p><a href="Cut_Gameplay.html#The_old_loops_rewrote_the_level">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>Case 1: three nop s in Sonic_ResetOnFloor</strong></p>
+<div class="mw-collapsible-content">
+<p><strong>The disassembly:</strong> three <code>nop</code>s, commented “Unknown removed code”.</p>
+<p><strong>The original</strong> (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1254-1258</code></a>):</p>
+<pre>	btst.b	#cd_ballj,cddat(a0)
+	beq.b	?jump0
+	nop
+	nop
+	nop
+*	move.w	#0,xspeed(a0)
+*	asr.w	xspeed(a0)
+?jump0:</pre>
+<p><a href="Mysteries_Solved.html#Case_1:_three_nops_in_Sonic_ResetOnFloor" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>Case 6: v_unused3 – v_unused6</strong></p>
+<div class="mw-collapsible-content">
+<p><strong>The original:</strong> <a href="The_RAM_Map.html#row-debugwork"><code>debugwork</code></a>, a long that the jump-collision code filled with debug values (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1051-1079</code></a>), so the on-screen readouts could show them. <a href="Module_Map.html#row-SCORE.ASM"><code>SCORE.ASM:307-320</code></a> has a commented-out debug HUD source that reads it.</p>
+<p><a href="Mysteries_Solved.html#Case_6:_v_unused3%E2%80%93v_unused6" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>Debug and test hooks</strong></p>
+<div class="mw-collapsible-content">
+<p>The tree is full of switches the developers flipped while they worked. All of these are commented out or after an <code>end</code>:</p>
+<ul><li><strong>Pad 2 moves the LZ water level</strong>: Left and Right on controller 2 lower and raise it (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:401-412</code></a>).</li><li><strong>Ten seconds of invulnerability</strong> after a hit, marked <code>;*** no dummy ***</code> (<a href="Module_Map.html#row-COLI.ASM"><code>COLI.ASM:269</code></a>). It shipped as two.</li><li><strong>Infinite invincibility</strong> (<code>*	bra.b	?end</code> skipping the countdown, <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:141</code></a>), and a <strong>shield at level start</strong> (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:160</code></a>, <code>*	move.b	#baria_act,actwk06</code>).</li><li><strong>Hold A to switch off slope physics</strong> (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:910</code></a>).</li><li><strong>Revive after death</strong>: B or C revives Sonic, A goes back to the title (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1654-1668</code></a>).</li><li><strong>Special-stage rotation on A/B, stopped by Start</strong> (<a href="Module_Map.html#row-SPACT.ASM"><code>SPACT.ASM:130-144</code></a>).</li><li><strong>A pause-mode background stepper</strong>: while paused, Up/Down moves a background layer by one pixel and advances a single frame (<a href="Module_Map.html#row-IO.ASM"><code>IO.ASM:267-282</code></a>).</li><li><strong>On-screen hex readouts</strong> of X, Y, speeds, angle and status, built from <code>act04</code> digit sprites, including a scrolling history (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1489-1571</code></a>, <a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:1173-1265</code></a>, <code>:1395-1426</code>).</li><li><strong>Alternative debug-HUD sources</strong> for <code>HudDebug</code>: Sonic’s speeds, the BG scroll, the boundaries and the free <a href="The_RAM_Map.html#row-debugwork"><code>debugwork</code></a> long (<a href="Module_Map.html#row-SCORE.ASM"><code>SCORE.ASM:307-320</code></a>).</li><li><strong>A frame viewer</strong>: an animation that steps through all 82 of Sonic’s frames, listed <code>01</code> to <code>82</code> (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:2123-2128</code></a>). <a href="Symbol_Cross-Reference.html#row-play02"><code>play02</code></a> (Obj10) is a free-moving pose tool on top (<a href="Never_Linked.html#PHOTO.ASM:_a_photo_studio_in_a_game_mode">Chapter 11</a>).</li><li><strong>Object-capacity tests</strong> that fill 40–80 slots with <code>act06</code> in grids and rings (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:1266-1330</code></a>), and the CPU-load meter (<a href="Mysteries_Solved.html" class="tainted-link"><span style="color:#c00000;">Chapter 14</span></a>).</li><li><strong>Exception test cases</strong> that trigger every 68000 exception, after <code>MDICE.ASM</code>’s <code>end</code> (<code>:274-293</code>).</li><li><strong>One still assembled</strong>: <a href="Module_Map.html#row-GOLE.ASM"><code>GOLE.ASM:126</code></a> clears invincibility at the goal with <code>clr.b plpower_m ************TEST</code>, and the tag shipped with it.</li></ul>
+<p><a href="Fossils.html#Debug_and_test_hooks">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 9: Signed, Dated, and Slightly Sleep-Deprived</strong><br><strong>Signed and dated</strong></p>
+<div class="mw-collapsible-content">
+<p>Most of the tree’s dates are file timestamps (see <a href="The_Calendar.html">Chapter 7</a>). A handful were typed into the source by hand, and those are the good ones.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Where</th><th>Text</th><th>Meaning</th></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:995</code></a></td><td><code>clr.w mspeed(a0)  *3/12 naka</code></td><td>Yuji Naka, 12 March 1991: slipping off a steep slope now zeroes ground speed</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1271</code></a></td><td><code>*	move.w	#0,falltimer(a0)	*3/12 naka</code></td><td>the same day: landing no longer clears the slope-slip control lock</td></tr>
+<tr><td><a href="Module_Map.html#row-RIDECHK.ASM"><code>RIDECHK.ASM:238</code></a></td><td><code>*	addq.w	#4,d1		*4/18 naka</code></td><td>18 April 1991: the platform ride-on width is no longer padded by 4 px</td></tr>
+<tr><td><a href="Module_Map.html#row-DIRCOL.ASM"><code>DIRCOL.ASM:174</code></a></td><td><code>*n4/28	move.w	d0,d1</code></td><td>“n”, 28 April: the floor check now returns <em>both</em> sensor distances (below)</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:345-462</code></a></td><td>seven lines ending <code>;5/1 wed</code></td><td>1 May 1991, a Wednesday: the <a href="The_RAM_Map.html#row-zone_flag"><code>zone_flag</code></a> advance moved from the fly-away state to the give-up state, and Eggman’s platform collision turns off once he’s airborne</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:165</code></a></td><td><code>*91/05/15 y.naka</code></td><td>15 May 1991: the drowning-bubble wobble table doubled and its stray <code>$04</code> fixed. This is the REV01 change the disassembly gates on <code>Revision=0</code></td></tr>
+<tr><td><code>ZONE5ACT.LIB:1805</code></td><td><code>;dai2_3	９１／５／１４　中</code></td><td>14 May 1991, signed 中, presumably <em>Naka</em>. It heads the SYZ3 floating block at <code>$1F38,$0549</code> (object <code>$56</code>, subtype <code>$37</code>), which is in the disassembly’s REV01 <code>objpos/syz3 (JP1).bin</code> and absent from REV00’s. A dated REV01 layout fix. Its <code>dc.b</code> line (<code>:1807</code>) and its sibling <code>dai2_3</code> entry at <code>:1762</code> are the only space-indented lines in all six ACT files: a different editor, or a different person</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1981</code></a>, <code>:2357</code></td><td><code>*1312551355152213551355135513551655135513666135551655513555135555  by M.Yumie</code></td><td>a 64-digit string signed “M.Yumie”, above the animation table (and repeated in the old table after <code>end</code>). Not code. Meaning unknown</td></tr>
+<tr><td><a href="Module_Map.html#row-STAFF.ASM"><code>STAFF.ASM:61-323</code></a></td><td>mapping labels <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code></td><td>the credits’ staff pseudonyms, used as cell names in the sprite tool</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:7-8</code></a>, <code>:511-512</code></td><td><code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code> / <code>EEEEEE</code></td><td>“To get to the ending, search for this (six E’s)”: a grep bookmark on the <code>move.b #endingmd,gmmode</code> line</td></tr></tbody></table></div>
+<p><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#Signed_and_dated">Go to Chapter 9: Signed, Dated, and Slightly Sleep-Deprived →</a></p>
+</div>
+</div>
+<p>The 3/12 notes and the “M.Yumie” string.</p>
+<h3 id="After_end">After <code>end</code></h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Location</th><th>Kind</th><th>Fragment</th><th>What it is</th></tr>
+<tr><td><code>:2179</code></td><td>K3</td><td><code>end</code></td><td>A second <code>end</code>, inside block G.</td></tr>
+<tr><td><code>:2181</code></td><td>K3</td><td><code>include	c</code></td><td>Includes a file named <code>c</code>, which isn’t in the tree.</td></tr>
+<tr><td><code>:2183-2214</code></td><td>K3</td><td><code>*	.extern	nomove</code> … <code>add.b d3,d3</code> … <code>bsr.w sqr</code></td><td><strong>Mirror reflection</strong>: new direction = 2·(surface+<code>$40</code>) − incoming angle, magnitude kept. A perfectly elastic bounce.</td></tr>
+<tr><td><code>:2216-2353</code></td><td>K3+K2</td><td><code>playpatchg:</code> … <code>spdpattbl:</code> … <code>patchgmain:</code></td><td>The old animation selector.</td></tr>
+<tr><td><code>:2358-2436</code></td><td>K3</td><td><code>plchg00 ;stop</code> … <code>plchg17 ;die</code></td><td>The old 18-entry animation table.</td></tr>
+<tr><td><code>:2444-2460</code></td><td>K3</td><td><code>plspdtbl:</code> <code>dc.w $000,$100,$200,$280,$2c0,…,$400</code> / <code>plspdtblb:</code> <code>… $7f8,$800</code></td><td>Speed-ramp tables.</td></tr>
+<tr><td><code>:2463-2480</code></td><td>K3</td><td><code>play00die:</code> … (below)</td><td>The old death: a second hop when Sonic fell back to the height he was hit at.</td></tr>
+<tr><td><code>:2482-2507</code></td><td>K3</td><td><code>play00erase:</code> … (below)</td><td>After the timer: a slow drift with <code>speedset</code>. A → title; other buttons → revive (back to routine 2).</td></tr></tbody></table></div>
+<pre>; :2463-2480
+play00die:
+	…
+	cmp.w	yposi_m(a0),d0
+	…
+	move.b	#25,mstno(a0)
+	move.w	#-$800,yspeed(a0)
+	move.w	#$a6,d0
+
+; :2482-2507
+play00erase:
+	…
+	move.w	#-$38,yspeed(a0)
+	andi.b	#$40,d0&#32;; a button check
+	subq.b	#word*3,r_no0(a0)
+	move.b	#advamd,gmmode</pre>
+<dl class="wiki-dl"><dt><code>:2183-2214</code></dt><dd>An earlier stage of block C’s ball bounce. The bounce code proper is <code>:2188-2214</code>.</dd><dt><code>:2216-2353</code></dt><dd><code>spdpattbl</code> has 64 entries: <code>mspeed>>8</code> → animation 2 below <code>$700</code>, 3 above.</dd><dd>An angle offset in d1 (0/2/4/6) picks the per-angle animations, and 10 is added for a ball (the <code>*test pro</code> lines). Facing flips go through <code>actflg</code>.</dd><dt><code>:2444-2460</code></dt><dd>32 words rising to <code>$400</code> (plus a variant with the odd values <code>$100,$100,$080</code>), and 48 words rising to <code>$800</code>.</dd><dd><em>(inference)</em> Acceleration by table lookup, with a top speed of <code>$400</code> (later <code>$800</code>), before the constant <code>pladdspd</code>.</dd><dt><code>:2463-2480</code></dt><dd>Hit height <code>yposi_m</code> → animation 25 (<code>Shrink</code>), a second hop at −<code>$800</code>, sound <code>$A6</code> (now <code>sfx_HitSpikes</code>), <code>dietimer</code> 30.</dd><dd>The shipped death is one hop at −<code>$700</code> (<code>COLI.ASM:292</code>). This explains the <code>yposi_m</code> dead store in <code>KillSonic</code>.</dd><dt><code>:2482-2507</code></dt><dd>The source of the shipped dead <code>-$38</code> store.</dd></dl>
+<p>The old table at <code>:2358-2436</code>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Entry</th><th>Frames</th><th>Note</th></tr>
+<tr><td>stop</td><td></td><td></td></tr>
+<tr><td><strong>slow</strong></td><td>02,03,04,05,00,01</td><td></td></tr>
+<tr><td>normal/fast × 0°/45°/90°/135°</td><td></td><td>8 animations</td></tr>
+<tr><td><strong>ball stop</strong></td><td>57</td><td>later the duck frame</td></tr>
+<tr><td>ball slow/normal/fast</td><td></td><td></td></tr>
+<tr><td><strong><code>;stand jump</code></strong> (<code>:2422</code>)</td><td>08,10,10,10,10</td><td>then back to stop: the upright jump</td></tr>
+<tr><td><strong><code>;move stop</code></strong></td><td>55,56 ×4</td><td>the skid, then a change to animation 0: it ended by itself</td></tr>
+<tr><td><strong><code>;hed col stop</code></strong> (<code>:2430</code>)</td><td>05</td><td>the look-up frame: the head-bump stop</td></tr>
+<tr><td><code>;die</code></td><td>77–82</td><td></td></tr></tbody></table></div>
+<p>Between <code>plchg10</code> and <code>plchg11</code> sits an unreachable frame-viewer list (<code>:2405-2410</code>). There are no look-up or duck animations yet.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Animations by slope</strong></p>
+<div class="mw-collapsible-content">
+<p>After <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM</code></a>’s first <code>end</code> is an <strong>entire older animation engine</strong> (<code>:2216-2437</code>): separate walk and run animations for every 45° of slope, a “slow” walk, a skid that loops four times and then returns to standing, a <code>spdpattbl</code> speed-to-animation table, and acceleration lookup tables <code>plspdtbl</code> and <code>plspdtblb</code> that ramp speed up to <code>$400</code> and <code>$800</code> (<code>:2444-2460</code>). <code>PLAY.TST</code> (October 1990) describes exactly this design, with a frame set per slope quadrant.</p>
+<p><a href="Cut_Gameplay.html#Animations_by_slope">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>A two-stage death, and a debug revive</strong></p>
+<div class="mw-collapsible-content">
+<p>The death sequence was longer once (<a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1608-1612</code></a>, <code>:1654-1668</code>, and post-<code>end</code> <code>:2463-2507</code>). Sonic hopped, fell, and <strong>hopped again</strong> when he dropped back to the height he died at, saved in a field called <code>yposi_m</code> (offset <code>$38</code>). Then the game waited for a button: <strong>A</strong> went back to the title screen, and <strong>B or C revived him</strong> with two seconds of invulnerability.</p>
+<p>The second hop had its own animation. The post-<code>end</code> <a href="Symbol_Cross-Reference.html#row-play00die"><code>play00die</code></a> sets animation 25, labelled <code>死にパターン</code> (“death pattern”) in the live table: frames 78–82, then frame 0, which draws nothing. Those are the five frames the disassembly calls <code>Shrink1</code>–<code>Shrink5</code>. So Sonic didn’t fall off the screen. He shrank away in mid-air. The old table’s <code>;die</code> runs the death pose and all five as one animation (<code>:2434-2436</code>).</p>
+<p><a href="Cut_Gameplay.html#A_two-stage_death%2C_and_a_debug_revive">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>The two dead stores, <code>objoff_38</code> and <code>-$38</code>.</p>
+<h2 id="PLAYSUB.ASM">PLAYSUB.ASM</h2>
+<p>Disassembly objects 0A (Drowning Countdown), 38 (Shield/Invincibility), 4A (SS Entry) and 08 (Water Splash).</p>
+<h3 id="Field_and_object_names">Field and object names</h3>
+<p>The fields, <code>:10-22</code>, <code>:430</code> and <code>:514</code>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Offset</th><th>Disassembly</th><th>Note</th></tr>
+<tr><td><code>pldietimer</code></td><td><code>$2C</code></td><td><code>objoff_2C</code></td><td>the drown-death timer</td></tr>
+<tr><td><code>plawacoliflag</code></td><td><code>$2E</code></td><td>—</td><td>K4: defined, never used</td></tr>
+<tr><td><code>xposi_m</code></td><td><code>$30</code></td><td><code>drown_origX</code></td><td></td></tr>
+<tr><td><code>plawacounter</code></td><td><code>$32</code> (+1 = reload)</td><td><code>objoff_32/33</code></td><td>the number-bubble interval counter</td></tr>
+<tr><td><code>plawacounter2</code></td><td><code>$34</code></td><td><code>objoff_34</code></td><td>bubbles left in this burst</td></tr>
+<tr><td><code>plawaflag</code></td><td><code>$36</code></td><td><code>objoff_36</code></td><td>burst flags (bit 7 = number due, bit 6 = number spawned)</td></tr>
+<tr><td><code>plawatimer</code></td><td><code>$38</code></td><td><code>drown_time</code></td><td></td></tr>
+<tr><td><code>plawatimer2</code></td><td><code>$3A</code></td><td><code>objoff_3A</code></td><td></td></tr>
+<tr><td><code>plawatbladr</code></td><td><code>$3C</code></td><td>—</td><td>K4: defined, never used</td></tr>
+<tr><td><code>mutekino</code></td><td><code>$30</code></td><td><code>objoff_30</code></td><td>the invincibility-star trail index</td></tr>
+<tr><td><code>backtotimer</code></td><td><code>$30</code></td><td><code>van_time</code></td><td></td></tr></tbody></table></div>
+<p>The objects:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Meaning</th><th>Disassembly</th></tr>
+<tr><td><code>plawa</code></td><td>“player <em>awa</em>”, player bubble</td><td>DrownCount</td></tr>
+<tr><td><code>awasintbl</code></td><td>“bubble sine table”</td><td>Drown_WobbleData</td></tr>
+<tr><td><code>plairset</code></td><td></td><td>ResumeMusic</td></tr>
+<tr><td><code>baria</code></td><td>barrier</td><td>ShieldItem</td></tr>
+<tr><td><code>mutekimove</code></td><td><em>muteki</em> = invincible</td><td>Shi_Stars</td></tr>
+<tr><td><code>backto</code></td><td></td><td>VanishSonic (4A)</td></tr>
+<tr><td><code>mizuhane</code></td><td>“water splash”</td><td>Splash</td></tr></tbody></table></div>
+<h3 id="Finds">Finds</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Location</th><th>Kind</th><th>Fragment</th><th>What it is</th><th>Shipped instead</th></tr>
+<tr><td><code>:53</code></td><td>K1</td><td><code>*	move.b	d0,plawacounter(a0)</code></td><td>The counter started at the full interval.</td><td>only the reload byte is set</td></tr>
+<tr><td><code>:72-74</code>, <code>:119-123</code>, <code>:142</code></td><td>K1</td><td><code>*	move.w	#$a348,sproffset(a0)</code> / <code>*	move.w	#$c2,d0</code> / <code>*	jsr	soundset</code></td><td>A bubble that reached the surface or became a number switched to palette line 1 and played <code>$C2</code> (<code>sfx_Warning</code>).</td><td>no palette switch; <code>$C2</code> plays from the master at 25/20/15 s (<code>:191-210</code>)</td></tr>
+<tr><td><code>:77-85</code></td><td>K1</td><td><code>*	addq.b	#2,direc(a0)</code> / <code>*	jsr	sinset</code> / <code>*	lea	playposiwk,a1</code> / <code>*	move.b	d0,1(a1,d1.w)</code></td><td>A sine wobble computed with <code>sinset</code>, and the result <strong>written into Sonic’s position history</strong>.</td><td>the <code>awasintbl</code> lookup</td></tr>
+<tr><td><code>:159</code>, <code>:169</code></td><td>K1</td><td><code>*	dc.b	$04,$03,$03,…</code></td><td>The REV00 row, with its stray <code>$04</code>. Known in the disassembly (the <code>Revision=0</code> branch of <code>Drown_WobbleData</code>).</td><td>the <code>$03</code> row</td></tr>
+<tr><td><code>:165-174</code></td><td>(note)</td><td><code>*91/05/15 y.naka</code> + a second 128-byte copy</td><td>The table, extended to 256 bytes: the REV01 change, dated 15 May 1991, by Yuji Naka.</td><td>the copy is read by SCROLL.ASM, not by <code>plawa</code></td></tr>
+<tr><td><code>:236-238</code></td><td>K1</td><td><code>*	bne.b	?jump</code> / <code>*	move.w	#1,gameflag</code></td><td>Keep bubbling during the drown timer, then <strong>restart the level directly</strong>.</td><td>sets Sonic’s routine to “die” (<code>word*3</code>)</td></tr>
+<tr><td><code>:240-255</code></td><td>K2</td><td><code>move.b #word*4,r_no0(a0)</code> / <code>move.w #2*60,dietimer(a0)</code> + nested <code>*</code> lines</td><td>Generations 1 and 2 of the drown death.</td><td>generation 3: the player setup moved to the moment air runs out (<code>:222-232</code>)</td></tr>
+<tr><td><code>:292</code></td><td>K4</td><td><code>addi.w	#0,plawatimer2(a0)</code></td><td>A no-op tuning knob, left at 0.</td><td>the disassembly reproduces it (<code>:298</code>)</td></tr>
+<tr><td><code>:293</code></td><td>K1</td><td><code>*	move.w	playerwk+xposi,xposi(a1)</code></td><td>Drown bubbles spawned at Sonic’s exact X.</td><td>±6 px toward the facing side</td></tr>
+<tr><td><code>:324</code></td><td>K1</td><td><code>*?worknai:</code></td><td>A label that moved.</td><td>—</td></tr>
+<tr><td><code>:329-338</code></td><td>K1</td><td><code>*	cmpi.w	#30,pl_air</code> … <code>*	jmp	actionsub</code></td><td>Below 30 s of air (from the first second underwater, since air starts at 30), the <strong>master object positioned itself on Sonic and was displayed</strong>, with its own mapping <code>plawapat</code>.</td><td>the master never displays</td></tr>
+<tr><td><code>:363</code></td><td>K1</td><td><code>*	move.b	actwk0d+plawacounter+1,actwk0d+plawacounter</code></td><td>Reload the interval when air is refilled.</td><td>the counter is cleared</td></tr>
+<tr><td><code>:476-486</code></td><td>K4</td><td><code>bra.b ?jump0</code>, then unlabelled <code>lsl.b #4,d1</code> … <code>andi.b #4*4-1,d1</code></td><td>A 4-position star trail: stars 4, 8 and 12 frames behind (step 16 bytes of the 4-byte-per-frame history). Known in the disassembly (<code>.trail_unused</code>).</td><td>a 6-position trail: 6, 12 and 18 frames behind (step 24 bytes)</td></tr>
+<tr><td><code>:515-557</code></td><td>K4</td><td><code>backto:</code> (<code>backto_act</code> = 74, <code>ACTION.ASM:147</code>)</td><td>A vanish/re-appear warp effect: plays <code>$A8</code> (<code>sfx_SSGoal</code>) and restores <code>play00_act</code> after 2 s. The prototype’s giant ring spawns it (<a href="The_Prototype.html#The_giant_ring_warp" class="tainted-link"><span style="color:#c00000;">Chapter 8</span></a>).</td><td>never spawned</td></tr>
+<tr><td><code>:580-581</code></td><td>K1</td><td><code>*	move.w	#$aa,d0</code> / <code>*	jsr	soundset</code></td><td>The splash object played the splash sound on every frame of its animation.</td><td>played once by <code>plwaterchk</code> (<code>PLAYER.ASM:207</code>, <code>:223</code>)</td></tr>
+<tr><td><code>:629-631</code>, <code>:806-808</code></td><td>(data)</td><td><code>bariasp0 equ $</code> placed at piece 3 of <code>bariasp1</code>; <code>backtosp7</code> placed after a lone <code>dc.b $04</code></td><td>Blank frames, made by pointing at a <code>$00</code> byte inside another frame. Known in the disassembly (<code>.blank EQU *+1</code>).</td><td>—</td></tr>
+<tr><td><code>:652-656</code></td><td>K1</td><td><code>*mutekipat:</code></td><td>The stars once had their own mapping table.</td><td>merged into <code>bariapat</code></td></tr>
+<tr><td><code>:842-862</code></td><td>K2</td><td><code>mizuhanesp0 equ $</code> with tiles <code>$00,$02,$06,$07,$13</code></td><td>Splash mappings for art at its own VRAM base.</td><td>tiles <code>$6D…$80</code> (<code>sproffset $4259</code>)</td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt><code>:72-74</code>, <code>:119-123</code>, <code>:142</code></dt><dd>Line 1 is <code>$A348</code>, against <code>$8348</code>. The warning ding moved from a bubble event to a timer.</dd><dt><code>:77-85</code></dt><dd>The purpose of the <code>playposiwk</code> write is unclear (a test).</dd><dt><code>:165-174</code></dt><dd>SCROLL.ASM reads the copy at <code>:458</code> and <code>:528</code>, for the LZ water ripple. <code>plawa</code> masks with <code>andi.w #$7f</code>. The disassembly knows this as the REV01 change; the original adds the date and the author.</dd><dt><code>:240-255</code></dt><dd>Generation 2 sends Sonic to the erase routine with a 2 s timer.</dd><dd>Generation 1 (the nested <code>*</code> lines, <code>:245-253</code>): die routine + <code>jumpcolsub</code> + airborne + priority bit + zero speeds.</dd><dt><code>:329-338</code></dt><dd><code>plawapat</code> (<code>:421-427</code>, “S01”, 32×24, tiles at <code>$0440</code>) is K4: assembled data that’s never shown. The disassembly has it as <code>Map_Drown</code> / <code>ArtTile_LZ_Sonic_Drowning</code>, not flagged.</dd><dt><code>:515-557</code></dt><dd>Known in the disassembly as Object 4A, “special stage entry from beta”. Its original name is <code>backto</code>, and its art load, <code>backtocg</code>, is commented out at <code>DEVTBL.ASM:364</code>.</dd><dt><code>:842-862</code></dt><dd>The splash once had its own art: <code>mizuhanecg</code>, commented out in <code>GAME.ASM:1513</code>.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The drowning countdown that never shows</strong></p>
+<div class="mw-collapsible-content">
+<p>The drowning-countdown master object (<a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:329-338</code></a>) once displayed <strong>its own sprite</strong> on Sonic whenever <a href="The_RAM_Map.html#row-pl_air"><code>pl_air</code></a> was below 30. Air starts at 30 and drops once a second underwater, so that meant from his first second underwater until he took a breath. It never displays in the retail game, but its mappings, <code>plawapat</code> (frame <code>S01</code>), are still assembled. That’s the piece in <code>Map_Drown</code> that the disassembly doesn’t flag. <a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:236-255</code></a> also keeps three generations of drown-death code, the earliest of which restarted the level directly.</p>
+<p><a href="Cut_Gameplay.html#The_drowning_countdown_that_never_shows">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 9: Signed, Dated, and Slightly Sleep-Deprived</strong><br><strong>Signed and dated</strong></p>
+<div class="mw-collapsible-content">
+<p>Most of the tree’s dates are file timestamps (see <a href="The_Calendar.html">Chapter 7</a>). A handful were typed into the source by hand, and those are the good ones.</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Where</th><th>Text</th><th>Meaning</th></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:995</code></a></td><td><code>clr.w mspeed(a0)  *3/12 naka</code></td><td>Yuji Naka, 12 March 1991: slipping off a steep slope now zeroes ground speed</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1271</code></a></td><td><code>*	move.w	#0,falltimer(a0)	*3/12 naka</code></td><td>the same day: landing no longer clears the slope-slip control lock</td></tr>
+<tr><td><a href="Module_Map.html#row-RIDECHK.ASM"><code>RIDECHK.ASM:238</code></a></td><td><code>*	addq.w	#4,d1		*4/18 naka</code></td><td>18 April 1991: the platform ride-on width is no longer padded by 4 px</td></tr>
+<tr><td><a href="Module_Map.html#row-DIRCOL.ASM"><code>DIRCOL.ASM:174</code></a></td><td><code>*n4/28	move.w	d0,d1</code></td><td>“n”, 28 April: the floor check now returns <em>both</em> sensor distances (below)</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:345-462</code></a></td><td>seven lines ending <code>;5/1 wed</code></td><td>1 May 1991, a Wednesday: the <a href="The_RAM_Map.html#row-zone_flag"><code>zone_flag</code></a> advance moved from the fly-away state to the give-up state, and Eggman’s platform collision turns off once he’s airborne</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:165</code></a></td><td><code>*91/05/15 y.naka</code></td><td>15 May 1991: the drowning-bubble wobble table doubled and its stray <code>$04</code> fixed. This is the REV01 change the disassembly gates on <code>Revision=0</code></td></tr>
+<tr><td><code>ZONE5ACT.LIB:1805</code></td><td><code>;dai2_3	９１／５／１４　中</code></td><td>14 May 1991, signed 中, presumably <em>Naka</em>. It heads the SYZ3 floating block at <code>$1F38,$0549</code> (object <code>$56</code>, subtype <code>$37</code>), which is in the disassembly’s REV01 <code>objpos/syz3 (JP1).bin</code> and absent from REV00’s. A dated REV01 layout fix. Its <code>dc.b</code> line (<code>:1807</code>) and its sibling <code>dai2_3</code> entry at <code>:1762</code> are the only space-indented lines in all six ACT files: a different editor, or a different person</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:1981</code></a>, <code>:2357</code></td><td><code>*1312551355152213551355135513551655135513666135551655513555135555  by M.Yumie</code></td><td>a 64-digit string signed “M.Yumie”, above the animation table (and repeated in the old table after <code>end</code>). Not code. Meaning unknown</td></tr>
+<tr><td><a href="Module_Map.html#row-STAFF.ASM"><code>STAFF.ASM:61-323</code></a></td><td>mapping labels <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code></td><td>the credits’ staff pseudonyms, used as cell names in the sprite tool</td></tr>
+<tr><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:7-8</code></a>, <code>:511-512</code></td><td><code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code> / <code>EEEEEE</code></td><td>“To get to the ending, search for this (six E’s)”: a grep bookmark on the <code>move.b #endingmd,gmmode</code> line</td></tr></tbody></table></div>
+<p><a href="Signed__Dated__and_Slightly_Sleep-Deprived.html#Signed_and_dated">Go to Chapter 9: Signed, Dated, and Slightly Sleep-Deprived →</a></p>
+</div>
+</div>
+<p>The <code>91/05/15</code> note.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>REV00 kept as comments</strong></p>
+<div class="mw-collapsible-content">
+<p>The tree is REV01 (<a href="Byte_for_Byte.html">Chapter 2</a>). But when the team made the REV01 changes in May 1991, they often commented out the REV00 line rather than deleting it. Every one of these matches an <code>if Revision=0</code> block in the disassembly:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>REV00 content</th></tr>
+<tr><td><a href="Module_Map.html#row-MAIN.ASM"><code>MAIN.ASM:36</code></a></td><td>the header <code>GM 00001009-00</code> and checksum <code>$264A</code></td></tr>
+<tr><td><a href="Module_Map.html#row-SCROLL.ASM"><code>SCROLL.ASM:328-333</code></a></td><td>the four <code>…_vdp</code> scroll copies REV01 removed from <a href="Symbol_Cross-Reference.html#row-scroll"><code>DeformLayers</code></a> (two of them are plane z’s: <a href="Cut_Engine_Features.html#Plane_%E2%80%9Cz%E2%80%9D:_a_third_scroll_layer" class="tainted-link"><span style="color:#c00000;">Chapter 13</span></a>)</td></tr>
+<tr><td><a href="Module_Map.html#row-ETC.ASM"><code>ETC.ASM:272-305</code></a> (<a href="EQU_LIB_and_MACRO_LIB.html#row-comment" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">comment</code></span></a>), <code>:6</code></td><td><code>CalcSqrt</code>, REV00 only. <code>PLAYER</code>, <code>ADVA</code> and <code>ENDDEMO</code> still <code>.extern sqr</code></td></tr>
+<tr><td><a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:778</code></a></td><td>the demo input read marked <code>(old)</code> (<a href="The_Demo_Recorder.html" class="tainted-link"><span style="color:#c00000;">Chapter 16</span></a>)</td></tr>
+<tr><td><a href="Module_Map.html#row-PLAYSUB.ASM"><code>PLAYSUB.ASM:159</code></a>, <code>:169</code></td><td>the drowning wobble row with its stray <code>$04</code></td></tr>
+<tr><td><a href="Module_Map.html#row-DEVTBL.ASM"><code>DEVTBL.ASM:210</code></a>, <code>:362-364</code>, <code>:464</code></td><td>PLC entries <code>Nem_LzSonic</code> (<code>mogakicg</code>, “struggling”), <code>Nem_Warp</code> (<code>backtocg</code>), <code>Nem_EndEggman</code> (<code>lboss</code>, “last boss”)</td></tr>
+<tr><td><a href="Module_Map.html#row-EDIT.ASM"><code>EDIT.ASM:351-365</code></a></td><td>the REV00 ending debug list: a bumper and 11 animals (<code>dc.w 02 *13</code>)</td></tr>
+<tr><td><a href="Module_Map.html#row-ADVA.ASM"><code>ADVA.ASM:581-603</code></a> (after <code>end</code>)</td><td>the level-select text in REV00 order</td></tr>
+<tr><td><code>MAPTBL.LIB:656-659</code></td><td>the REV00 SYZ background layout</td></tr>
+<tr><td><code>ZONE2ACT.LIB:1446</code>, <code>:1524</code></td><td>LZ3’s REV00-only <a href="Symbol_Cross-Reference.html#row-tekyu"><code>tekyu</code></a> and <a href="Symbol_Cross-Reference.html#row-uni"><code>uni</code></a> placements</td></tr></tbody></table></div>
+<p><a href="Fossils.html#REV00_kept_as_comments">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<h2 id="RING.ASM">RING.ASM</h2>
+<p>Disassembly objects 25 & 37 (Rings), 4B (Giant Ring) and 7C (Ring Flash).</p>
+<h3 id="Field_and_routine_names">Field and routine names</h3>
+<p>The fields, <code>:10-16</code>:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Offset</th><th>Note</th></tr>
+<tr><td><code>yposi_m</code></td><td><code>$30</code></td><td>K4: unused</td></tr>
+<tr><td><code>xposi_m</code></td><td><code>$32</code></td><td><code>objoff_32</code>, the parent X for the cull</td></tr>
+<tr><td><code>ringflag</code></td><td><code>$34</code></td><td>the bit index in the respawn table</td></tr>
+<tr><td><code>patno_m</code></td><td><code>$35</code></td><td>K4: unused</td></tr>
+<tr><td><code>ringtimer</code></td><td><code>$36</code></td><td>only used by commented-out code</td></tr>
+<tr><td><code>ringtimer2</code></td><td><code>$38</code></td><td>only used by commented-out code</td></tr>
+<tr><td><code>actwkadr</code></td><td><code>$3C</code></td><td><code>objoff_3C</code>, the flash’s parent pointer</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Original</th><th>Disassembly</th></tr>
+<tr><td><code>ring</code></td><td>Rings</td></tr>
+<tr><td><code>ringgetsub</code></td><td>CollectRing</td></tr>
+<tr><td><code>flyring</code> (“flying ring”)</td><td>RingLoss</td></tr>
+<tr><td><code>bigring</code></td><td>GiantRing</td></tr>
+<tr><td><code>ebigring</code></td><td>RingFlash</td></tr></tbody></table></div>
+<h3 id="Finds">Finds</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Location</th><th>Kind</th><th>Fragment</th><th>What it is</th><th>Shipped instead</th></tr>
+<tr><td><code>:109-116</code></td><td>K1</td><td><code>*	move.b	systemtimer+3,d0</code> … <code>*	move.b	d1,patno(a0)</code></td><td>Each ring computed its own frame from the system timer (every 8 frames, 4 frames).</td><td>the shared <code>sys_patno2</code> (<code>v_ani1_frame</code>): one synchronised animation</td></tr>
+<tr><td><code>:148-151</code></td><td>K1</td><td><code>*	cmpi.w	#50,plring</code> / <code>*	bset.b	#0,plring_f2</code> / <code>*	beq.b	?1up</code></td><td><strong>An extra life at 50 rings.</strong></td><td>100 and 200 only</td></tr>
+<tr><td><code>:183</code></td><td>K1</td><td><code>moveq	#32,d0			*48,d0</code></td><td>At most 48 scattered rings.</td><td>32</td></tr>
+<tr><td><code>:207</code>, <code>:256-262</code></td><td>K1</td><td><code>*	move.w	#$800,ringtimer2(a1)</code> / <code>*	add.w	ringtimer2(a0),d0</code> / <code>*	subi.w	#$008,ringtimer2(a0)</code></td><td>Each lost ring had its own spin that slowed down: rate <code>$800</code>, −8 per frame, frame = <code>ringtimer</code> bits 12–13.</td><td>the shared <code>sys_patno4</code>/<code>sys_pattim4</code> (<code>v_ani3_frame/time</code>), which also sets the ring lifetime</td></tr>
+<tr><td><code>:213-214</code></td><td>K1 (note)</td><td><code>*d0=31($0~$100) d1=fb($100~$0)</code></td><td>Worked sine/cosine values for the scatter pattern.</td><td>—</td></tr>
+<tr><td><code>:326</code></td><td>K1</td><td><code>*	move.b	#1,sprpri(a0)</code></td><td>The giant ring raised its priority when touched.</td><td>—</td></tr>
+<tr><td><code>:394</code>, <code>:400-412</code></td><td>K1+K2</td><td><code>*	move.w	#120-1,ringtimer(a0)</code> / <code>subq.w #1,ringtimer(a0)</code> … <code>move.b #bigring_act,actno(a1)</code></td><td>After the flash ended, wait 2 s, then <strong>re-create the giant ring</strong> and delete the flash.</td><td>the flash ends with <code>ebigringdie</code> → <code>frameout</code></td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt><code>:394</code>, <code>:400-412</code></dt><dd><em>(inference)</em> Probably from before entering the special stage was wired up.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>An extra life at 50 rings</strong></p>
+<div class="mw-collapsible-content">
+<p>Both places that award a ring extra life carry a commented-out <code>*	cmpi.w	#50,plring</code> (<a href="Module_Map.html#row-RING.ASM"><code>RING.ASM:148-151</code></a>, <a href="Module_Map.html#row-ITEM.ASM"><code>ITEM.ASM:274-277</code></a>). The shipped game pays out at 100 and 200 only. The 1-up check flags live in <a href="The_RAM_Map.html#row-plring_f2"><code>plring_f2</code></a> (the disassembly’s <a href="The_RAM_Map.html#row-plring_f2"><code>v_lifecount</code></a>), and <strong>bit 0, the 50-ring bit, is never used</strong> as a result.</p>
+<p><a href="Cut_Gameplay.html#An_extra_life_at_50_rings">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>And why bit 0 of <code>plring_f2</code> (<code>v_lifecount</code>) is never used.</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The giant ring came back</strong></p>
+<div class="mw-collapsible-content">
+<p>When you touched a giant ring, the flash object once waited 120 frames and then <strong>re-created the giant ring</strong> at the same spot (<a href="Module_Map.html#row-RING.ASM"><code>RING.ASM:394</code></a>, <code>:400-412</code>). The shipped flash just deletes itself.</p>
+<p>Before both, the prototype’s ring spawned <a href="Symbol_Cross-Reference.html#row-backto"><code>backto</code></a>: Sonic vanished and came back two seconds later.</p>
+<p><a href="Cut_Gameplay.html#The_giant_ring_came_back">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<h2 id="ITEM.ASM">ITEM.ASM</h2>
+<p>Disassembly objects 26 (Monitor) and 2E (Monitor Content Power-Up), <code>_maps/Monitor</code> and <code>_anim/Monitor</code>.</p>
+<h3 id="Local_EQUs_(:11-17)">Local EQUs (<code>:11-17</code>)</h3>
+<p>ITEM.ASM defines the speed-shoe values under the <em>same names</em> as PLAYER’s normal values:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Name</th><th>ITEM.ASM</th><th>PLAYER.ASM</th></tr>
+<tr><td><code>plmaxspd</code></td><td><code>$c00</code></td><td><code>$600</code></td></tr>
+<tr><td><code>pladdspd</code></td><td><code>$018</code></td><td><code>$00C</code></td></tr>
+<tr><td><code>plretspd</code></td><td><code>$080</code></td><td><code>$080</code></td></tr></tbody></table></div>
+<p>It also defines <code>nocolitimer/mutekitimer/speeduptimer</code> (<code>$30</code>/<code>$32</code>/<code>$34</code>). The shoe values equal the commented <code>*$c00</code> / <code>*$018</code> in <code>PLAYER.ASM:14-15</code>.</p>
+<table style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"><tbody><tr><th style="padding:.55em 1em; text-align:left; font-weight:700;"><span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Shoe speed or old normal speed?</th></tr>
+<tr><td style="padding:0 1.2em .4em;">Those PLAYER comments may record the shoe values rather than older normal speeds, or normal speed was once the shoe speed. The file doesn’t settle which.</td></tr></tbody></table>
+<h3 id="Monitor_names">Monitor names</h3>
+<p>From <code>itemchg</code> (<code>:359-369</code>) and the <code>itempat</code> comments (<code>:416-495</code>):</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Subtype</th><th>Original</th><th>Translation</th><th>Disassembly</th><th>Frame label</th></tr>
+<tr><td>0</td><td><code>kara</code></td><td>empty</td><td>static</td><td>A01–A03</td></tr>
+<tr><td>1</td><td><code>hazure</code></td><td>“miss / dud” (a lottery blank)</td><td>Eggman</td><td>HAZURE</td></tr>
+<tr><td>2</td><td><code>1up</code></td><td></td><td>Sonic</td><td>1UP</td></tr>
+<tr><td>3</td><td><code>speed up</code></td><td></td><td>shoes</td><td>SPED</td></tr>
+<tr><td>4</td><td><code>baria</code></td><td>barrier</td><td>shield</td><td>BARIA</td></tr>
+<tr><td>5</td><td><code>muteki</code></td><td>invincible</td><td>invincibility</td><td>MUTEKI</td></tr>
+<tr><td>6</td><td><code>kane</code></td><td>money</td><td>10 rings</td><td>KANE</td></tr>
+<tr><td>7</td><td><code>super</code></td><td></td><td>‘S’</td><td>SUPER</td></tr>
+<tr><td>8</td><td><code>akuarangu</code></td><td>aqualung</td><td>goggles</td><td>MIZU (“water”)</td></tr>
+<tr><td>9</td><td><code>kowareru</code></td><td>“breaks”</td><td>broken</td><td>AITEMO2</td></tr></tbody></table></div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>What the monitors were called</strong></p>
+<div class="mw-collapsible-content">
+<p><a href="Module_Map.html#row-ITEM.ASM"><code>ITEM.ASM:359-369</code></a> names every monitor type:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Type</th><th>Original</th><th>Meaning</th><th>Shipped as</th></tr>
+<tr><td>0</td><td><code>kara</code></td><td>empty</td><td>static</td></tr>
+<tr><td>1</td><td><code>hazure</code></td><td>dud, a “miss”</td><td><strong>the Eggman monitor</strong></td></tr>
+<tr><td>2</td><td><code>1up</code></td><td></td><td>extra life</td></tr>
+<tr><td>3</td><td><code>speed up</code></td><td></td><td>speed shoes</td></tr>
+<tr><td>4</td><td><a href="Symbol_Cross-Reference.html#row-baria"><code>baria</code></a></td><td>barrier</td><td>shield</td></tr>
+<tr><td>5</td><td><code>muteki</code></td><td>invincible</td><td>invincibility</td></tr>
+<tr><td>6</td><td><code>kane</code></td><td>money</td><td>10 rings</td></tr>
+<tr><td>7</td><td><code>super</code></td><td></td><td>‘S’ (the stub is a <code>nop</code>, <a href="Module_Map.html#row-ITEM.ASM"><code>ITEM.ASM:292-293</code></a>)</td></tr>
+<tr><td>8</td><td><code>akuarangu</code></td><td>aqualung</td><td>the “goggles” monitor that does nothing</td></tr>
+<tr><td>9</td><td><code>kowareru</code></td><td>“breaks”</td><td>broken monitor</td></tr></tbody></table></div>
+<div class="wiki-gallery"><figure class="gallery-item"><a href="https://files.hiddenpalace.org/5/5d/Sonic_Source_Code_Notes_monitor_hazure.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/5/5d/Sonic_Source_Code_Notes_monitor_hazure.png" alt="Sonic_Source_Code_Notes_monitor_hazure.png" loading="lazy"></a><figcaption>alt=HAZURE monitor: Eggman's face|HAZURE</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/5/5a/Sonic_Source_Code_Notes_monitor_1up.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/5/5a/Sonic_Source_Code_Notes_monitor_1up.png" alt="Sonic_Source_Code_Notes_monitor_1up.png" loading="lazy"></a><figcaption>alt=1UP monitor: Sonic's face|1UP</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/3/39/Sonic_Source_Code_Notes_monitor_sped.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/3/39/Sonic_Source_Code_Notes_monitor_sped.png" alt="Sonic_Source_Code_Notes_monitor_sped.png" loading="lazy"></a><figcaption>alt=SPED monitor: a shoe|SPED</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/9/95/Sonic_Source_Code_Notes_monitor_baria.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/9/95/Sonic_Source_Code_Notes_monitor_baria.png" alt="Sonic_Source_Code_Notes_monitor_baria.png" loading="lazy"></a><figcaption>alt=BARIA monitor: a shield bubble|BARIA</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/4/4f/Sonic_Source_Code_Notes_monitor_muteki.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/4/4f/Sonic_Source_Code_Notes_monitor_muteki.png" alt="Sonic_Source_Code_Notes_monitor_muteki.png" loading="lazy"></a><figcaption>alt=MUTEKI monitor: stars|MUTEKI</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/a/a9/Sonic_Source_Code_Notes_monitor_kane.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/a/a9/Sonic_Source_Code_Notes_monitor_kane.png" alt="Sonic_Source_Code_Notes_monitor_kane.png" loading="lazy"></a><figcaption>alt=KANE monitor: a ring|KANE</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/2/29/Sonic_Source_Code_Notes_monitor_super.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/2/29/Sonic_Source_Code_Notes_monitor_super.png" alt="Sonic_Source_Code_Notes_monitor_super.png" loading="lazy"></a><figcaption>alt=SUPER monitor: an S|SUPER</figcaption></figure><figure class="gallery-item"><a href="https://files.hiddenpalace.org/f/fc/Sonic_Source_Code_Notes_monitor_mizu.png" target="_blank" rel="noopener"><img src="https://files.hiddenpalace.org/f/fc/Sonic_Source_Code_Notes_monitor_mizu.png" alt="Sonic_Source_Code_Notes_monitor_mizu.png" loading="lazy"></a><figcaption>alt=MIZU monitor: goggles|MIZU</figcaption></figure></div>
+<p><strong>Every monitor face, under its sprite-tool name.</strong> These are <code>itempat</code> frames 3–10, assembled and live in <code>ITEM.ASM</code>, with the names from their size lines (<code>; HAZURE</code>, <code>; SPED</code>, <code>; MIZU</code>…). The last one, the aqualung's, is called "water", and its icon is a pair of goggles. Art: <code>itemcg</code> (<code>Nem_Monitors</code>), palette line 0.</p>
+<p><a href="Cut_Gameplay.html#What_the_monitors_were_called">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p>The frame-label column is this page’s addition.</p>
+<h3 id="Finds">Finds</h3>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Location</th><th>Kind</th><th>Fragment</th><th>What it is</th><th>Shipped instead</th></tr>
+<tr><td><code>:8</code></td><td>K1</td><td><code>.extern … ridechk	*,atariridechk</code></td><td>Used RIDECHK.ASM’s shared <code>atariridechk</code>.</td><td>a private copy at <code>:303-356</code></td></tr>
+<tr><td><code>:53-60</code></td><td>K1</td><td><code>*	move.b	systemtimer+3,d0</code> / <code>*	andi.b	#7,d0</code> / <code>*	cmpi.b	#6,d0</code> / <code>*	move.b	#5,d0</code> / <code>*	addq.b	#1,d0</code></td><td><strong>Random contents</strong> each time the monitor loads.</td><td><code>move.b userflag(a0),mstno(a0)</code>: the subtype from the layout</td></tr>
+<tr><td><code>:110-111</code>, <code>:116-117</code></td><td>K1</td><td><code>*	btst.b	#cd_right,cddat(a1)</code></td><td>A push test by Sonic’s facing.</td><td>by the xspeed sign</td></tr>
+<tr><td><code>:152-153</code></td><td>K1</td><td><code>*	move.w	#$b4,d0</code> / <code>*	jsr	soundset</code></td><td>The monitor played <code>$B4</code> (now <code>sfx_Bumper</code>) when broken: sound IDs were renumbered.</td><td>the spawned explosion (<code>yarare_act</code>) handles the sound</td></tr>
+<tr><td><code>:216-217</code></td><td>K4 stub</td><td><code>*hazure</code> / <code>rts</code></td><td>The Eggman monitor does nothing. Known in the disassembly.</td><td>—</td></tr>
+<tr><td><code>:274-277</code></td><td>K1</td><td><code>*	cmpi.w	#50,plring</code> … <code>*	beq.w	?1up</code></td><td>The 50-ring life, from ring monitors too.</td><td>—</td></tr>
+<tr><td><code>:292-293</code></td><td>K4 stub</td><td><code>*super</code> / <code>nop</code></td><td>The ‘S’ monitor: one <code>nop</code>. Known in the disassembly (<code>Pow_ChkS</code>); its original name is <code>super</code>.</td><td>—</td></tr>
+<tr><td><code>:295-296</code></td><td>K4 stub</td><td><code>*akuarangu</code> / <code>rts</code></td><td>The aqualung: nothing. Known in the disassembly as “goggles … do nothing”.</td><td>—</td></tr>
+<tr><td><code>:302</code>, <code>:357</code></td><td>(toggle)</td><td><code>*	comment				@</code> … <code>*					@</code></td><td>The private <code>atariridechk</code> was once commented out. The <code>comment</code> directives are now commented themselves, so the routine is assembled.</td><td>the disassembly’s “Monitor (SolidSides subroutine)”</td></tr></tbody></table></div>
+<dl class="wiki-dl"><dt><code>:53-60</code></dt><dd>(timer & 7, values ≥6 forced to 5) + 1 gives types 1–6 (Eggman … rings), with rings slightly favoured (3/8). <code>super</code> and <code>akuarangu</code> were never in the random pool.</dd><dt><code>:216-217</code></dt><dd>The name “dud” implies it was designed as a blank, not a damage item.</dd><dt><code>:295-296</code></dt><dd>With <code>plpower_a</code>, this is the aqualung.</dd><dt><code>:302</code>, <code>:357</code></dt><dd>A simplified copy of RIDECHK.ASM’s routine: no −4 Y bias, and a tri-state result in d1.</dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>Monitors used to be random</strong></p>
+<div class="mw-collapsible-content">
+<p>The shipped monitor takes its contents from its subtype. The original rolled the dice (<a href="Module_Map.html#row-ITEM.ASM"><code>ITEM.ASM:53-60</code></a>):</p>
+<pre>*	move.b	systemtimer+3,d0
+*	andi.b	#7,d0
+*	cmpi.b	#6,d0
+*	bcs.b	?jump2
+*	move.b	#5,d0
+*?jump2:
+*	addq.b	#1,d0
+*	move.b	d0,mstno(a0)</pre>
+<p>Timer values 0–5 give types 1–6 and values 6 and 7 are clamped to 5, so type 6 comes up <strong>three times in eight</strong> and every other type once in eight. Type 6 is <code>kane</code>, money: the ring monitor. The ‘S’ and aqualung monitors were never in the pool.</p>
+<p><a href="Cut_Gameplay.html#Monitors_used_to_be_random">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 12: Cut Gameplay</strong><br><strong>The aqualung</strong></p>
+<div class="mw-collapsible-content">
+<p><code>SONIC.DOC</code> (November 1990) lists four power-ups to implement: invincibility, barrier, speed-up and <strong>aqualung</strong> (<a href="The_Paper_Trail.html">Appendix M</a>). The code got as far as:</p>
+<ul><li>a flag, <code>plpower_a ;1: player power akuarangu</code> (<code>EQU.LIB:792</code>; commented out in <a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:127</code></a>);</li><li>a monitor type, <code>itemchg8 *akuarangu</code> (<a href="Module_Map.html#row-ITEM.ASM"><code>ITEM.ASM:394</code></a>), with a sprite frame labelled <code>MIZU</code>, “water” (<code>:485</code>);</li><li>a power-up routine that is a bare <code>rts</code> (<a href="Module_Map.html#row-ITEM.ASM"><code>ITEM.ASM:295</code></a>).</li></ul>
+<p>The flag is the disassembly’s <strong><a href="The_RAM_Map.html#row-v_unused1"><code>v_unused1</code></a> “(Goggles?)”</strong> at <code>$FE2F</code>. It’s cleared at level start (<a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:194</code></a>, <a href="Module_Map.html#row-ENDING.ASM"><code>ENDING.ASM:97</code></a>) and never set or tested. The guess was close: the monitor’s icon is the goggles, and the item was an aqualung.</p>
+<p><a href="Cut_Gameplay.html#The_aqualung">Go to Chapter 12: Cut Gameplay →</a></p>
+</div>
+</div>
+<p><code>plpower_a</code> (<code>PLAYER.ASM:127</code>, <code>EQU.LIB:792</code>), <code>itemchg8 *akuarangu</code> (<code>ITEM.ASM:394</code>), the <code>MIZU</code> frame (<code>:485</code>), and the only writes to the flag, which clear it (<code>GAME.ASM:194</code>, <code>ENDING.ASM:97</code>).</p>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 14: Mysteries Solved</strong><br><strong>Case 23: v_unused1 “(Goggles?)”</strong></p>
+<div class="mw-collapsible-content">
+<p><strong>The original:</strong> <a href="The_RAM_Map.html#row-v_unused1"><code>plpower_a</code></a>, “player power <strong>akuarangu</strong>”: the <strong>aqualung</strong> power-up flag (<a href="Cut_Gameplay.html#The_aqualung">Chapter 12</a>). The disassembly’s “goggles” art, REV00’s <code>Nem_Goggle</code>, is the aqualung’s art, <code>akuacg</code>.</p>
+<p><a href="Mysteries_Solved.html#Case_23:_v_unused1_%E2%80%9C%28Goggles%3F%29%E2%80%9D" class="tainted-link"><span style="color:#c00000;">Go to Chapter 14: Mysteries Solved →</span></a></p>
+</div>
+</div>
+<h2 id="Tuning_constants:_old_vs_shipped">Tuning constants: old vs shipped</h2>
+<p>The old values from all four files, in the order they’re written:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Location</th><th>Constant / place</th><th>Commented values</th><th>Shipped</th></tr>
+<tr><td><code>PLAYER.ASM:14</code></td><td>top speed <code>plmaxspd</code></td><td><code>*$c00</code>, <code>;$800</code></td><td><code>$600</code></td></tr>
+<tr><td><code>:15</code></td><td>acceleration <code>pladdspd</code></td><td><code>*$018</code>, <code>;$00c</code></td><td><code>$00C</code></td></tr>
+<tr><td><code>:16</code>, <code>:636</code></td><td>air acceleration <code>pladdspd2</code></td><td><code>$00c*2 *$018*2&#32;;$00c*2</code> (the whole line commented)</td><td><code>pladdspd</code>×2, computed</td></tr>
+<tr><td><code>:17</code></td><td>deceleration <code>plretspd</code></td><td><code>*$040</code>, <code>*$080</code>, <code>;$040</code></td><td><code>$080</code></td></tr>
+<tr><td><code>:19</code></td><td>jump <code>pljump</code></td><td><code>*$700</code></td><td><code>$680</code></td></tr>
+<tr><td><code>:20</code></td><td>underwater jump <code>pljump_w</code></td><td><code>*$700</code></td><td><code>$380</code></td></tr>
+<tr><td><code>:890-898</code></td><td>jump-release cap</td><td>−<code>$400</code>, fixed</td><td>−<code>$400</code> / −<code>$200</code> underwater</td></tr>
+<tr><td><code>:921</code></td><td>slope factor (walk)</td><td><code>$002a</code>, <code>$0038</code></td><td><code>$0020</code></td></tr>
+<tr><td><code>:952-953</code></td><td>slope factor (roll)</td><td><code>$0020</code> with <code>asr #7</code></td><td><code>$0050</code> with <code>asr #8</code></td></tr>
+<tr><td><code>:556-570</code>, <code>:588-594</code></td><td>roll ground-speed cap</td><td>±<code>$0FC0</code></td><td>none (xspeed clamp ±<code>$1000</code>)</td></tr>
+<tr><td><code>:1726</code>, <code>:1731</code></td><td>loop-side thresholds</td><td><code>$10</code> / <code>$F0</code></td><td><code>$2C</code> / <code>$E0</code></td></tr>
+<tr><td><code>:1769-1812</code></td><td>loop chunk IDs</td><td><code>$29</code>/<code>$51</code> → 71/79 (hard-coded)</td><td>per-zone <code>loopmapno</code> variables</td></tr>
+<tr><td><code>:1683-1691</code>, <code>:785</code></td><td>standing height / width</td><td>18 / 9 (table); width 5 (<code>;05</code>)</td><td>19 / 9</td></tr>
+<tr><td><code>:793</code>, <code>:869</code></td><td>ball width</td><td>5 (<code>;05</code>)</td><td>7</td></tr>
+<tr><td><code>:796</code>, <code>:1039</code></td><td>roll sound</td><td><code>$A1</code></td><td><code>$BE</code></td></tr>
+<tr><td><code>:2476-2477</code>; <code>COLI.ASM:292-301</code></td><td>death hop / sound</td><td>−<code>$800</code>, <code>$A6</code> (two-stage)</td><td>−<code>$700</code>, <code>$A3</code> (spikes <code>$A6</code>)</td></tr>
+<tr><td><code>:2086-2087</code></td><td>breathing animation</td><td>1 frame (74), 64 ticks</td><td>86,86,10,11 at 12 ticks</td></tr>
+<tr><td><code>RING.ASM:183</code></td><td>max scattered rings</td><td>48</td><td>32</td></tr>
+<tr><td><code>RING.ASM:207</code>, <code>:256-262</code></td><td>lost-ring spin</td><td>per ring, <code>$800</code> −8/frame</td><td>a shared animation counter</td></tr>
+<tr><td><code>RING.ASM:148</code>; <code>ITEM.ASM:274</code></td><td>ring extra lives</td><td>50, 100, 200</td><td>100, 200</td></tr>
+<tr><td><code>RING.ASM:394</code>, <code>:400-412</code></td><td>giant-ring flash</td><td>re-create the ring after 120 frames</td><td>delete</td></tr>
+<tr><td><code>PLAYSUB.ASM:159</code>, <code>:169</code></td><td>bubble wobble table</td><td>the row with <code>$04</code> (REV00)</td><td><code>$03</code> (REV01)</td></tr></tbody></table></div>
+<div class="mw-collapsible mw-collapsed">
+<p><strong>Told in Chapter 15: Fossils</strong><br><strong>Tuning history</strong></p>
+<div class="mw-collapsible-content">
+<p>Sonic Team kept old values beside new ones, either as trailing comments (<code>*old</code>) or as commented-out lines. Read together, they’re a record of the game being tuned:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>Constant</th><th>Old</th><th>Shipped</th><th>Where</th></tr>
+<tr><td>Sonic top speed</td><td><code>$C00</code>, <code>$800</code></td><td><code>$600</code></td><td><a href="Module_Map.html#row-PLAYER.ASM"><code>PLAYER.ASM:14</code></a> (the <code>$C00</code>/<code>$018</code> pair may be the speed-shoe values, <a href="Module_Map.html#row-ITEM.ASM"><code>ITEM.ASM:11-17</code></a>)</td></tr>
+<tr><td>deceleration</td><td><code>$40</code></td><td><code>$80</code></td><td><code>:17</code></td></tr>
+<tr><td>jump / underwater jump</td><td><code>$700</code> / <code>$700</code></td><td><code>$680</code> / <code>$380</code></td><td><code>:19-20</code></td></tr>
+<tr><td>a measured jump arc</td><td>Y <code>$2F9-$36D</code> (apex 116 px), with a per-frame speed trace</td><td>—</td><td><code>:807-810</code></td></tr>
+<tr><td>slope factor (walk)</td><td><code>$38</code> → <code>$2A</code></td><td><code>$20</code></td><td><code>:921</code></td></tr>
+<tr><td>slope factor (roll)</td><td><code>$20>>7</code></td><td><code>$50>>8</code></td><td><code>:952</code></td></tr>
+<tr><td>standing collision height</td><td>18</td><td>19</td><td><code>:1683-1691</code></td></tr>
+<tr><td>roll sound</td><td><code>$A1</code></td><td><code>$BE</code></td><td><code>:796</code>. Sound IDs were renumbered: <code>$A1</code> is now the lamppost</td></tr>
+<tr><td>scattered rings</td><td>48</td><td>32</td><td><a href="Module_Map.html#row-RING.ASM"><code>RING.ASM:183</code></a></td></tr>
+<tr><td>extra lives at</td><td>50, 100, 200 rings</td><td>100, 200</td><td><a href="Module_Map.html#row-RING.ASM"><code>RING.ASM:148</code></a></td></tr>
+<tr><td>junction rotation step</td><td>every 2 frames</td><td>every 8</td><td><a href="Module_Map.html#row-MAWARU.ASM"><code>MAWARU.ASM:133</code></a></td></tr>
+<tr><td>seesaw launch speeds</td><td><code>$A10</code>, <code>$0DE</code>, <code>-$EE0</code></td><td><code>$AF0</code>, <code>$0CC</code>, <code>-$E00</code></td><td><a href="Module_Map.html#row-SISOO.ASM"><code>SISOO.ASM:196-200</code></a></td></tr>
+<tr><td>SLZ boss scroll limit</td><td><code>$1FC8</code></td><td><code>$2160</code></td><td><a href="Module_Map.html#row-BOSS4.ASM"><code>BOSS4.ASM:52</code></a></td></tr>
+<tr><td>GHZ boss position</td><td>X <code>$0200</code>, limit <code>$02C0</code></td><td><code>$2A00</code>, <code>$2AC0</code> (exactly <code>$2800</code> further)</td><td><a href="Module_Map.html#row-BOSS1.ASM"><code>BOSS1.ASM:180</code></a>, <code>:289</code></td></tr>
+<tr><td>block-shatter sound</td><td><code>$B9</code></td><td><code>$CB</code></td><td><a href="Module_Map.html#row-BOSS5.ASM"><code>BOSS5.ASM:802</code></a>, <a href="Module_Map.html#row-BOSS6.ASM"><code>BOSS6.ASM:484</code></a></td></tr>
+<tr><td>final boss HP</td><td>1 (<code>;TEST</code>)</td><td>8</td><td><a href="Module_Map.html#row-BOSS7.ASM"><code>BOSS7.ASM:146</code></a></td></tr>
+<tr><td>enemy points</td><td>a flat 100</td><td>the chain table</td><td><a href="Module_Map.html#row-COLI.ASM"><code>COLI.ASM:201</code></a></td></tr>
+<tr><td>Sonic’s hurtbox</td><td>fixed <code>$14</code>/<code>$28</code></td><td>from <a href="EQU_LIB_and_MACRO_LIB.html#row-sprvs" class="tainted-link"><span style="color:#c00000;"><code style="color:#c00000;">sprvs</code></span></a></td><td><a href="Module_Map.html#row-COLI.ASM"><code>COLI.ASM:30-32</code></a></td></tr>
+<tr><td>LZ slide speeds</td><td><code>$06</code>/<code>$07</code></td><td><code>$0A</code>/<code>$0B</code></td><td><a href="Module_Map.html#row-GAME.ASM"><code>GAME.ASM:712-718</code></a></td></tr>
+<tr><td>fan reach (horizontal / vertical band)</td><td><code>20*8</code> / <code>2*8</code>–<code>4*8</code></td><td><code>30*8</code> / <code>12*8</code>–<code>14*8</code></td><td><a href="Module_Map.html#row-FUN.ASM"><code>FUN.ASM:50-57</code></a></td></tr>
+<tr><td>smash-wall speed threshold</td><td><code>$520</code></td><td><code>$480</code></td><td><a href="Module_Map.html#row-BRKABE.ASM"><code>BRKABE.ASM:50</code></a></td></tr>
+<tr><td>Newtron glide speed</td><td><code>$180</code></td><td><code>$200</code></td><td><a href="Module_Map.html#row-KAMERE.ASM"><code>KAMERE.ASM:95</code></a></td></tr>
+<tr><td>lava-wall trigger range</td><td><code>$E0</code></td><td><code>$C0</code></td><td><a href="Module_Map.html#row-YOGAN.ASM"><code>YOGAN.ASM:285</code></a></td></tr>
+<tr><td>MZ grass-fire spread</td><td>4 px/frame (<code>$40000</code>)</td><td>1 px/frame</td><td><a href="Module_Map.html#row-YUKA.ASM"><code>YUKA.ASM:308</code></a></td></tr>
+<tr><td>MZ2 lava-sink X position</td><td><code>$0B50+$20</code></td><td><code>$0B80+$20</code></td><td><a href="Module_Map.html#row-BOX.ASM"><code>BOX.ASM:213</code></a></td></tr></tbody></table></div>
+<p><a href="Fossils.html#Tuning_history">Go to Chapter 15: Fossils →</a></p>
+</div>
+</div>
+<p>The same trail across the whole tree, from the seesaw to the final boss’s HP.</p>
+<h2 id="Already_explained_by_the_disassembly">Already explained by the disassembly</h2>
+<p>The disassembly already flags these. The original adds names, and sometimes the mechanism:</p>
+<div class="table-wrap"><table class="wikitable"><tbody><tr><th>The disassembly has</th><th>The original adds</th></tr>
+<tr><td><code>Sonic_SquashUnused</code>, an unused routine</td><td>it’s <code>hedcolchk</code>, a head-bump check (<a href="Mysteries_Solved.html#Case_2:_Sonic_SquashUnused" class="tainted-link"><span style="color:#c00000;">Case 2</span></a>)</td></tr>
+<tr><td><code>v_unused3..6</code></td><td><code>debugwork</code></td></tr>
+<tr><td><code>$FE2F</code> <code>v_unused1</code> “(Goggles?)”</td><td><code>plpower_a</code>, the aqualung flag</td></tr>
+<tr><td>the Eggman, ‘S’ and goggles monitors do nothing (<code>Pow_ChkEggman</code> / <code>Pow_ChkS</code> / <code>Pow_ChkEnd</code>)</td><td>their names: <code>hazure</code>, <code>super</code>, <code>akuarangu</code></td></tr>
+<tr><td>the <code>.trail_unused</code> star-trail code (<code>PLAYSUB.ASM:478-486</code>)</td><td>—</td></tr>
+<tr><td>Object 4A VanishSonic is unused</td><td>its name, <code>backto</code></td></tr>
+<tr><td>the <code>Drown_WobbleData</code> REV00/REV01 difference</td><td>the date and author of the change</td></tr>
+<tr><td>“leftover from the victory animation” on <code>Sonic_Jump</code>’s size reset</td><td>the actual mechanism (<a href="Mysteries_Solved.html#Case_5:_%E2%80%9Ca_leftover_from_the_victory_animation_in_prototypes%E2%80%9D" class="tainted-link"><span style="color:#c00000;">Case 5</span></a>)</td></tr>
+<tr><td><code>Sonic_ResetOnFloor</code>’s “Unknown removed code”</td><td>what was removed (<a href="Mysteries_Solved.html#Case_1:_three_nops_in_Sonic_ResetOnFloor" class="tainted-link"><span style="color:#c00000;">Case 1</span></a>)</td></tr>
+<tr><td>blank mapping frames via <code>EQU *+1</code></td><td>—</td></tr></tbody></table></div>
+  </article>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
